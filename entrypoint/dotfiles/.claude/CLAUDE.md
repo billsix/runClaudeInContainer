@@ -860,6 +860,13 @@ no terminal (CI, an agent's nested `make`) `-t` fails (`the input device is not 
 merges stderr into stdout and rewrites line endings. Keep it on a batch target only for one named
 interactive tool, with a comment saying which. Detail: `~/.claude/reference/shell-and-gate-scripts.md`.
 
+## A fetch script never asks for credentials
+
+Any script that fetches public source with git turns off all three ways git can ask:
+`GIT_TERMINAL_PROMPT=0`, an empty `GIT_ASKPASS` and a cleared `credential.helper`. `GIT_TERMINAL_PROMPT=0`
+alone still lets a desktop open a password window when a repository is gone. Never around a push. Detail:
+`~/.claude/reference/shell-and-gate-scripts.md`, "A script that fetches from a git host".
+
 ## Instrumentation-driven debugging (make the tools tell you what to do)
 
 **Make the machine tell you the truth, and make being wrong cheap.** The tool closest to the problem
@@ -1052,8 +1059,9 @@ then split the long single-CLAUDE.md rationale into the per-topic docs below):
 - **`~/.claude/reference/sandbox-capability-map.md`** — read **before** concluding "the sandbox can't
   do X," or when you need to know what tools/services/languages the image ships.
 - **`~/.claude/reference/shell-and-gate-scripts.md`** — read when writing/reviewing a gate or format
-  script, writing a Makefile `podman run` target, editing a committed script, doing a bulk
-  find-and-fix across many files, or a Bash tool command fails with zsh-flavoured errors.
+  script, writing a Makefile `podman run` target or a script that fetches with git, editing a
+  committed script, doing a bulk find-and-fix across many files, or a Bash tool command fails with
+  zsh-flavoured errors.
 - **`~/.claude/reference/script-language-choice.md`** — read when writing a new ad-hoc script or
   `tools/` tool and choosing Bash vs Python, converting a logic-heavy shell script to Python, or
   deciding whether a helper inside a tool earns promotion to a shared module (the everyday rule is
