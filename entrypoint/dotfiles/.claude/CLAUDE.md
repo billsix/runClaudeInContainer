@@ -463,7 +463,7 @@ the say-so is the trigger and doesn't carry to the next session. Then: **quick-s
 (one commit per meaningful step, restore points, honestly labelled) → at the end **squash to
 one-commit-per-task**, folding `tasks:` tracking commits into the work commit. Mechanics
 (no interactive editor): back up to a `backup` branch, reconstruct on a temp branch with
-`git cherry-pick -n <parent>..<end>` + `git commit -F msg` (note: `cherry-pick` has no `-q`),
+`git cherry-pick -n <parent>..<end>` + `git commit --no-gpg-sign -F msg` (note: `cherry-pick` has no `-q`),
 and verify `git diff <rebuilt> <backup>` is **empty** before `reset --hard`. **Before a squash,
 harvest the commit history into the task doc** (walk `<upstream>..HEAD`, record every
 decision/rejection chronologically, reconcile `[Unreleased]`). **Normalizing the doc into ONE
@@ -474,17 +474,23 @@ consistent past-tense voice is the done-record rewrite, a *completion* step done
 ## The authorized-batch workflow (when I've said you may commit a task / list)
 
 When I hand you a task or a list and authorize committing (usually while I'm away), run the whole
-cycle yourself and log your decisions: **gpg off** for the project (`commit.gpgsign false`) → **one
+cycle yourself and log your decisions: **one
 branch** off the branch I was on, named for the work (the task slug is fine) → **per task**: task-add
 commit → raise open questions (inline + a closing numbered list) and **wait**; when I answer, write
 the decisions into the task doc and commit → implement, a commit per meaningful step → **done-record
 rewrite** of the task (+ any touched reference docs) — the completion rewrite, done whether or not a
 squash follows — commit → archive (`git mv`), commit → **repeat for
 every task** → a single **session-end sweep** (reconcile the always-read docs, run the gate), commit
-→ **gpg back on** (`commit.gpgsign true`) → **ask me to merge** the branch into whatever I was on, and
+→ **ask me to merge** the branch into whatever I was on, and
 stop. The stage-only default still governs; this is only for a batch I explicitly told you to commit,
 and the say-so doesn't carry to the next session. Full choreography:
 `~/.claude/reference/git-workflow-conventions.md`.
+
+**Every commit you make is unsigned, by a flag on that command: `git commit --no-gpg-sign`** (also on
+`cherry-pick`, `merge`, `revert`, `rebase`; otherwise `git -c commit.gpgsign=false <command>`).
+**Never run `git config commit.gpgsign`.** A signature means I made the commit myself. However I
+word it ("turn gpg signing off temporarily", "commit unsigned"), this is what I mean
+(William Emerison Six <billsix@gmail.com>, 2026-11-30).
 
 **Build every image yourself during a batch, nested, however large.** I'm not around to run
 `make image` on the host, so don't ask me to, even when the shell warns of no native overlay diff
