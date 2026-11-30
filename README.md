@@ -63,6 +63,7 @@ not `--`) and only a **fresh** sandbox picks up a new export.
 make image                  # build the OCI image (tagged "claudecontainer")
 make shell                  # interactive shell in an ephemeral (--rm) container
 make shell NESTED_PODMAN=1  # ^ same, but also able to run `podman` inside the sandbox
+make shell NESTED_PODMAN=1 KVM=1  # ^ and with /dev/kvm passed in, for an emulator in a nested container
 make shell-exec SCRIPT=path/to/script.sh   # run a script in that same env (no TTY), then exit
 make shell-exec CMD='some command'         # ^ or an inline command
 ```

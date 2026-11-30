@@ -25,6 +25,7 @@ minimal. Flag by flag, with the failure each one answers:
 | Flag | Why it exists (observed failure without it) |
 | --- | --- |
 | `--device /dev/fuse` | Kept for fuse-based tools and the fuse-overlayfs fallback; the store itself uses native overlay ("Storage driver" below). |
+| `--device /dev/kvm` (only with `KVM=1`) | Opt-in, for a hardware-accelerated guest in a nested container (the Android emulator, qemu). Adds `--group-add keep-groups` for the 0660 `kvm`-group node and exports `SANDBOX_KVM=1`. Requires `NESTED_PODMAN=1`; the launch stops if the host has no `/dev/kvm`. **Not yet verified in a relaunched sandbox** (2026-11-30). |
 | `--security-opt label=disable` | SELinux confinement blocks the nested mount/storage dance. |
 | `--cap-add=sys_admin,mknod` | Baseline for the inner runtime's mount/device work. |
 | `--cap-add=...,net_admin` | The rootful inner podman uses **netavark** (bridge + veth over netlink), which needs `CAP_NET_ADMIN`. Without: `netavark: Netlink error: Operation not permitted`. (pasta/slirp4netns are rootless-only paths — irrelevant here.) |
