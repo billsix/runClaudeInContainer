@@ -1,6 +1,6 @@
 # A `make cicd-tests` target in every project: run all CI jobs locally before merge
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead and answers 2026-12-01)
 **Priority:** 3
 **Difficulty:** 4
 **Mirror:** github.com/billsix/runCrushInContainer `tasks/run-ci-jobs-locally-before-merge.md`
@@ -90,6 +90,21 @@ reach `make` lines the agent can run directly.
 4. **Roll out** to the other six repos with CI, one task per repo or one batch, as the
    maintainer prefers. Record where each vendored copy lives in this repo's `CLAUDE.md` list
    ("Where the vendored copies are").
+
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-01)
+
+1. The target is named `ci-local`.
+2. One batch: every repo with template-style CI gets it now, each on its own branch with its own task.
+3. "Just run it yourself": the agent decides the rest unattended.
+
+**Design change made during the work (the agent's call, under answer 3):** the tool reads the CI files and runs their
+`make` lines itself, instead of the Makefile listing the targets and a check comparing that list with the workflows.
+Both give the maintainer's `make ci-local`; this one has no list to fall out of step, so the drift check is not needed.
+The Makefile still carries the per-repo part: the `--skip` entries with their reasons.
+
+**Repos left out:** McNopperOpenGL and whitakers-words. Their workflows were written by their upstream authors
+(Norbert Nopper; Martin Keegan) and are not make-target wrappers (a three-OS CMake matrix; apt-get then `make`). A
+`ci-local` target there would edit upstream-owned build files for a gate that runs almost nothing.
 
 ## Open questions
 
