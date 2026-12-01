@@ -1,0 +1,28 @@
+./CodeTheClassics/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: shell(70) shell-exec(78) run(86) check(98) format(105) update-pins(113) 
+./Programming3DComputerGraphics/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: all(102) jupyter(153) format(177) update-pins(203) type-check(223) test(246) check-regions(261) docs(303) 
+./apue/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: shell(84) shell-exec(88) format(95) build(127) 
+./apue/musl/Makefile | shell-exec=0 | image-exists-checks=0 | image-prereq: 
+./epix-mirror/Makefile | shell-exec=1 | image-exists-checks=1 | image-prereq: all(99) 
+./geometricalgebra/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: all(104) shell-exec(143) jupyter(149) spyder(172) notebooks-ipynb(196) format(208) docs(231) test-all-dims(304) check-regions(315) check-generated(332) update-pins(354) check-notebooks(362) test(377) test-full(385) lean(393) dist(439) 
+./gltron/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: build(65) shell-exec(86) appimage(94) format(110) 
+./hanoi/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: shell-exec(52) docs(57) 
+./hanoi/android/Makefile | shell-exec=1 | image-exists-checks=1 | image-prereq: rust-toolchain-exists(102) shell(120) shell-exec(125) device-pair(158) 
+./hanoi/cpp/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: shell-exec(82) format(87) test(96) build(102) gui(118) wx(123) webassembly(128) 
+./hanoi/docs/Makefile | shell-exec=0 | image-exists-checks=0 | image-prereq: 
+./hanoi/python/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: shell-exec(89) format(94) test(103) type-check(109) cli(121) tui(126) wx(131) gl(140) 
+./hanoi/rust/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: shell-exec(86) format(91) check(100) test(106) test-lib(116) type-check(122) check-egui(134) check-tauri(140) cli(156) tui(161) wx(166) tauri(171) egui(176) egui-web(181) egui-serve(186) 
+./hanoi/workbook/Makefile | shell-exec=0 | image-exists-checks=0 | image-prereq: 
+./impo/Makefile | shell-exec=0 | image-exists-checks=0 | image-prereq: 
+./impo/study/Makefile | shell-exec=0 | image-exists-checks=0 | image-prereq: notebook-image(46) problem-notebooks(49) literacy-tests(56) cliff-notes(59) bank(62) test(65) format(68) shell(71) 
+./lldbassemblyhelper/lldbassemblyhelper/Makefile | shell-exec=0 | image-exists-checks=0 | image-prereq: all(22) 
+./modelviewprojection/modelviewprojection/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: all(102) jupyter(153) format(177) update-pins(203) type-check(225) test(251) check-regions(266) docs(308) 
+./musl/Makefile | shell-exec=0 | image-exists-checks=0 | image-prereq: 
+./n64/Ghostship/Makefile | shell-exec=0 | image-exists-checks=0 | image-prereq: 
+./runClaudeInContainer/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: all(268) shell-exec(332) format(347) 
+./runCrushInContainer/client/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: all(314) vendor(331) format(434) 
+./runCrushInContainer/server/Makefile | shell-exec=0 | image-exists-checks=0 | image-prereq: 
+./spimulator-examples/Makefile | shell-exec=0 | image-exists-checks=0 | image-prereq: all(4) html(13) shell(22) 
+./spimulator-examples/book/Makefile | shell-exec=0 | image-exists-checks=0 | image-prereq: 
+./spimulator/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: shell-exec(87) format(135) html(184) pdf(199) epub(214) 
+./spimulator/pgu/Makefile | shell-exec=0 | image-exists-checks=0 | image-prereq: format(70) html(87) pdf(96) epub(105) 
+./spimulator/tree-sitter/Makefile | shell-exec=0 | image-exists-checks=0 | image-prereq: 

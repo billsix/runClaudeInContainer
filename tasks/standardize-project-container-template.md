@@ -105,3 +105,15 @@ the baked-vs-bind-mount of the *setup*, not the launcher) is a separate migratio
   (full kinks log; archived).
 - `tasks/archive/2026/08/29/add-shell-exec-target.md` — the `shell-exec` reference implementation (archived).
 - runCrushInContainer: the sibling standardization task (same standard, that meta-repo's contract doc).
+
+## Added 2026-12-01: should every in-image target stop building the image?
+
+`tasks/shell-exec-checks-image-exists-across-projects.md` changes `shell-exec` and `update-pins` to
+test that the image exists instead of having `image` as a prerequisite (William Emerison Six <billsix@gmail.com>, 2026-12-01). The same change for
+every other target that runs in the image was left for this task to decide: 102 targets in 17
+Makefiles on 2026-12-01 (`shell`, `format`, `test`, `type-check`, `docs`, `jupyter`, `build` and the
+like; the list is that task's survey snapshot,
+`tasks/adhoc/shell-exec-checks-image-exists-across-projects/data/survey-2026-12-01.txt`, while that
+task is open). For it: a gate target declared `test: image` can re-run the whole `podman build` when
+nested. Against it: a fresh checkout would need `make image` before `make test`, and it is 102 edits
+across about ten repositories. Not decided.

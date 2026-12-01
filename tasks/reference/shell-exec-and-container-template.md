@@ -3,9 +3,10 @@
 **Reference document** — the design of the `shell-exec` target and the per-project template
 variations the fleet-wide fan-out (~45 projects, 2026-08-29) surfaced. States what is true; the
 *open* standardization migration is `tasks/standardize-project-container-template.md`. The
-cross-project *contract* (for all projects) lives in the personal overlay
-(`~/.ai-coding-conventions.personal.md`, source at `github.com/billsix/dotfiles`). Harvested from the
-now-archived `add-shell-exec-target.md` + `fan-out-shell-exec-to-projects.md`.
+cross-project *contract* (for all projects) lives in the personal overlay (the template half,
+github.com/billsix/dotfiles `.ai-coding-conventions.personal.template.md`); **a rule is stated there
+once, and this doc gives its reason, its worked example and the state of the fleet**. Harvested from
+the now-archived `add-shell-exec-target.md` + `fan-out-shell-exec-to-projects.md`.
 
 ## The design
 
@@ -23,8 +24,32 @@ runs a script/command in the *same* container env as `shell` and exits — no TT
 - **`entrypoint/shell.sh`** — `set -e` (fail-fast setup; use `-e` not `-u`), the project's setup, then
   **`exec bash "$@"`** (no args → interactive as before; a `-c '…'` payload → run it after setup, in a
   fresh bash not under `-e`). Interactive-only banners guarded on `[ "$#" -eq 0 ]`.
-- **Prereq rule:** `shell-exec` depends on **`image`, never `format`** — a runner must not reformat the
-  source as a side effect.
+- **Prereq rule: stated in the contract, not here** (github.com/billsix/dotfiles
+  `.ai-coding-conventions.personal.template.md`, the `shell-exec` bullet; this doc holds the reason
+  and the worked example, so the rule has one home). What the contract says, 2026-12-01: `shell-exec` has no prerequisites, neither `format` nor
+  `image`, and tests that the image exists. **Why not `format`:** a runner must not reformat the source
+  as a side effect. **Why not `image`:** the prerequisite runs `podman build` on every use. Nested in
+  the sandbox the cache can miss and the whole build re-runs, and where the `Dockerfile` copies the
+  working tree (`COPY . /<mount>`) each use re-bakes whatever the tree holds, including a tree broken
+  on purpose for a proof (which happened in github.com/billsix/epix-mirror, 2026-11-30). The worked
+  example:
+
+  ```make
+  # First line of a target that runs in the image and must not build it: say what to run
+  # when the image is absent.
+  REQUIRE_IMAGE = @$(CONTAINER_CMD) image exists $(CONTAINER_NAME) || \
+  	{ echo "no '$(CONTAINER_NAME)' image: run 'make image' first"; exit 2; }
+
+  shell-exec: ## Run a script/command in the shell env (no TTY): make shell-exec SCRIPT=path | CMD='...'
+  	@[ -n "$(SCRIPT)$(CMD)" ] || { echo 'usage: make shell-exec SCRIPT=<path> | CMD="..."'; exit 2; }
+  	$(REQUIRE_IMAGE)
+  	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh $(SHELL_EXEC_ARGS)
+  ```
+
+  The usage guard comes first, so a bare `make shell-exec` prints usage whether or not an image
+  exists. Exit status 2 and a message naming the command to run are the same shape as the capability
+  probe in `tasks/reference/makefile-feature-flag-guards.md`. The contract gives `update-pins` the
+  same line, for the same reason.
 - **`SCRIPT=` needs the script under a mounted path.** Whole-repo mount (the default) → any path works;
   a *selective-mount* project (only some files) is limited to `CMD=` / mounted-path scripts, noted
   in-Makefile.
@@ -49,9 +74,10 @@ Likewise make expands `$var` inside `CMD` (`$n` → empty, `$st` → `t`): write
 variables in a `CMD`. Use `SCRIPT=<repo-relative path>` for anything beyond a quote-free, variable-free
 one-liner (a saved script under `tasks/adhoc/<slug>/` doubles as the committed record of the gate).
 
-**A make gotcha worth keeping:** `make shell-exec` with no args runs the `image`/`format` PREREQUISITE
-before the empty-guard fires (prereqs run before the recipe) — so on a prereq-carrying project a bare
-invocation builds/reformats, then prints usage. Test the guard via `make -n` on prereq projects.
+**A make gotcha worth keeping:** prerequisites run before the recipe, so on a Makefile whose
+`shell-exec` still carries an `image` or `format` prerequisite, a bare `make shell-exec` builds or
+reformats first and only then prints usage. Test such a guard with `make -n`. With the prerequisite
+gone the guard is the first thing that runs.
 
 ## Compiled-language projects (C/C++): bake the build, rebuild on entry
 
@@ -83,13 +109,27 @@ beside it; its top-level `Dockerfile`/`Makefile`/`entrypoint/` are the reference
   the cross-project contract in the personal overlay (`~/.ai-coding-conventions.personal.md`),
   alongside the `shell-exec` half — update it there too.
 
+## Published ports: loopback only
+
+The rule is the contract's (github.com/billsix/dotfiles
+`.ai-coding-conventions.personal.template.md`, the bullet after the `-it` rule): a published port is bound to the loopback address, `-p 127.0.0.1:8888:8888`.
+The reason: `-p 8888:8888` listens on every interface of the host, and the JupyterLab these projects
+start has no token and runs as root in the container, so anyone who can reach the host on that port
+gets a root shell in a container with the repository mounted. First applied in
+github.com/billsix/epix-mirror (2026-11-30), whose `make jupyter` had published it on every interface.
+
 ## Applied (2026-08-29) + still open
 
 - **Applied everywhere:** the `shell`/`shell-exec` pair + `SHELL_RUN_FLAGS` + `exec bash "$@"` +
   `set -e` (core 9 incl. graphicalcontainer standardized-in; billsEmacs 20; osbooks 16; runCrush
-  client). `shell-exec: image` (not `format`). `USE_X`→`X_FLAGS_FOR_CONTAINER` (mvp, apue).
+  client). `shell-exec` without a `format` prerequisite. `USE_X`→`X_FLAGS_FOR_CONTAINER` (mvp, apue).
 - **Also done 2026-08-29:** runCrush client launcher bind-mounted (was baked) — the metaproject you
   actively develop shouldn't need a 22 GB rebuild to tweak `shell.sh`.
+- **Still open** (`tasks/shell-exec-checks-image-exists-across-projects.md`): the image-exists check
+  in place of the `image` prerequisite. On 2026-12-01 only epix-mirror had it (with the image check
+  ahead of the usage guard); 11 Makefiles gave `shell-exec` the prerequisite, this repository's among
+  them, 3 had neither the prerequisite nor the check, and 4 gave `update-pins` the prerequisite. The
+  loopback rule above has not been surveyed across the projects.
 - **Still open** (`standardize-project-container-template.md`): the cosmetic path unification (one
   `shell.sh` path, `/usr/local/bin/shell.sh`) across the remaining `/shell.sh` projects; encode the
   full conformance checklist in the contract doc. (regardingBritt's baked launcher is left as-is — a
@@ -98,6 +138,10 @@ beside it; its top-level `Dockerfile`/`Makefile`/`entrypoint/` are the reference
 ## Cross-links
 
 - `tasks/standardize-project-container-template.md` — the open migration + the agreed standard.
+- `tasks/shell-exec-checks-image-exists-across-projects.md` — the open migration to the image-exists
+  check, with its survey script.
+- `tasks/reference/makefile-feature-flag-guards.md` — the guard shapes for a target whose tool exists
+  only under a build flag; `$(REQUIRE_IMAGE)` is the same idea for the image itself.
 - Personal overlay (`ai-coding-conventions.personal.md`) — the cross-project Makefile/entrypoint *contract* (has the `shell-exec` half).
 - `tasks/archive/2026/08/29/add-shell-exec-target.md` / `.../fan-out-shell-exec-to-projects.md` — work records.
 - The bulk codemod (`tasks/adhoc/fan-out-shell-exec/apply_bulk.py`) — one-shot; removed at archive (in git history).

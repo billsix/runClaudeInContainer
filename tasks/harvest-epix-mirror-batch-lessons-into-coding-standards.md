@@ -1,6 +1,6 @@
 # Harvest the epix-mirror review-follow-ups batch into the C++, C and Python reference docs
 
-**Status:** proposed — open questions below block the edits
+**Status:** proposed — all five questions answered 2026-12-01 (see "Decisions"); needs go-ahead
 **Priority:** 5 (no deadline; the lessons are fresh and the evidence is one branch)
 **Difficulty:** 3 (prose additions to eight reference docs, then a byte-identical re-copy downstream)
 **Created:** 2026-12-01 (William Emerison Six <billsix@gmail.com>: "if you learned anything along the way of refactoring the codebase … tell me about it, and we can update the C/C++/Python advice in runClaudeInContainer and runCrushInContainer", then "make a task in both")
@@ -33,7 +33,7 @@ byte-identical across the three places on 2026-12-01. Edit only here; the Crush 
 
 **Which docs** (all in `tasks/reference/`): `cpp-coding-standard.md`, `c-coding-standard.md`,
 `cpp-ownership-migration.md`, `cpp-build-modernization.md`, `cpp-python-bindings.md`,
-`python-coding-standard.md`, `shell-and-gate-scripts.md`, `codegen-conventions.md`, and (open question
+`python-coding-standard.md`, `shell-and-gate-scripts.md`, `codegen-conventions.md`, and (decision
 5) `shell-exec-and-container-template.md`.
 
 **How to write an entry.** The docs state what is true now. Give the rule, then one line of evidence
@@ -64,7 +64,7 @@ Each item: the rule, the evidence, and where the search found the doc silent.
 2. **A library's singleton is a function-local static value.** `static T x; return x;` in the accessor,
    where the code had `static auto* x(new T); return *x;` (twenty of them in epix-mirror). The section
    "Stored borrows and 'manager' classes" says process-wide singletons are owned by one application
-   object, which a library does not have (open question 3). Two conditions: no singleton's destructor
+   object, which a library does not have (decision 3). Two conditions: no singleton's destructor
    reaches another singleton, and the exit path is checked with a real process exit, including a Python
    interpreter with the extension loaded. The never-freed `new` is the usual defence against
    destruction order and is still right when a destructor does reach another global.
@@ -89,7 +89,7 @@ Each item: the rule, the evidence, and where the search found the doc silent.
    undefined overload of a defined name, which a search by name misses. Limit: two overloads with the
    same parameter count look alike. `cpp-python-bindings.md` has the `nm` check for the binding case
    only.
-7. **The doctest rule has an exception for a fork that tracks upstream** (open question 4). The
+7. **The doctest rule has an exception for a fork that tracks upstream** (decision 4). The
    section "Tests — doctests by default, beside the code" puts a `TEST_CASE` in the source file. In a
    fork that merges from upstream, that is drift in every file it touches. epix-mirror keeps one
    `tests/regressions.cc`, one case per fixed bug, compiled against the library and run under both
@@ -100,7 +100,7 @@ Each item: the rule, the evidence, and where the search found the doc silent.
 
 ### `tasks/reference/c-coding-standard.md`
 
-9. **The four unsigned shapes of item 1, in C terms** (open question 1). The doc already says unsigned
+9. **The four unsigned shapes of item 1, in C terms** (decision 1). The doc already says unsigned
    arithmetic wraps and that mixing converts the signed operand; it does not name `n - 1` on a zero
    count or a signed difference passed as a `size_t`. There is no C incident to cite: the evidence is
    C++.
@@ -144,7 +144,7 @@ Each item: the rule, the evidence, and where the search found the doc silent.
 
 ### `tasks/reference/shell-and-gate-scripts.md`
 
-17. **Every new gate gets a negative control** (open question 2). Break the thing the gate guards,
+17. **Every new gate gets a negative control** (decision 2). Break the thing the gate guards,
     watch the gate fail and name it, restore. The batch did this five times: two deliberately broken
     figures for the sanitizer gate, an unused variable in `src/` and one in the binding for `-Werror`, a
     type error for the type check, an edited library for the port harness. No shared doc states the
@@ -156,7 +156,7 @@ Each item: the rule, the evidence, and where the search found the doc silent.
 20. **A tool whose exit status does not report failure is checked by its output.** `elaps` exits 0
     whether or not it wrote an image; the caller tests for the image and raises with the toolchain's
     last lines.
-21. **A utility target does not depend on the image-build target** (open question 5). `shell-exec` and
+21. **A utility target does not depend on the image-build target** (decision 5). `shell-exec` and
     `update-pins` had `image` as a prerequisite, so every use ran `podman build`, which copies the
     working tree into the image. During a proof that copied a deliberately broken library into the
     image's installed copy. They now test that the image exists and name `make image` when it does
@@ -210,32 +210,50 @@ Each item: the rule, the evidence, and where the search found the doc silent.
     in the part on acting on a record. Decide while editing; if it does not fit, record it here as
     declined.
 
+## Progress
+
+- **2026-12-01: item 21 is written.** `tasks/reference/shell-exec-and-container-template.md` has the
+  new "Prereq rule" (no `image` prerequisite; `$(REQUIRE_IMAGE)`; `update-pins` too), the rewritten
+  make gotcha, and a section "Published ports: loopback only". Item 21 was listed above under
+  `shell-and-gate-scripts.md`; by decision 5 it went into the container-template doc instead, and
+  nothing about it was added to `shell-and-gate-scripts.md`. The cross-project contract in the
+  personal overlay's template half (github.com/billsix/dotfiles
+  `.ai-coding-conventions.personal.template.md`) got the same three changes the same day: the
+  `shell-exec` prereq rule, a loopback-port bullet, and both in the conformance checklist, plus the
+  image test on `update-pins`. Items 1 to 20 and 22 to 30 are not started.
+
 ## Plan
 
-- [ ] Wait for the answers to the open questions; write them into this doc.
+- [x] Questions 1 to 4 answered and recorded under "Decisions" (2026-12-01).
+- [x] Question 5 answered and recorded (2026-12-01).
 - [ ] Confirm `review-follow-ups-2` is merged in github.com/billsix/epix-mirror, so the cited archive
       paths resolve on `master`.
 - [ ] Run the warning-flag experiment of item 1 in the sandbox (`g++` and `clang++` are both present;
       verify, do not assume) and keep the scratch file out of the repository.
 - [ ] Per doc, in the order above: read it, add the items, keep each next to the passage it extends.
-- [ ] Update the shared `CLAUDE.md` only if an answer asks for an inline rule (open question 2), and
+- [ ] Update the shared `CLAUDE.md` only if an answer asks for an inline rule (decision 2), and
       keep it to one sentence that points at the reference doc.
 - [ ] Run this repository's format gate; stage the edited docs by path.
 - [ ] Hand off to the Crush task named in `**Next:**`.
 
-## Open questions
+## Decisions
 
-1. **C doc.** Should item 9 go into `tasks/reference/c-coding-standard.md` with C++ evidence only?
-   Recommendation: yes, the four unsigned shapes only, marked as carried over from C++.
-2. **Negative controls.** Item 17 as (a) a section in `tasks/reference/shell-and-gate-scripts.md`
-   only, or (b) that plus one sentence in the shared `CLAUDE.md` under "Verification gates in nested
-   containers"? Recommendation: (b), since the rule applies each time a gate is added and the
-   reference doc is read on demand.
-3. **Singletons.** Item 2 as (a) the rule for libraries only, leaving "owned by one application
-   object" as the rule for applications, or (b) the rule everywhere? Recommendation: (a).
-4. **Doctest exception.** Should item 7 become a general exception in the C++ standard ("a fork that
-   merges from upstream keeps its tests in its own files")? Recommendation: yes.
-5. **Container items.** Item 21 as (a) entries written in this task, in
-   `tasks/reference/shell-exec-and-container-template.md`, or (b) left to
-   `tasks/standardize-project-container-template.md`, which already covers the template?
-   Recommendation: (a) for the doc entry; applying it to other projects' Makefiles is (b)'s work.
+Answered by the maintainer (William Emerison Six <billsix@gmail.com>, 2026-12-01); the numbers are the open questions as first asked.
+
+1. **C doc: yes.** Item 9 goes into `tasks/reference/c-coding-standard.md`, the four unsigned shapes
+   only, marked as carried over from C++ evidence.
+2. **Negative controls: both places** (the recommendation, accepted). Item 17 is a section in
+   `tasks/reference/shell-and-gate-scripts.md` and one sentence in the shared `CLAUDE.md` under
+   "Verification gates in nested containers", because the rule applies each time a gate is added and
+   the reference doc is read only on demand.
+3. **Singletons: libraries only** (the recommendation, accepted). Item 2 is the rule for a library;
+   "owned by one application object" stays the rule for an application.
+4. **Doctest exception: yes.** Item 7 becomes a general exception in the C++ standard.
+5. **The `shell-exec` prerequisite: change the fleet rule** (William Emerison Six <billsix@gmail.com>, 2026-12-01; the maintainer chose this over
+   the recommendation, which was to keep the rule and record epix-mirror as an exception).
+   `tasks/reference/shell-exec-and-container-template.md` says `shell-exec` depends on `image`; it
+   will say that the target tests that the image exists, names `make image` when it does not, and
+   never builds. This task writes that into the doc, with the `127.0.0.1` rule for a token-less
+   JupyterLab. Applying it to the other projects' Makefiles is
+   `tasks/shell-exec-checks-image-exists-across-projects.md`; whichever of the two tasks runs first
+   rewrites the doc's "Prereq rule", and the other checks it.
