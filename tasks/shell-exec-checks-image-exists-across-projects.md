@@ -1,8 +1,8 @@
 # `make shell-exec` checks that the image exists, and never builds it, in every project
 
-**Status:** decided, ready to implement — needs go-ahead to start
+**Status:** ready — go-ahead given (William Emerison Six <billsix@gmail.com>, 2026-12-01), in the overnight batch on branch `overnight-2026-12-01`; not started
 **Priority:** 5 (no deadline; each project works as it is)
-**Difficulty:** 4 (a few lines per Makefile, but 46 Makefiles in 20 repositories on the current machine, 20 of them one near-identical Makefile per language in billsEmacsConfigs)
+**Difficulty:** 4 (a few lines per Makefile, but 47 Makefiles in 20 repositories on the current machine, 20 of them one near-identical Makefile per language in billsEmacsConfigs)
 **Created:** 2026-12-01 (William Emerison Six <billsix@gmail.com>: "go with b, and make a task in runClaudeInContainer to do that to all of my projects that exist in /mnt/sda1/git/ that don't do it that way")
 **Source:** `tasks/harvest-epix-mirror-batch-lessons-into-coding-standards.md`, item 21 and decision 5
 **Re-surveyed:** 2026-12-01 on the maintainer's other machine, where the checkouts are in `/mnt/sda1/`, not `/mnt/sda1/git/` (William Emerison Six <billsix@gmail.com>: "we are on a different machine now … update the task to everything in /mnt/sda1/ that seems reasonable"); see "What the survey found".
@@ -64,7 +64,7 @@ line per Makefile: whether it defines `shell-exec`, how many `image exists` test
 target with an `image` prerequisite. It searches the directory that holds this repository by default
 (three levels deep), so it follows the checkouts to whichever machine runs it. Two snapshots, both
 2026-12-01: `data/survey-2026-12-01.txt` (the first machine, 28 Makefiles) and
-`data/survey-2026-12-01-mnt-sda1.txt` (the current machine, `/mnt/sda1/`, 66 Makefiles), both under
+`data/survey-2026-12-01-mnt-sda1.txt` (the current machine, `/mnt/sda1/`, 67 Makefiles after the maintainer pulled hanoi), both under
 `tasks/adhoc/shell-exec-checks-image-exists-across-projects/`. Re-run the script before starting.
 
 ## What the survey found (2026-12-01, `/mnt/sda1/`)
@@ -73,10 +73,10 @@ Paths are relative to `/mnt/sda1/`. A repository is in scope when one of its rem
 (`github.com/billsix/` or the Pi box) and it is maintained; the first machine's list was replaced, not
 merged, since this machine has a different set of checkouts.
 
-**`shell-exec` has the `image` prerequisite (39 Makefiles, 17 repositories):** `CodeTheClassics/Makefile`,
+**`shell-exec` has the `image` prerequisite (40 Makefiles, 17 repositories):** `CodeTheClassics/Makefile`,
 `Craft/Makefile`, `OpenGLSuperBibleV4Code/Makefile`, `apue/Makefile`, `buildLineageOS/Makefile`,
 `duckgamevst/Makefile`, `essentialsOfProgrammingLanguages2ndEdition/Makefile`, `geometricalgebra/Makefile`,
-`gltron/Makefile`, `graphicalcontainer/Makefile`, `hanoi/Makefile`, `hanoi/cpp/Makefile`, `hanoi/python/Makefile`,
+`gltron/Makefile`, `graphicalcontainer/Makefile`, `hanoi/Makefile`, `hanoi/android/Makefile` (it already has an `image exists` check on another target, see Context), `hanoi/cpp/Makefile`, `hanoi/python/Makefile`,
 `hanoi/rust/Makefile`, `methodfinder/Makefile`, `runClaudeInContainer/Makefile` (this repository),
 `smc/Makefile`, `spimulator/Makefile`, `texExpToPng/Makefile`, and the 20 per-language Makefiles of
 `billsEmacsConfigs/` (`bash`, `c`, `cpp`, `csharp`, `go`, `haskell`, `java`, `kotlin`, `ksh`, `nushell`, `ocaml`,
@@ -106,7 +106,7 @@ do not change in this task (decision 1).
 - `galgebra/doc/Makefile`: an upstream-only checkout (github.com/pygae/galgebra), read-only.
 - `n64/`: its checkouts sit deeper than the survey's three levels and were upstream checkouts with nothing to
   do on the first machine (`n64/Ghostship`); not re-checked here.
-- On the first machine but not checked out here: `hanoi/android`, `musl`, `spimulator-examples`.
+- On the first machine but not checked out here: `musl`, `spimulator-examples`.
 
 **No `shell-exec` and no `update-pins` prerequisite, nothing to do:** `Craft/debugBuild`,
 `Craft/sanitizeBuild-address`, `Craft/sanitizeBuild-undefined`, `McNopperOpenGL`, `apue/musl`, `buildGZDoom`,
@@ -147,7 +147,7 @@ do not change in this task (decision 1).
 1. **Scope: `shell-exec` and `update-pins` only** (William Emerison Six <billsix@gmail.com>, 2026-12-01; the recommendation, accepted).
    `shell-exec` changes in the 14 Makefiles that need it and `update-pins` in the 4 that give it the
    `image` prerequisite, about 18 targets, which is what epix-mirror did. (On the current machine,
-   `/mnt/sda1/`, that is 42 `shell-exec` targets and 4 `update-pins`; "What the survey found".) The alternative, every target
+   `/mnt/sda1/`, that is 43 `shell-exec` targets and 4 `update-pins`; "What the survey found".) The alternative, every target
    that runs in the image (those 18 plus the other 102: `shell`, `format`, `test`, `docs`, …, leaving
    only `all: image shell` to build), was not chosen for this task: it is six times the edits and
    changes what `make test` does on a fresh checkout in every project. It is recorded as an open item

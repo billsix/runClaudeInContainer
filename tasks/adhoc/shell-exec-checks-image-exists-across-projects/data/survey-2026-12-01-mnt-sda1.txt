@@ -38,6 +38,7 @@
 ./gltron/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: build(68) shell-exec(89) appimage(97) format(113) 
 ./graphicalcontainer/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: shell(47) shell-exec(51) gtk4-demo(59) qt-demo(69) glxgears(80) vkcube(90) 
 ./hanoi/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: shell-exec(52) docs(57) 
+./hanoi/android/Makefile | shell-exec=1 | image-exists-checks=1 | image-prereq: rust-toolchain-exists(102) shell(120) shell-exec(125) device-pair(158) 
 ./hanoi/cpp/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: shell-exec(82) format(87) test(96) build(102) gui(118) wx(123) webassembly(128) 
 ./hanoi/docs/Makefile | shell-exec=0 | image-exists-checks=0 | image-prereq: 
 ./hanoi/python/Makefile | shell-exec=1 | image-exists-checks=0 | image-prereq: shell-exec(89) format(94) test(103) type-check(109) cli(121) tui(126) wx(131) gl(140) 
