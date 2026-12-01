@@ -50,17 +50,65 @@ with the work it belongs to, and commit only when it is clean.
 - **A rewrite outside your work means the baseline was red.** A whole-tree formatter on a red baseline rewrites files you
   never touched; commit those separately with an honest message, or report them, never folded into your work commit.
   Where a full `make format` would sweep a red tree, run the formatter on your changed files only and say so.
-- **Once per batch, and before asking me to merge, run CI's exact command the way CI runs it** (`make check-format
-  MINIMAL_IMAGE=1` where CI builds the lean image), **in a freshly built image**, under a separate tag if the everyday
-  image must stay (`make image MINIMAL_IMAGE=1 CONTAINER_NAME=<name>-lean`). CI builds its image on every push, so it
-  runs today's version of every tool the image does not pin; an image built days ago runs older ones and can pass what
-  CI fails.
+- **Before asking me to merge, run every CI job, not only the format job: `make ci-local`** (next section). CI builds
+  its image on every push, so it runs today's version of every tool the image does not pin; an image built days ago
+  runs older ones and can pass what CI fails.
 - **An unpinned gate tool is a finding.** A formatter, linter or type checker installed from a distro package (dnf) or
   without a version in `constraints.txt` will drift; say so and propose pinning it in the venv (see the
   python-coding-standard doc, "Pin direct dependencies").
 
 Incident: geometricalgebra's CI format job failed on three pushes because Fedora's unpinned `ty` renamed a rule, while the older local image passed; record: github.com/billsix/geometricalgebra `tasks/archive/2026/12/01/fix-ci-format-ty-rule-renamed.md`. `make format` in the maintainer's 4-day-old image (ty 0.0.99) was clean; CI's fresh image had
 ty 0.0.107, which warns on every `# ty: ignore[invalid-method-override]` (renamed `incompatible-method-override`).
+
+## Run every CI job locally before asking to merge: `make ci-local`
+
+(William Emerison Six <billsix@gmail.com>, 2026-12-01.) Before asking me to merge, run `make ci-local` in each repo the
+branch touches that has CI, and put its summary in the request. The target is local only; no workflow calls it.
+
+- **What it runs.** The project's CI files are thin wrappers over the Makefile, so the local gate is the same `make`
+  lines. `tools/ci_local.py` (a shared, vendored tool; canonical in github.com/billsix/runClaudeInContainer
+  `tasks/reference/ci_local.py`) reads `.github/workflows/*.yml` and `.gitlab-ci.yml` each time it runs and runs every
+  step whose command is all `make` lines, in the step's `working-directory`, with `CI=true` and `bash -e`. A job added
+  to a workflow is run the next time, so there is no target list to keep in step with the CI files.
+- **Fresh images.** It sets `BUILDAH_LAYERS=false`, so every `podman build` the targets start skips the layer cache, the
+  way a runner builds (`docker` ignores the variable). `make ci-local CACHED=1` reuses the cache for a quick rerun; it
+  is not the merge gate.
+- **What it does not run, and says so.** A step that is not a `make` command (`apt-get`, `cmake`), uses a workflow
+  expression (`${{ matrix.book }}`), has an `if:` that is false on Linux or that it cannot evaluate, or runs in another
+  shell; a job on Windows or macOS only; a job that mentions `secrets.` (it logs in, publishes or deploys); and what the
+  Makefile names with `--skip FILE[:JOB]=REASON`. The merge request lists those as unverified locally.
+- **Every job runs; the summary is the report.** Within a job the first failure ends it, as on a runner; the other jobs
+  still run. One line per job (`PASS`, `FAIL`, `NOT RUN`, `SKIPPED`), the not-run steps, and the log directory. Exit 1 if
+  any job failed.
+- **It is slow by design.** It builds an image per job, as CI does (geometricalgebra's suite alone runs ~35 min on a
+  runner). Run it once per batch, before the merge request; the per-commit gate stays `make format`.
+- **The target**, after the project's other gates in its `Makefile`:
+
+  ```make
+  .PHONY: ci-local
+  ci-local: ## (local only) Run every CI job's make commands, images built fresh (CACHED=1 reuses the cache)
+  	python3 tools/ci_local.py $(if $(filter 1,$(CACHED)),--cached) --skip release.yml='publishes a release on a tag'
+  ```
+
+  `--skip` only where a job must not run here and the tool would not already leave it out; give the reason.
+  `python3 tools/ci_local.py --list` prints the plan without running anything. It needs PyYAML (`python3-pyyaml`).
+- **A red job: read its step log before touching code.** The tool prints the last 30 lines and the log path. Two
+  kinds of red came up in the first rollout (2026-12-01), and only one was the code's fault:
+  - **An unpinned gate tool drifted.** impo's `type-check` failed because Fedora's `ty` 0.0.107 renamed the rule for
+    `from lxml import etree` (`import-not-found` to `missing-module-member`). CI would have failed the same way on its
+    next push. Fix the code, and propose pinning the tool.
+  - **A download in the image build failed.** hanoi's rust image failed at the Deno download with HTTP 618 from
+    GitHub's release-asset CDN, which answers that now and then (one fetch in twenty, probed). A build-time `curl` of
+    a GitHub release asset takes `--retry 5 --retry-all-errors`: plain `--retry` covers only 408, 429 and 5xx. Rerun
+    just the red jobs with `python3 tools/ci_local.py --only FILE:JOB`, fresh as before.
+- **Where it does not fit.** A fork whose CI belongs to its upstream (McNopperOpenGL's three-OS CMake matrix,
+  whitakers-words' apt-get + `make`) gets no `ci-local` target, so its build files stay mergeable with upstream; there,
+  run what the Linux job runs by hand and say what you ran.
+
+Why a tool that reads the CI files instead of a Makefile list checked against them: the maintainer proposed a target
+whose prerequisites are the CI targets, with a check on every workflow change; reading the workflows directly gives the
+same target with nothing to fall out of step. Record: github.com/billsix/runClaudeInContainer
+`tasks/archive/2026/12/01/run-ci-jobs-locally-before-merge.md`.
 
 
 ## The authorized-batch workflow, end to end (unsigned commits → branch → per-task loop → merge)
