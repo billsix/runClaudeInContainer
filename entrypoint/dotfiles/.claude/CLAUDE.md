@@ -492,6 +492,14 @@ and the say-so doesn't carry to the next session. Full choreography:
 word it ("turn gpg signing off temporarily", "commit unsigned"), this is what I mean
 (William Emerison Six <billsix@gmail.com>, 2026-11-30).
 
+**Run the repo's format gate before every commit you make** (William Emerison Six <billsix@gmail.com>, 2026-12-01): `make format`, or the steps
+its CI format job runs, on the tree you are about to commit; commit what it rewrote with the work, and commit only on a
+clean result (if it rewrites files your work did not touch, the baseline was red: commit that separately or report it).
+**Once per batch, and before asking me to merge, also run CI's exact format command** (e.g. `make check-format
+MINIMAL_IMAGE=1`) **in a freshly built image**: an older image hides drift in any gate tool it does not pin, and CI always
+builds fresh (geometricalgebra's CI format job failed on three pushes because Fedora's unpinned `ty` renamed a rule, while the older local image passed; record: github.com/billsix/geometricalgebra `tasks/archive/2026/12/01/fix-ci-format-ty-rule-renamed.md`). Say so when a gate tool is unpinned, and propose pinning it. Detail:
+`~/.claude/reference/git-workflow-conventions.md`.
+
 **Build every image yourself during a batch, nested, however large.** I'm not around to run
 `make image` on the host, so don't ask me to, even when the shell warns of no native overlay diff
 (then accept the slow commits). Note the build in the task doc, and check `pgrep -fa "podman build"`

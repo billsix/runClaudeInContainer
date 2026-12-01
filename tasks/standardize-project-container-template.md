@@ -86,7 +86,7 @@ not `COPY`'d (github.com/billsix/runClaudeInContainer
    prerequisite does not. `shell-exec` now has no prerequisite and tests that the image exists. The
    rule is in github.com/billsix/dotfiles `.ai-coding-conventions.personal.template.md`, the reason in
    `tasks/reference/shell-exec-and-container-template.md`, and the migration is
-   `tasks/shell-exec-checks-image-exists-across-projects.md`.
+   `tasks/archive/2026/12/01/shell-exec-checks-image-exists-across-projects.md` (done 2026-12-01).
 3. **#9 `graphicalcontainer`: standardize INTO the template.** ✅ decided AND **applied** 2026-08-29:
    added `entrypoint/shell.sh` (`set -e` + `exec bash "$@"`), a repo mount at `/$(CONTAINER_NAME)`, a
    bind-mounted launcher, and the `shell`/`shell-exec` pair (`make shell-exec CMD='glxgears'` runs a demo
@@ -113,12 +113,12 @@ the baked-vs-bind-mount of the *setup*, not the launcher) is a separate migratio
 
 ## Added 2026-12-01: should every in-image target stop building the image?
 
-`tasks/shell-exec-checks-image-exists-across-projects.md` changes `shell-exec` and `update-pins` to
+`tasks/archive/2026/12/01/shell-exec-checks-image-exists-across-projects.md` changed `shell-exec` and `update-pins` to
 test that the image exists instead of having `image` as a prerequisite (William Emerison Six <billsix@gmail.com>, 2026-12-01). The same change for
 every other target that runs in the image was left for this task to decide: 102 targets in 17
 Makefiles on 2026-12-01 (`shell`, `format`, `test`, `type-check`, `docs`, `jupyter`, `build` and the
-like; the list is that task's survey snapshot,
-`tasks/adhoc/shell-exec-checks-image-exists-across-projects/data/survey-2026-12-01.txt`, while that
-task is open). For it: a gate target declared `test: image` can re-run the whole `podman build` when
+like; the list was that task's survey snapshot, now in git history under
+`tasks/adhoc/shell-exec-checks-image-exists-across-projects/data/`; on the second machine it was 163
+targets in 45 Makefiles). For it: a gate target declared `test: image` can re-run the whole `podman build` when
 nested. Against it: a fresh checkout would need `make image` before `make test`, and it is 102 edits
 across about ten repositories. Not decided.

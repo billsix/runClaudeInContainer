@@ -255,5 +255,5 @@ Answered by the maintainer (William Emerison Six <billsix@gmail.com>, 2026-12-01
    will say that the target tests that the image exists, names `make image` when it does not, and
    never builds. This task writes that into the doc, with the `127.0.0.1` rule for a token-less
    JupyterLab. Applying it to the other projects' Makefiles is
-   `tasks/shell-exec-checks-image-exists-across-projects.md`; whichever of the two tasks runs first
-   rewrites the doc's "Prereq rule", and the other checks it.
+   `tasks/archive/2026/12/01/shell-exec-checks-image-exists-across-projects.md` (done 2026-12-01, after the doc's "Prereq rule" was rewritten); this task checks
+   the doc against it.

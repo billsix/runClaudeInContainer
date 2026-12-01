@@ -125,11 +125,12 @@ github.com/billsix/epix-mirror (2026-11-30), whose `make jupyter` had published 
   client). `shell-exec` without a `format` prerequisite. `USE_X`→`X_FLAGS_FOR_CONTAINER` (mvp, apue).
 - **Also done 2026-08-29:** runCrush client launcher bind-mounted (was baked) — the metaproject you
   actively develop shouldn't need a 22 GB rebuild to tweak `shell.sh`.
-- **Still open** (`tasks/shell-exec-checks-image-exists-across-projects.md`): the image-exists check
-  in place of the `image` prerequisite. On 2026-12-01 only epix-mirror had it (with the image check
-  ahead of the usage guard); 11 Makefiles gave `shell-exec` the prerequisite, this repository's among
-  them, 3 had neither the prerequisite nor the check, and 4 gave `update-pins` the prerequisite. The
-  loopback rule above has not been surveyed across the projects.
+- **Done 2026-12-01** (`tasks/archive/2026/12/01/shell-exec-checks-image-exists-across-projects.md`): every maintained project's `shell-exec`
+  (43 Makefiles in 20 repositories on the second machine, the 20 per-language Makefiles of billsEmacsConfigs
+  among them) and the 4 `update-pins` that had the prerequisite test that the image exists, with the usage
+  guard first; epix-mirror's two lines were swapped into that order. hanoi's `android/Makefile` already
+  checked through its own `image-exists` target. Still open: the loopback rule above has not been surveyed
+  across the projects.
 - **Still open** (`standardize-project-container-template.md`): the cosmetic path unification (one
   `shell.sh` path, `/usr/local/bin/shell.sh`) across the remaining `/shell.sh` projects; encode the
   full conformance checklist in the contract doc. (regardingBritt's baked launcher is left as-is — a
@@ -138,8 +139,8 @@ github.com/billsix/epix-mirror (2026-11-30), whose `make jupyter` had published 
 ## Cross-links
 
 - `tasks/standardize-project-container-template.md` — the open migration + the agreed standard.
-- `tasks/shell-exec-checks-image-exists-across-projects.md` — the open migration to the image-exists
-  check, with its survey script.
+- `tasks/archive/2026/12/01/shell-exec-checks-image-exists-across-projects.md` — the migration to the image-exists
+  check (done 2026-12-01); its survey script is in git history.
 - `tasks/reference/makefile-feature-flag-guards.md` — the guard shapes for a target whose tool exists
   only under a build flag; `$(REQUIRE_IMAGE)` is the same idea for the image itself.
 - Personal overlay (`ai-coding-conventions.personal.md`) — the cross-project Makefile/entrypoint *contract* (has the `shell-exec` half).

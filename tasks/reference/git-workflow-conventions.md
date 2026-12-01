@@ -41,6 +41,28 @@ occasion that *also* triggers it.
 
 **Harvest from git, NOT from session memory — and include the STAGED/UNSTAGED work, not just the commits.** (Learned 2026-09-26, folding a real slip into the rule.) Reconstruct the play-by-play from `git`, not from what you remember doing this session: conversation context is **lossy once it has been summarized** and cannot be re-derived, so a memory-sourced record is both incomplete and unverifiable — read the artifacts even when you think you remember. Read `git log <upstream>..HEAD` (the commits) **and** `git diff <upstream>..HEAD` (their combined surface). **Crucial gotcha: `<upstream>..HEAD` is commits ONLY.** When part of the work is already committed but the rest is still staged — e.g. I committed some of it mid-session and you staged the remainder — `git log`/`git diff <upstream>..HEAD` **silently omits the staged/unstaged half**, so also read `git diff --cached` (staged) and `git diff` (unstaged) and fold all three sources into the record. **Decide whether the task is actually *done* from those same artifacts** — the diff, the passing gate output, and the sibling-task boundaries — not from a recollection that you finished it (a sibling task can look done from memory while its real scope is untouched).
 
+## Run the format gate before every commit you make
+
+(William Emerison Six <billsix@gmail.com>, 2026-12-01.) Whenever you commit (only when I've authorized it), run the gate the repository's CI format job runs first:
+`make format`, or the steps `make check-format` runs, on the tree you are about to commit. Commit what it rewrote together
+with the work it belongs to, and commit only when it is clean.
+
+- **A rewrite outside your work means the baseline was red.** A whole-tree formatter on a red baseline rewrites files you
+  never touched; commit those separately with an honest message, or report them, never folded into your work commit.
+  Where a full `make format` would sweep a red tree, run the formatter on your changed files only and say so.
+- **Once per batch, and before asking me to merge, run CI's exact command the way CI runs it** (`make check-format
+  MINIMAL_IMAGE=1` where CI builds the lean image), **in a freshly built image**, under a separate tag if the everyday
+  image must stay (`make image MINIMAL_IMAGE=1 CONTAINER_NAME=<name>-lean`). CI builds its image on every push, so it
+  runs today's version of every tool the image does not pin; an image built days ago runs older ones and can pass what
+  CI fails.
+- **An unpinned gate tool is a finding.** A formatter, linter or type checker installed from a distro package (dnf) or
+  without a version in `constraints.txt` will drift; say so and propose pinning it in the venv (see the
+  python-coding-standard doc, "Pin direct dependencies").
+
+Incident: geometricalgebra's CI format job failed on three pushes because Fedora's unpinned `ty` renamed a rule, while the older local image passed; record: github.com/billsix/geometricalgebra `tasks/archive/2026/12/01/fix-ci-format-ty-rule-renamed.md`. `make format` in the maintainer's 4-day-old image (ty 0.0.99) was clean; CI's fresh image had
+ty 0.0.107, which warns on every `# ty: ignore[invalid-method-override]` (renamed `incompatible-method-override`).
+
+
 ## The authorized-batch workflow, end to end (unsigned commits → branch → per-task loop → merge)
 
 When I hand you a task — or a **list of tasks** — and authorize committing (typically because I'm away and you must decide things yourself), run this whole sequence unattended, logging the decisions as you go. It wraps the staging, quick-save, task-lifecycle, and session-sweep rules into one choreography (William Emerison Six <billsix@gmail.com>, 2026-10-29):
