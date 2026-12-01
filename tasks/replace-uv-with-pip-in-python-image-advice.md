@@ -1,49 +1,47 @@
 # Replace uv with pip in the Python container-image advice, and drop uv from the sandbox
 
-**Status:** in progress (go-ahead from William Emerison Six <billsix@gmail.com>, 2026-12-01)
-**Priority:** 3
-**Difficulty:** 3
-**Mirror:** github.com/billsix/runCrushInContainer `tasks/replace-uv-with-pip-in-python-image-advice.md`
+**Archived:** 2026-12-01
+**Mirror:** github.com/billsix/runCrushInContainer `tasks/archive/2026/12/01/replace-uv-with-pip-in-python-image-advice.md`
+**Follow-up:** `tasks/decide-system-packages-per-project.md` (which packages should come from Fedora, per project)
 
-## BLUF
+The maintainer, William Emerison Six <billsix@gmail.com>, decided on 2026-12-01 that Python images
+use pip, not uv: pip is the standard, and image build time is not a priority. The rule, its
+rationale and the measurements are in `tasks/reference/python-coding-standard.md` ("Pin direct
+dependencies"): every package goes into the `--system-site-packages` `/venv` with `pip install
+--force-reinstall -c constraints.txt`, editable self-installs are plain `pip install --no-deps
+--no-index --no-build-isolation -e .`, and `make update-pins` writes `constraints.txt` as a `pip
+freeze --all` (minus pip) of a clean venv. The shared `CLAUDE.md` paragraph says the same.
+`--ignore-installed` was the first choice and was replaced the same day: it overwrites without
+uninstalling, and installing pluggy 1.6.0 then 1.5.0 left two `dist-info` directories.
 
-The shared advice says to `uv pip install` every Python package into an image's `/venv` and to
-lock with `uv pip compile`. Switch it to pip: `pip install --force-reinstall -c constraints.txt`,
-with `constraints.txt` written by `make update-pins` as a `pip freeze` of a clean venv. Remove `uv`
-from the sandbox's package list. Done means the advice in this repo (the shared `CLAUDE.md`,
-`tasks/reference/python-coding-standard.md`, `tasks/reference/sandbox-capability-map.md`) says pip,
-`entrypoint/01-install-base.sh` no longer installs uv, and each project that uses uv has its own task.
+`uv` left `entrypoint/01-install-base.sh` and `tasks/reference/sandbox-capability-map.md`; it
+leaves the sandbox images at their next host rebuild. The runCrush client and the template in
+github.com/billsix/dotfiles (`.ai-coding-conventions.personal.template.md`) were updated on their
+own `pip-not-uv` branches.
 
-## Context
+## Rollout, 2026-12-01
 
-- **Why uv was the rule** (python-coding-standard.md, "Pin direct dependencies"): in a
-  `--system-site-packages` venv, plain `pip install` counts a Fedora `python3-*` copy as installed
-  and writes no `/venv/bin` console script, so `pytest` and `sphinx-build` run the distro's scripts,
-  which cannot import the venv's packages (modelviewprojection, 2026-11-12). uv ignores system
-  packages, so it gave the venv its own copies. It also supplied the lock (`uv pip compile`).
-- **What the maintainer decided (2026-12-01):** pip is the standard, and image build time is not a
-  priority. Use pip, and remove uv from both sandboxes. A follow-up decides, per project, which
-  packages should come from Fedora instead: `tasks/decide-system-packages-per-project.md`.
-- **Measured in the sandbox, 2026-12-01** (Fedora 45, Python 3.15.2, pip 26.1.2, uv 0.13.7), on
-  Programming3DComputerGraphics's image requirements (164 packages with dependencies):
-  - `pip install --ignore-installed` in a `--system-site-packages` venv writes `/venv/bin/pytest`
-    with the venv's Python, and the dependencies land in the venv. Plain `pip install` writes none.
-  - A `pip freeze --all` of a clean venv (minus the `pip` line) and a `pip install --dry-run
-    --report` both gave the same 164 versions as `uv pip compile` against the same index that day.
-  - Full install: pip 62 s without a cache and 26 s with a warm one; uv 12 s and under 1 s. The pip
-    venv is 948 MB against 759 MB, because pip compiles `.pyc` files at install time.
-  - `--ignore-installed` was the first choice, but it overwrites without uninstalling: installing
-    `pluggy` 1.6.0 then 1.5.0 left both `dist-info` directories. `--force-reinstall` uninstalls
-    the venv's old copy first, still gives the venv its own copy over a distro package, and left
-    the distro files intact (`rpm -V`). The advice uses `--force-reinstall`.
-  - No project uses a uv-only feature. impo's `study/Makefile` resolves on the host with
-    `--python-version 3.15`; with pip, its `update-pins` runs in the image instead.
+Each project got its own task on a `pip-not-uv` branch (task-add, work, done-record, archive), with
+its gates run nested and `make update-pins` checked against the committed lock and then restored, so
+no version moved. modelviewprojection was skipped (superseded by Programming3DComputerGraphics).
 
-## Plan
+- Programming3DComputerGraphics, geometricalgebra, epix-mirror, impo, CodeTheClassics,
+  OpenGLSuperBibleV4Code, methodfinder, multivariate-math: branched off `master`.
+- McNopperOpenGL, openglredbook4.5, openglredbook9examples, sb7code: the Python port lives on the
+  `python` branch, so the branch was made from it. These four have no `constraints.txt`.
+- hanoi: no venv; both images `pip install` into the system Python, so `--force-reinstall` is not
+  needed, and `python3-pip` replaced `uv` in the base lists (Fedora's python3 ships without pip).
 
-1. Rewrite the image bullets of `tasks/reference/python-coding-standard.md` ("Pin direct
-   dependencies") and the shared `CLAUDE.md` paragraph ("Python deps in a container image").
-2. Remove `uv` from `entrypoint/01-install-base.sh` and from the capability map.
-3. The runCrush mirror task covers its copies; the template in github.com/billsix/dotfiles
-   (`.ai-coding-conventions.personal.template.md`) is updated on its own branch.
-4. One task per project that uses uv, each on its own branch.
+**Exceptions found on the way:**
+
+- geometricalgebra installs its pyproject dependencies before `src/` exists, which pip cannot do
+  directly; `entrypoint/pyproject_requirements.py` prints them as a requirements file.
+- McNopperOpenGL, openglredbook4.5, openglredbook9examples and sb7code: `make type-check` was red
+  because the newest ty split `unresolved-attribute` into `missing-union-attribute` and
+  `missing-attribute`. Each got a separate commit renaming the suppressions.
+- multivariate-math: `make format` rewrote four `src` files that this change did not touch (a red
+  baseline). Those rewrites were reverted, and `tasks/fix-red-format-baseline.md` there tracks them.
+- impo: `make problem-notebooks SECTIONS=1.1` exits 1 because its summary lists sections left
+  from an earlier full run; the notebook itself passed. This was already so before the change.
+- geometricalgebra `make ci-local` and hanoi `make ci-local` each had jobs fail when pypi.org or
+  raw.githubusercontent.com refused connections; every such job passed on a rerun.
