@@ -8,9 +8,9 @@
 ## BLUF
 
 Every project image now installs every Python package into `/venv` from PyPI with
-`pip install --ignore-installed`, even where Fedora ships the same package as `python3-*`. Decide
+`pip install --force-reinstall`, even where Fedora ships the same package as `python3-*`. Decide
 whether some packages should instead come from Fedora (dnf) and be used as they are, without
-`--ignore-installed`, and which. Make the call per project, not as one rule. Done means a
+`--force-reinstall`, and which. Make the call per project, not as one rule. Done means a
 recorded decision per project, the advice updated to match, and a task per project where the
 decision changes its image.
 
@@ -46,9 +46,9 @@ decision changes its image.
    - Fedora ships it, but it must be pinned (gate tools, anything whose API the project depends on
      closely);
    - not in Fedora.
-2. Propose, per project, which packages move to dnf, and how the venv then sees them. A
-   `--system-site-packages` venv without `-I` for those packages only would install them as a
-   separate pip step with no `-I`, or would filter them out of `requirements.txt`.
+2. Propose, per project, which packages move to dnf, and how the venv then sees them. With a
+   `--system-site-packages` venv, those packages would be filtered out of the
+   `--force-reinstall` step and left to dnf.
 3. Write the decisions here, update the advice in both sandboxes, and make a task per project
    where the image changes.
 

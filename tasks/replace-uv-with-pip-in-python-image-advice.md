@@ -8,7 +8,7 @@
 ## BLUF
 
 The shared advice says to `uv pip install` every Python package into an image's `/venv` and to
-lock with `uv pip compile`. Switch it to pip: `pip install --ignore-installed -c constraints.txt`,
+lock with `uv pip compile`. Switch it to pip: `pip install --force-reinstall -c constraints.txt`,
 with `constraints.txt` written by `make update-pins` as a `pip freeze` of a clean venv. Remove `uv`
 from the sandbox's package list. Done means the advice in this repo (the shared `CLAUDE.md`,
 `tasks/reference/python-coding-standard.md`, `tasks/reference/sandbox-capability-map.md`) says pip,
@@ -32,6 +32,10 @@ from the sandbox's package list. Done means the advice in this repo (the shared 
     --report` both gave the same 164 versions as `uv pip compile` against the same index that day.
   - Full install: pip 62 s without a cache and 26 s with a warm one; uv 12 s and under 1 s. The pip
     venv is 948 MB against 759 MB, because pip compiles `.pyc` files at install time.
+  - `--ignore-installed` was the first choice, but it overwrites without uninstalling: installing
+    `pluggy` 1.6.0 then 1.5.0 left both `dist-info` directories. `--force-reinstall` uninstalls
+    the venv's old copy first, still gives the venv its own copy over a distro package, and left
+    the distro files intact (`rpm -V`). The advice uses `--force-reinstall`.
   - No project uses a uv-only feature. impo's `study/Makefile` resolves on the host with
     `--python-version 3.15`; with pip, its `update-pins` runs in the image instead.
 
