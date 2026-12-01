@@ -28,6 +28,20 @@ decision changes its image.
     gate red (impo `tasks/pin-ty-in-openstax-tooling-image.md`).
   - A venv copy of one package next to a distro copy of a package it depends on can break an import
     (a venv `mpmath` broke the distro `sympy`, 2026-11-12).
+- **Projects that already use Fedora packages on purpose** (found during the pip rollout,
+  2026-12-01; each repo's `tasks/archive/2026/12/01/replace-uv-with-pip.md`):
+  - github.com/billsix/multivariate-math installs with plain pip (no `--force-reinstall`) so
+    Fedora's `python3-pyopengl`, which carries an EGL-under-Wayland patch the GL demos need, is not
+    shadowed by a PyPI copy.
+  - github.com/billsix/methodfinder takes numpy (test-only) from dnf through
+    `--system-site-packages`.
+  - github.com/billsix/towersofhanoi (`hanoi`) has no venv: both images `pip install` into the
+    system Python (`/usr/local`) next to the dnf packages, with no `constraints.txt`.
+  - github.com/billsix/Programming3DComputerGraphics and the hanoi images take wxPython from dnf
+    (`python3-wxpython4`), the one package with no usable wheel.
+  - McNopperOpenGL, openglredbook4.5, openglredbook9examples and sb7code install ty and their
+    requirements unpinned (no `constraints.txt`); ty's rule renames turned their `type-check` red
+    on 2026-12-01.
 - **What could favour system packages:**
   - Packages Fedora builds against system libraries: wxPython, PyQt, GTK bindings, PyOpenGL,
     numpy and scipy against Fedora's BLAS.
