@@ -82,6 +82,11 @@ not `COPY`'d (github.com/billsix/runClaudeInContainer
    **applied**: `shell-exec: format` → `shell-exec: image` in texExpToPng, spimulator, and the 20
    billsEmacsConfigs langs (the only projects where the runner had a `format` prereq). The bulk codemod
    was updated to emit `image`.
+   **Superseded in part (William Emerison Six <billsix@gmail.com>, 2026-12-01):** "never `format`" stands; the `image`
+   prerequisite does not. `shell-exec` now has no prerequisite and tests that the image exists. The
+   rule is in github.com/billsix/dotfiles `.ai-coding-conventions.personal.template.md`, the reason in
+   `tasks/reference/shell-exec-and-container-template.md`, and the migration is
+   `tasks/shell-exec-checks-image-exists-across-projects.md`.
 3. **#9 `graphicalcontainer`: standardize INTO the template.** ✅ decided AND **applied** 2026-08-29:
    added `entrypoint/shell.sh` (`set -e` + `exec bash "$@"`), a repo mount at `/$(CONTAINER_NAME)`, a
    bind-mounted launcher, and the `shell`/`shell-exec` pair (`make shell-exec CMD='glxgears'` runs a demo
