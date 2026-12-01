@@ -80,6 +80,8 @@ are each language standard's "Locals and helpers" section).
   and github.com/billsix/spimulator `tools/`; github.com/billsix/impo `openstax/tooling/tools/`.
 - `c_dispatch_check.py` and `c_designated_init_check.py`: spimulator `tools/`.
 - `update_dep_common.sh`: github.com/billsix/Craft `tools/`.
+- `ci_local.py` (2026-12-01): github.com/billsix/geometricalgebra, github.com/billsix/Programming3DComputerGraphics,
+  github.com/billsix/towersofhanoi (the `hanoi` checkout), impo and spimulator `tools/`.
 
 Copies drift silently, since nothing compares them with the canonical. After editing a tool here,
 `git ls-files | grep <tool>` in each mounted repo, then `cmp` each hit against the canonical. The

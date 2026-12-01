@@ -92,6 +92,15 @@ branch touches that has CI, and put its summary in the request. The target is lo
 
   `--skip` only where a job must not run here and the tool would not already leave it out; give the reason.
   `python3 tools/ci_local.py --list` prints the plan without running anything. It needs PyYAML (`python3-pyyaml`).
+- **A red job: read its step log before touching code.** The tool prints the last 30 lines and the log path. Two
+  kinds of red came up in the first rollout (2026-12-01), and only one was the code's fault:
+  - **An unpinned gate tool drifted.** impo's `type-check` failed because Fedora's `ty` 0.0.107 renamed the rule for
+    `from lxml import etree` (`import-not-found` to `missing-module-member`). CI would have failed the same way on its
+    next push. Fix the code, and propose pinning the tool.
+  - **A download in the image build failed.** hanoi's rust image failed at the Deno download with HTTP 618 from
+    GitHub's release-asset CDN, which answers that now and then (one fetch in twenty, probed). A build-time `curl` of
+    a GitHub release asset takes `--retry 5 --retry-all-errors`: plain `--retry` covers only 408, 429 and 5xx. Rerun
+    just the red jobs with `python3 tools/ci_local.py --only FILE:JOB`, fresh as before.
 - **Where it does not fit.** A fork whose CI belongs to its upstream (McNopperOpenGL's three-OS CMake matrix,
   whitakers-words' apt-get + `make`) gets no `ci-local` target, so its build files stay mergeable with upstream; there,
   run what the Linux job runs by hand and say what you ran.
