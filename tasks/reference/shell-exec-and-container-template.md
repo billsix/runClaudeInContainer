@@ -55,6 +55,20 @@ runs a script/command in the *same* container env as `shell` and exits — no TT
   a *selective-mount* project (only some files) is limited to `CMD=` / mounted-path scripts, noted
   in-Makefile.
 
+## Using it (for the agent)
+
+`make shell-exec` is the default way to run a project's code, for trying things out as well as for
+gates (the rule is in the conventions, "Verification gates in nested containers"):
+
+- `make shell-exec CMD='pytest -q'` for one command line; `CMD` takes `|` and `"`.
+- `make shell-exec SCRIPT=<path>` for anything with a `'` or a shell `$var`, or several steps. Put
+  the script in a gitignored directory of the project (a build or cache directory), since the
+  container sees the project at its mount point.
+- If the image is missing (`podman images` does not list it), `make image` first; `shell-exec` says
+  so and stops rather than building.
+- Exceptions, named when used: no `shell-exec` target (use the gate target, or ask), and the
+  sandbox's own tools for work that is not running the project's code.
+
 ## Per-project variations the fan-out surfaced (the reusable map)
 
 | Aspect | Variants in the fleet |
