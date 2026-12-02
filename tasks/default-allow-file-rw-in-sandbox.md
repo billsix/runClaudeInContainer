@@ -81,6 +81,11 @@ shape, given "files yes / network no / delete yes / don't nuke the repos":
 - **Protecting the mounted repos** (Open question 2): a settings `deny` on removing a repo root / its
   `.git` is possible but *fragile* (path-pattern matching on `rm` args is easy to slip past), so it may
   be better treated as agent judgment than a hard rule. Decide which.
+- **Deny rules for the absolute prohibitions** (added 2026-12-02 from
+  `tasks/reference/claude-folder-setup-comparison.md`, "Deny rules (adopt)"): the same baked file
+  should carry `permissions.deny` for what the conventions forbid outright, such as
+  `Bash(git push:*)`, `Bash(git config commit.gpgsign:*)` and `Bash(git add -A:*)`. Leave
+  `git reset --hard` allowed: the squash recipe needs it.
 - `bypassPermissions` / `--dangerously-skip-permissions` is explicitly **rejected** — it would silence
   the network too, which the maintainer ruled out.
 
