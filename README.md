@@ -303,7 +303,7 @@ podman images --format '{{.Repository}}:{{.Tag}} R/O {{.ReadOnly}}'
 | `entrypoint/01-install-base.sh` | The ~460-package `dnf install`, host-runnable; the Dockerfile sources it |
 | `entrypoint/01b-install-binary-tools.sh` | Upstream binaries Fedora does not package (shfmt, procs) |
 | `entrypoint/install-lean.sh` | The Lean toolchain (elan) |
-| `entrypoint/format.sh` | The repo's formatter (shfmt over the entrypoint scripts) |
+| `entrypoint/format.sh` | The repo's formatter: shfmt over the entrypoint scripts, then `entrypoint/format-markdown.sh` (mdformat, configured by `.mdformat.toml`) |
 | `entrypoint/entrypoint.sh` | Image entrypoint (`exec bash`) |
 | `entrypoint/shell.sh` | `make shell` / `make shell-exec` launcher (`set -e` setup, then `exec bash "$@"`) |
 | `entrypoint/dotfiles/` | Files copied into `/root/`: `.extrabashrc`, `.emacs.d/`, `.vimrc` (baked vim defaults; a host `~/.vimrc` mounts over it), `.claude/` |
