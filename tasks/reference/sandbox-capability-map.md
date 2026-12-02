@@ -115,8 +115,11 @@ in *nested* containers: see
 
 Hardware virtualisation is opt-in on top of nesting: `make shell NESTED_PODMAN=1 KVM=1` passes `/dev/kvm`
 into the sandbox and sets `SANDBOX_KVM=1`. Without it there is no `/dev/kvm` here, and an emulator in a
-nested container is too slow to use. The flag is implemented and not yet verified in a relaunched
-sandbox (2026-11-30; `tasks/sandbox-kvm-device-flag-for-android-work.md`).
+nested container is too slow to use. Verified 2026-12-02 in a sandbox launched with the flag: the node
+is writable here (`crw-rw-rw-`, owner shown as `nobody` inside the user namespace), a nested container
+given `--device /dev/kvm` sees it, qemu reports `kvm support: enabled` in both, and a nested container
+reaches LAN addresses over TCP (what `adb connect` needs);
+`tasks/archive/2026/12/02/sandbox-kvm-device-flag-for-android-work.md`.
 
 Opt-in `NESTED_PODMAN=1` (podman, buildah, skopeo are in the image). The
 design, flags, constraints (the PODMAN_RUN_FLAGS convention for inner runs, the

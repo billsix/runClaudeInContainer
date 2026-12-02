@@ -20,7 +20,8 @@ runs a script/command in the *same* container env as `shell` and exits — no TT
   `$(notdir $(CURDIR))`: dir name ≠ mount name in several projects, e.g. `geometricalgebra`→`/gacalc`).
 - **`SHELL_EXEC_ARGS = -c 'cd $(REPO_MOUNT) && $(if $(CMD),$(CMD),exec bash $(SCRIPT))'`** — pins the
   payload's cwd to the repo root, independent of `shell.sh`'s own `cd`, so `SCRIPT=` is repo-relative
-  everywhere. Empty-invocation guard: `@[ -n "$(SCRIPT)$(CMD)" ] || { echo usage; exit 2; }`.
+  everywhere. Empty-invocation guard, tested by make rather than the shell so a `CMD` may hold `|`
+  and `"`: `$(if $(strip $(SCRIPT)$(CMD)),,$(error usage: ...))`.
 - **`entrypoint/shell.sh`** — `set -e` (fail-fast setup; use `-e` not `-u`), the project's setup, then
   **`exec bash "$@"`** (no args → interactive as before; a `-c '…'` payload → run it after setup, in a
   fresh bash not under `-e`). Interactive-only banners guarded on `[ "$#" -eq 0 ]`.
@@ -41,7 +42,7 @@ runs a script/command in the *same* container env as `shell` and exits — no TT
   	{ echo "no '$(CONTAINER_NAME)' image: run 'make image' first"; exit 2; }
 
   shell-exec: ## Run a script/command in the shell env (no TTY): make shell-exec SCRIPT=path | CMD='...'
-  	@[ -n "$(SCRIPT)$(CMD)" ] || { echo 'usage: make shell-exec SCRIPT=<path> | CMD="..."'; exit 2; }
+  	$(if $(strip $(SCRIPT)$(CMD)),,$(error usage: make shell-exec SCRIPT=<path> | CMD="..."))
   	$(REQUIRE_IMAGE)
   	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh $(SHELL_EXEC_ARGS)
   ```
@@ -67,12 +68,14 @@ runs a script/command in the *same* container env as `shell` and exits — no TT
 | X11 flag var name | `$(X_FLAGS_FOR_CONTAINER)` (now standard) — was `$(USE_X)` in mvp/apue (renamed 2026-08-29) |
 | `shell.sh` mode | 755 vs 644 (invoked as `bash shell.sh`, so +x not required) |
 
-**A quoting gotcha (epix-mirror, 2026-10-06):** a `CMD='...'` payload that itself contains **double
-quotes** (e.g. `python -c "..."`) breaks the empty-payload guard — make pastes `$(CMD)` verbatim into
-`[ -n "$(SCRIPT)$(CMD)" ]`, so the inner quotes end the test string and bash reports a syntax error.
-Likewise make expands `$var` inside `CMD` (`$n` → empty, `$st` → `t`): write `$$var`, or avoid shell
-variables in a `CMD`. Use `SCRIPT=<repo-relative path>` for anything beyond a quote-free, variable-free
-one-liner (a saved script under `tasks/adhoc/<slug>/` doubles as the committed record of the gate).
+**What a `CMD` may hold.** The empty-payload guard is a make test (`$(if …,,$(error …))`), so double
+quotes and pipes pass through: `make shell-exec CMD='cargo test 2>&1 | grep "test result"'` works. Two
+limits remain, both from how make and the payload quote `CMD`: make expands `$var` inside it (`$n` →
+empty, `$st` → `t`), so write `$$var`; and `SHELL_EXEC_ARGS` wraps it in single quotes, so a `CMD` cannot
+hold a `'`. Use `SCRIPT=<repo-relative path>` for those (a saved script under `tasks/adhoc/<slug>/`
+doubles as the committed record of the gate). Until 2026-12-02 the guard was a shell test,
+`[ -n "$(SCRIPT)$(CMD)" ]`, which a `"` or `|` in `CMD` broke (epix-mirror, 2026-10-06; hanoi `rust/`,
+2026-12-02); every project's Makefile was moved to the make test that day.
 
 **A make gotcha worth keeping:** prerequisites run before the recipe, so on a Makefile whose
 `shell-exec` still carries an `image` or `format` prerequisite, a bare `make shell-exec` builds or

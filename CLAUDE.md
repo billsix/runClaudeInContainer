@@ -44,6 +44,8 @@ overlay). See `README.md` for the user-facing overview.
   check that a vendored `.emacs.d`'s `C-x C-f` prefills a repo-root-relative doc path from any depth
   (`bash tools/check_helm_file_at_point.sh <.emacs.d>`; needs that config's `elpa/`). runCrushInContainer
   mirrors it byte-identically. The contract it checks: `tasks/reference/emacs-container-contract.md`.
+  `check_lsp_inlay_hints.{sh,el}` checks, in a project's container, that its config shows LSP inlay
+  hints (`bash tools/check_lsp_inlay_hints.sh <.emacs.d> <source file>`); mirrored the same way.
 
 ## The layered Claude config
 
