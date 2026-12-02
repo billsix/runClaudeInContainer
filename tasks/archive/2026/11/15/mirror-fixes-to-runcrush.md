@@ -15,7 +15,7 @@
 ## What this did
 
 Done in github.com/billsix/runCrushInContainer on its 2026-11-15 batch branch, as its
-`tasks/archive/2026/11/15/mirrors-and-baked-docs.md`: every runCrush file that mirrors one here
-(repo `tasks/reference/` and the baked client reference dir, including the three drifts §1.8
-named) now equals this repo's canonical, with this batch's fixes; only that repo's five deliberate
-adaptations differ.
+`tasks/archive/2026/11/15/mirrors-and-baked-docs.md`: every runCrush file that mirrors
+one here (repo `tasks/reference/` and the baked client reference dir, including the
+three drifts §1.8 named) now equals this repo's canonical, with this batch's fixes; only
+that repo's five deliberate adaptations differ.

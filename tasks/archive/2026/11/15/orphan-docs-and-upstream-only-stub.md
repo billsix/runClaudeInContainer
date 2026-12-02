@@ -14,15 +14,16 @@
 
 ## What this did
 
-- The shared `CLAUDE.md`'s read-on-demand index gained trigger entries for the three reference docs
-  nothing linked to: `makefile-feature-flag-guards.md`, `shell-exec-and-container-template.md` and
-  `lean-proof-methodology.md`.
-- The fork template `entrypoint/dotfiles/.claude/ai-coding-conventions.personal.example.md` gained an
-  "Upstream-only checkouts (read-only)" section, so a fork's overlay defines the term the shared
-  commands (`/audit-repo`, `/findings-to-tasks`, `/spell-out-names`) and
+- The shared `CLAUDE.md`'s read-on-demand index gained trigger entries for the three
+  reference docs nothing linked to: `makefile-feature-flag-guards.md`,
+  `shell-exec-and-container-template.md` and `lean-proof-methodology.md`.
+- The fork template
+  `entrypoint/dotfiles/.claude/ai-coding-conventions.personal.example.md` gained an
+  "Upstream-only checkouts (read-only)" section, so a fork's overlay defines the term
+  the shared commands (`/audit-repo`, `/findings-to-tasks`, `/spell-out-names`) and
   `repo-review-conventions.md` rely on.
 
 ## Verification
 
-`git grep -l <doc name> -- ':!tasks/archive'` now finds each of the three docs cited from the shared
-`CLAUDE.md`.
+`git grep -l <doc name> -- ':!tasks/archive'` now finds each of the three docs cited
+from the shared `CLAUDE.md`.

@@ -17,21 +17,22 @@ Makefile changed.
 ## Mechanism, verified 2026-09-11 in a live nested session
 
 - From a runClaude session carrying the signal, runCrush's `client/Makefile` resolved
-  `NESTED_PODMAN=1 → FULL_TOOLCHAIN=0, PODMAN_RUN_FLAGS=[--cgroups=disabled]` with no flag
-  on the command line; with `NESTED_PODMAN` unset it reverted to the host values.
+  `NESTED_PODMAN=1 → FULL_TOOLCHAIN=0, PODMAN_RUN_FLAGS=[--cgroups=disabled]` with no
+  flag on the command line; with `NESTED_PODMAN` unset it reverted to the host values.
 - A throwaway `NESTED_PODMAN ?= 0` Makefile confirmed the `?=` rule directly (env `1` →
   make sees `1`; a command-line assignment overrides in both directions).
 
 ## Decisions (William Emerison Six <billsix@gmail.com>, 2026-09-11)
 
-- **Scope (a), doc cleanup only.** Rejected (b), auto-detecting nested from a `/dev/fuse`
-  probe in the Makefile: `/dev/fuse` exists on most bare Linux hosts, so it would
-  false-positive and weaken isolation on a normal host `make shell`. The exported env var
-  plus `?=` already detects nesting correctly, coupled to the launch that provides it.
+- **Scope (a), doc cleanup only.** Rejected (b), auto-detecting nested from a
+  `/dev/fuse` probe in the Makefile: `/dev/fuse` exists on most bare Linux hosts, so it
+  would false-positive and weaken isolation on a normal host `make shell`. The exported
+  env var plus `?=` already detects nesting correctly, coupled to the launch that
+  provides it.
 - `make shell NESTED_PODMAN=1` at the outermost host launch stayed documented as the one
   human touch.
-- The signal is deliberately **not** baked into the image (`ENV NESTED_PODMAN=1`): a plain
-  non-nested `make shell` would then advertise a capability it lacks.
+- The signal is deliberately **not** baked into the image (`ENV NESTED_PODMAN=1`): a
+  plain non-nested `make shell` would then advertise a capability it lacks.
 
 ## What changed (commit `04a2267`)
 
