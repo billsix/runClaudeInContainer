@@ -70,20 +70,55 @@ request allows, and they need no markers. A whole file can be skipped with `--ex
 (for example a generated file, or a frozen `tasks/review/` record that must never be
 edited).
 
-## Where it would live
+## How it is set up (rollout, 2026-12-02)
 
-- **Each project's `make format`** (its `entrypoint/format.sh`), over
-  `git ls-files '*.md'` minus vendored and frozen paths, and its `check-format` CI job
-  (format, then `git diff --exit-code`). This is the automatic part.
-- **The project template** in the personal overlay's template file, so new projects
-  start with it.
-- **The two sandboxes**: runClaudeInContainer and runCrushInContainer have
-  Markdown-heavy `tasks/` but their `format.sh` covers shell scripts only; add the
-  mdformat step there too.
-- **Not** a Claude Code `PostToolUse` hook for now: mdformat is not packaged in Fedora,
-  so the sandbox would need its own venv for it, and `make format` runs on every shell
-  exit in most projects anyway. A path-scoped rule
-  (`tasks/path-scoped-rules-for-coding-standards.md`) could tell the agent the width so
-  its first draft is close.
-- The first run in a repo is one large rewrap commit; list it in
-  `.git-blame-ignore-revs` so blame skips it.
+**Four shared files**, canonical in github.com/billsix/runClaudeInContainer, copied
+byte-identically into each project (compare with `cmp` after editing the canonical):
+
+- `entrypoint/install-mdformat.sh` and `entrypoint/mdformat-requirements.txt`: a venv at
+  `/opt/mdformat` with every package pinned (mdformat 0.7.22, mdformat-gfm 1.0.0,
+  mdformat-tables 1.0.0, mdformat-frontmatter 2.1.2 and their dependencies), linked as
+  `/usr/local/bin/mdformat`. Its own venv, so it never touches a project's `/venv` and
+  `constraints.txt`. The Dockerfile runs it in one `RUN` with both files bind-mounted
+  (`tasks/reference/build-time-bind-mounts-for-install-scripts.md`); it installs
+  `python3` and `git-core` first when the image lacks them.
+- `entrypoint/format-markdown.sh`: `git ls-files '*.md' | xargs mdformat`, with
+  `safe.directory='*'` because the mounted repo's owner differs inside the container.
+  Without mdformat it fails inside a container and only warns on a host. A project's
+  `format.sh` calls it as one more step
+  (`bash entrypoint/format-markdown.sh || status=1`), so `check-format` CI covers
+  Markdown with no CI change.
+- `.mdformat.toml` at the root: `wrap = 88`, `number = true`, `end_of_line = "lf"`,
+  `[plugin.tables] compact_tables = true`, and `exclude` (glob patterns that mdformat
+  applies even to files named on its command line): always `tasks/review/**` and
+  `**/elpa/**`, plus each project's vendored, generated and upstream-owned Markdown.
+
+**Things the rollout found that the measurement did not:**
+
+- **Task headers.** Consecutive `**Status:**`, `**Priority:**`, ... lines are one
+  Markdown paragraph, so the rewrap merged them onto shared lines. Each header field is
+  now its own paragraph (a blank line between fields): the `/new-task` skeleton and
+  `tasks/reference/task-doc-conventions.md` say so, and
+  `tasks/adhoc/soft-line-length-rollout/separate_header_fields.py` converted the
+  existing docs before each repo's rewrap. A long field still wraps, so
+  `review_status.py` and `source_coverage.py` join a field's continuation lines
+  (`logical_lines`).
+- **YAML front matter** (a jupytext header, a slash command's `description:`) is turned
+  into a horizontal rule and a heading by plain mdformat; the frontmatter plugin leaves
+  it alone. Front matter that is not strict YAML (Claude Code's `argument-hint: [key]`)
+  gets a warning and is also left alone.
+- **Escapes.** When wrapping moves a `+`, `-`, `#` or `1.` to the start of a line,
+  mdformat escapes it (`\+`) so it does not start a list or heading. It renders the
+  same; runClaudeInContainer gained 34 in 162 files.
+- **Lists** that contain a multi-paragraph item get a blank line between every item
+  (they were already loose lists, so the rendering is unchanged).
+- **Line breaks with meaning outside a code fence** (an ASCII diagram, aligned columns)
+  would be joined without changing the HTML, so mdformat's own check cannot catch it.
+  `tasks/adhoc/soft-line-length-rollout/scan_line_structure.py` lists such lines before
+  a repo's rewrap, to be fenced or excluded first.
+- **Review records** are formatted once, when written (`/audit-repo`), then excluded.
+
+Each repo's rewrap is its own commit, listed with the header-split commit in its
+`.git-blame-ignore-revs`. Not done: a Claude Code `PostToolUse` hook (`make format` runs
+on every shell exit in most projects already); a path-scoped rule could tell the agent
+the width so a first draft is close (`tasks/path-scoped-rules-for-coding-standards.md`).
