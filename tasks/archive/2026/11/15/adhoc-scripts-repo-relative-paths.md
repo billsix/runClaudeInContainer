@@ -1,8 +1,11 @@
 # Ad-hoc scripts use repo-relative paths, never container-absolute
 
 **Status:** complete
+
 **Completed:** 2026-11-15
+
 **Created:** 2026-09-18 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §9.3 F7
 
 ## What this did

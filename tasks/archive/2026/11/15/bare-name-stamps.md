@@ -1,10 +1,15 @@
 # Replaced bare first-name stamps with Name <email>
 
 **Status:** complete
+
 **Completed:** 2026-11-15
+
 **Priority:** 5
+
 **Difficulty:** 1
+
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §1.11, §9.5 F15
 
 ## What this did

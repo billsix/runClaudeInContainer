@@ -1,6 +1,7 @@
 # Extract host-runnable steps out of Dockerfiles into standalone scripts
 
 **Status:** complete
+
 **Completed:** 2026-08-13
 
 ## What this did

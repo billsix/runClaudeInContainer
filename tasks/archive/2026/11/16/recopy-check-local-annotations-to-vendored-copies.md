@@ -1,6 +1,7 @@
 # Re-copy the shared checkers over their stale vendored copies
 
 **Done:** 2026-11-16. **Created:** 2026-11-16 (William Emerison Six <billsix@gmail.com>).
+
 **Spans:** github.com/billsix/modelviewprojection, github.com/billsix/methodfinder,
 github.com/billsix/spimulator, github.com/billsix/impo. Each repo's copy was changed and staged
 in that repo; nothing changed here.

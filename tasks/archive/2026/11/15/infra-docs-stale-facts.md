@@ -1,10 +1,15 @@
 # Fixed the stale and contradictory infra docs
 
 **Status:** complete
+
 **Completed:** 2026-11-15
+
 **Priority:** 3
+
 **Difficulty:** 3
+
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §1.2, §1.4, §1.5, §1.6, §1.7, §1.13, §1.15, §2.1, §2.2, §2.5, §8.5 F10 F11 F21
 
 ## What this did

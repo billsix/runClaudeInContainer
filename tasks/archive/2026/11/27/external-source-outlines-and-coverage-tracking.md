@@ -1,12 +1,17 @@
 # A convention for holding an external book's outline, citing it, and tracking which of its topics a project has covered
 
 **Status:** done 2026-11-27
+
 **Priority:** 4
+
 **Difficulty:** 5
+
 **Created:** 2026-11-27 (William Emerison Six <billsix@gmail.com>)
+
 **Touched:** this repo; github.com/billsix/runCrushInContainer (its mirror task of the same name);
 github.com/billsix/geometricalgebra (the first user, its
 `tasks/archive/2026/11/27/external-source-outline-pearson-geometry.md`).
+
 **Related:** `tasks/review-record-shows-dispositions.md` (the same derived-status problem, for review
 records); github.com/billsix/impo `tasks/research-illustrative-mathematics-geometry-build.md`
 (deferred by the maintainer).

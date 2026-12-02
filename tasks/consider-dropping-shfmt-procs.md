@@ -1,9 +1,13 @@
 # Drop procs; keep shfmt (the Fedora 44 leftovers in /usr/local/bin)
 
 **Status:** proposed — decided 2026-11-15 (drop procs, keep shfmt); ready to implement
+
 **Priority:** 6
+
 **Difficulty:** 2
+
 **Created:** 2026-11-06 (William Emerison Six <billsix@gmail.com>); investigated 2026-11-15
+
 **Spans:** this repo and github.com/billsix/runCrushInContainer (its client reuses the same
 `01b-install-binary-tools.sh`; the twin task there points here). Decide once, apply in both.
 

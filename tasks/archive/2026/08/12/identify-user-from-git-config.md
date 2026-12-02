@@ -2,9 +2,13 @@
 
 **Status:** DONE 2026-08-12 — implemented in the cross-project conventions; per-project
 CLAUDE.md authorship/env-specific lines left as-is (user chose the recommendation).
+
 **Priority:** 3
+
 **Difficulty:** 4
+
 **Created:** 2026-08-12
+
 **Updated:** 2026-08-12 — implemented; per-project lines left per user's ruling.
 
 **Motivation (confirmed 2026-08-12):** at some point other people will contribute. The

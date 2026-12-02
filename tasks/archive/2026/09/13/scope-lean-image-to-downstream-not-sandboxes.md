@@ -1,7 +1,9 @@
 # Scope the lean-image-when-nested convention to downstream projects, not the sandboxes
 
 **Status:** Done — 2026-09-13. Archived 2026-09-13.
+
 **Priority:** 3
+
 **Difficulty:** 3
 
 ## BLUF

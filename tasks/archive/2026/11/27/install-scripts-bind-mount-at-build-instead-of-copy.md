@@ -1,7 +1,9 @@
 # Research: must build-time install scripts be COPY'd into the image, or can they be bind-mounted during the build?
 
 **Status:** done 2026-11-26 — verdict: they can be mounted; contract, both sandbox Dockerfiles and the per-project tasks follow from it
+
 **Created:** 2026-11-26 (William Emerison Six <billsix@gmail.com>)
+
 **Touched:** this repo, github.com/billsix/runCrushInContainer, the personal overlay template in
 github.com/billsix/dotfiles, github.com/billsix/geometricalgebra (the trial), and one new task doc in
 each of 23 projects.

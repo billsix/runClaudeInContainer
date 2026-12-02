@@ -2,9 +2,13 @@
 
 **Status:** DONE 2026-08-13 — reference doc written + all 9 recipes verified in-sandbox;
 lean pointer added to the cross-project CLAUDE.md.
+
 **Priority:** 4
+
 **Difficulty:** 4
+
 **Created:** 2026-08-12
+
 **Updated:** 2026-08-13 — implemented.
 
 ## Work log (2026-08-13)

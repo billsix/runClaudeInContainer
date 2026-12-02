@@ -1,9 +1,13 @@
 # Fix the sandbox's own Emacs config (empty elpa, wrong LSP root)
 
 **Status:** proposed — needs go-ahead (follow-up; not in the 2026-11-15 batch)
+
 **Priority:** 6
+
 **Difficulty:** 4
+
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §4.4 F5
 
 ## BLUF

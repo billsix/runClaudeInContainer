@@ -13,9 +13,13 @@
 > (William Emerison Six <billsix@gmail.com>, 2026-08-13)
 
 **Status:** ARCHIVED — superseded (see note above). Was: ready, awaiting go-ahead.
+
 **Priority:** 5
+
 **Difficulty:** 6
+
 **Created:** 2026-08-12
+
 **Updated:** 2026-08-12 — decisions locked: keep markdown for LLMs, ADD a **separate**
 human Sphinx doc set (not the existing book), building **HTML + PDF**; first target is
 gacalc's Python code generation; drift checked at task completion AND session end.

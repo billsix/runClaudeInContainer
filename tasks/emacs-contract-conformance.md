@@ -3,9 +3,12 @@
 **Status:** in progress — items 1, 2 (smalltalk), 5, 7 and 8 done 2026-11-08; the rest
 not started (scaffolded 2026-11-07 from the survey that produced
 `tasks/reference/emacs-container-contract.md`)
+
 **Priority:** 6
+
 **Difficulty:** 4
 Created 2026-11-07 (William Emerison Six <billsix@gmail.com>).
+
 **See also:** `tasks/emacs-config-elpa.md` fixes this sandbox's own config (empty `elpa/`, wrong LSP root).
 
 ## BLUF

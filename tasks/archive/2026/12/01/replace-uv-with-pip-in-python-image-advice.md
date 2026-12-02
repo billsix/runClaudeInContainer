@@ -1,7 +1,9 @@
 # Replace uv with pip in the Python container-image advice, and drop uv from the sandbox
 
 **Archived:** 2026-12-01
+
 **Mirror:** github.com/billsix/runCrushInContainer `tasks/archive/2026/12/01/replace-uv-with-pip-in-python-image-advice.md`
+
 **Follow-up:** `tasks/decide-system-packages-per-project.md` (which packages should come from Fedora, per project)
 
 The maintainer, William Emerison Six <billsix@gmail.com>, decided on 2026-12-01 that Python images

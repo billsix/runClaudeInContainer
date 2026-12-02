@@ -1,10 +1,15 @@
 # Fixed /archive-task, /stack-pop and /stack-push to the documented lifecycle and stack layout
 
 **Status:** complete
+
 **Completed:** 2026-11-15
+
 **Priority:** 3
+
 **Difficulty:** 2
+
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §1.16, §1.9, §1.17 F6 F18
 
 ## What this did

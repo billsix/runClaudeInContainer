@@ -4,7 +4,9 @@
 (`NESTED_PODMAN` no longer appears in any `--build-arg`-selecting expression). The actual Makefile blast
 radius was ONE file (`hanoi`; gacalc was already on `MINIMAL_IMAGE`) — every other Makefile used
 `NESTED_PODMAN` only for the run-capability `PODMAN_RUN_FLAGS`, which is unchanged.
+
 **Priority:** 3. **Difficulty:** 4.
+
 **Created:** 2026-09-27 (William Emerison Six <billsix@gmail.com>: "NESTED_PODMAN doesn't mean anything
 other than let runClaudeInContainer/runCrushInContainer run podman nestedly. A name like MINIMAL_IMAGE
 would make more sense."); decided, implemented and verified the same day.

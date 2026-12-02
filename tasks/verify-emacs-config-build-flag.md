@@ -1,8 +1,11 @@
 # Rebuild-verify the USE_EMACS_CONFIG build flag
 
 **Status:** proposed — needs go-ahead
+
 **Priority:** 6
+
 **Difficulty:** 2
+
 **Created:** 2026-11-08 (William Emerison Six <billsix@gmail.com>)
 
 ## BLUF

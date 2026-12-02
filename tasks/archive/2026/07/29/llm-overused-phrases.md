@@ -1,6 +1,7 @@
 # Overused LLM words/phrases — catalog, alternatives, and CLAUDE.md guidance
 
 **Status:** complete
+
 **Completed:** 2026-07-29
 
 ## What this did

@@ -1,11 +1,17 @@
 # Record the host build time of the sandbox image after the layer reorder
 
 **Status:** blocked
+
 **Blocked on:** the maintainer reporting how long `[HOST] time make image` took in runClaudeInContainer for the 2026-11-15 rebuild (or the next one).
+
 **Recheck:** ask the maintainer for the number; cleared once one is reported.
+
 **Priority:** 8
+
 **Difficulty:** 1
+
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/archive/2026/11/15/nested-native-overlay.md ("Verification", the items left to the maintainer)
 
 ## BLUF

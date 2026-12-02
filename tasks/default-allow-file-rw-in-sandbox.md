@@ -2,9 +2,13 @@
 
 **Status:** proposed — design settled (all open questions resolved by the maintainer 2026-10-26);
 ready to implement on go-ahead.
+
 **Priority:** 4
+
 **Difficulty:** 2
+
 **Depends on:** `tasks/suppress-claude-session-trailer.md` decides where a tracked `settings.json` sits in the mount layering; this task uses that answer.
+
 **Created:** 2026-10-26 (William Emerison Six <billsix@gmail.com>). From the maintainer: "why does
 claude, as in runClaudeInContainer, keep asking me for permissions to read and write files and
 folders? I run it all in a container, I expect that anything in the container can be read or written

@@ -1,10 +1,15 @@
 # Reordered the Dockerfile and fixed the Makefile and script hygiene
 
 **Status:** complete
+
 **Completed:** 2026-11-15
+
 **Priority:** 4
+
 **Difficulty:** 3
+
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §8.1, §8.2, §8.3, §8.4, §2.4, §4.5, §1.3 F13 F20
 
 ## What this did

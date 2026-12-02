@@ -1,10 +1,15 @@
 # Lean-image-when-nested standard: superseded by the opt-in MINIMAL_IMAGE flag
 
 **Status:** superseded — closed 2026-11-15
+
 **Completed:** 2026-11-15
+
 **Priority:** 3
+
 **Difficulty:** 3
+
 **Created:** 2026-09-10 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §9.1 F7
 
 ## What happened

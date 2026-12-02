@@ -1,8 +1,11 @@
 # Lean image for nested-podman builds of this sandbox: dropped
 
 **Status:** dropped
+
 **Completed:** 2026-11-15
+
 **Created:** 2026-09-10 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §9.3 F7
 
 ## What happened

@@ -1,11 +1,17 @@
 # Verify the RAM store (NESTED_PODMAN_STORE=tmpfs) in a launched sandbox
 
 **Status:** blocked
+
 **Blocked on:** a `[HOST]` relaunch of the sandbox with the RAM-store line in `exampleRunClaude.sh` (the commented-out `make shell … NESTED_PODMAN_STORE=tmpfs NESTED_PODMAN_TMPFS_SIZE=16g …` line, uncommented in place of the disk-store line).
+
 **Recheck:** `[CONTAINER] df -h /var/lib/containers` shows `tmpfs`, and `podman info --format '{{index .Store.GraphStatus "Native Overlay Diff"}}'` prints `true`. Cleared → run the timing build below.
+
 **Priority:** 5
+
 **Difficulty:** 1
+
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/archive/2026/11/15/nested-native-overlay.md ("Verification", the items left to the maintainer)
 
 ## BLUF

@@ -1,6 +1,7 @@
 # Date-bucketed archive layout for tasks/
 
 **Status:** complete
+
 **Completed:** 2026-06-02
 
 ## What this did

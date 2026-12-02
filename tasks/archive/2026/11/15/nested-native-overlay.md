@@ -1,7 +1,9 @@
 # Use native kernel overlay for the nested store, and keep the RAM store behind its toggle
 
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Completed:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §11, §3.2 F1 F2
 
 ## Summary

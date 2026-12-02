@@ -4,7 +4,9 @@
 `CLAUDE.md`, mirrored in runCrushInContainer, and corrected the agent memory
 `archive-on-completion-no-asking`. Verified: no leftover "same handoff" phrasing; both files carry the
 three-commit lifecycle and both commit modes.
+
 **Priority:** 3
+
 **Difficulty:** 3
 
 ## BLUF

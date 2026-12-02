@@ -8,9 +8,13 @@ Outcome: the convention + lessons live in **`tasks/reference/doctests-by-default
 `python-coding-standard.md`, `rust-coding-standard.md`, the shared `CLAUDE.md` read-on-demand list,
 and the personal overlay's Makefile contract; mirrored byte-identical to runCrushInContainer. This
 task doc is the historical record and is being archived.
+
 **Priority:** 7
+
 **Difficulty:** 2
+
 **Created:** 2026-10-27 (William Emerison Six <billsix@gmail.com>)
+
 **Updated:** 2026-10-27 (William Emerison Six <billsix@gmail.com>)
 
 ## BLUF

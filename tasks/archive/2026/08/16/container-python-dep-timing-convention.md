@@ -12,7 +12,9 @@ compiled into committed image layers (NOT a discarded `--mount=type=cache`), wit
 source (re)built from the bind-mount at runtime so host edits propagate. No repo artifact beyond this
 record (the convention is host-side, uncommitted). Created 2026-08-16 (William Emerison Six
 <billsix@gmail.com>).
+
 **Priority:** 3
+
 **Difficulty:** 4
 
 ## The goal behind this (the maintainer's actual concern)

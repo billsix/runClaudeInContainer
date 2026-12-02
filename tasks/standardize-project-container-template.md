@@ -2,7 +2,9 @@
 
 **Status:** proposed — needs go-ahead. Surfaced by the `shell-exec` fan-out
 (`fan-out-shell-exec-to-projects.md`), 2026-08-29. William Emerison Six <billsix@gmail.com>.
+
 **Priority:** 5
+
 **Difficulty:** 5
 
 ## BLUF

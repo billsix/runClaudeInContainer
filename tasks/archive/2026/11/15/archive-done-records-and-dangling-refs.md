@@ -1,10 +1,15 @@
 # Rewrote stale archive docs into done-records and repointed dangling paths and SHAs
 
 **Status:** complete
+
 **Completed:** 2026-11-15
+
 **Priority:** 6
+
 **Difficulty:** 3
+
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §10.1, §10.2, §10.3, §10.4, §2.2 F19 F11
 
 ## What this did

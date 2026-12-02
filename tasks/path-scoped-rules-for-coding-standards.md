@@ -1,10 +1,15 @@
 # Path-scoped rule files that load each coding standard by file glob
 
 **Status:** proposed — needs go-ahead
+
 **Priority:** 4
+
 **Difficulty:** 3
+
 **Created:** 2026-12-02 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** `tasks/reference/claude-folder-setup-comparison.md`, "Path-scoped rules (adopt)"
+
 **Repos:** runClaudeInContainer (Claude Code has `.claude/rules/`); runCrushInContainer gets only a note,
 since Crush has no path-scoped rules.
 

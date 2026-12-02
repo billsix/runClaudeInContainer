@@ -1,6 +1,7 @@
 # Fleet audit: ensure `--mount=type=cache` on package/dep-install RUNs in every project Dockerfile
 
 **Status:** complete
+
 **Completed:** 2026-10-01 (William Emerison Six <billsix@gmail.com>)
 
 ## What this did

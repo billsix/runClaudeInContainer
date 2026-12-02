@@ -1,10 +1,15 @@
 # Trimmed the shared CLAUDE.md where it restated its topic docs, and deduped three sections
 
 **Status:** complete
+
 **Completed:** 2026-11-15
+
 **Priority:** 5
+
 **Difficulty:** 3
+
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §3.1, §1.14 F16
 
 ## What this did

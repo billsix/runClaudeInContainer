@@ -6,7 +6,9 @@ nested `ubuntu:latest` ran `apt update` and reached `archive.ubuntu.com`/`securi
 with no `--network` flag. The `unmask=ALL` fix is therefore verified; `--network=host` is now
 just a fallback. Makefile, README, root `CLAUDE.md`, and cross-project `entrypoint/dotfiles/.claude/CLAUDE.md`
 all updated. Archiving.
+
 **Created:** 2026-06-07
+
 **Owner:** (unassigned)
 
 ## Host verification — bridged networking confirmed (2026-06-07, 5th session)

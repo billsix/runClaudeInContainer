@@ -1,10 +1,15 @@
 # Resolved the C/C++ standards' else-after-return contradiction
 
 **Status:** complete
+
 **Completed:** 2026-11-15
+
 **Priority:** 4
+
 **Difficulty:** 1
+
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §4.3, §4.5 F12
 
 ## What this did

@@ -1,9 +1,13 @@
 # Re-copy the fixed shared checkers into the downstream projects that vendor them
 
 **Status:** proposed — needs go-ahead
+
 **Priority:** 3
+
 **Difficulty:** 2
+
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §5.1, §5.2, §5.3 F3
 
 ## BLUF

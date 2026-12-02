@@ -1,6 +1,7 @@
 # Give vim users a complete setup in the sandbox image (vim is already there)
 
 **Status:** complete
+
 **Completed:** 2026-09-10
 
 ## What this did

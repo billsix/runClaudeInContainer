@@ -1,8 +1,11 @@
 # Family license alignment — relicense to Apache-2.0, or keep GPLv2?
 
 **Status:** proposed — needs a **decision** (yours). Not started.
+
 **Priority:** 5
+
 **Difficulty:** 2
+
 **Created:** 2026-08-25 (William Emerison Six <billsix@gmail.com>)
 
 ## BLUF

@@ -1,6 +1,7 @@
 # Fan out `make shell-exec` to the core projects
 
 **Status:** complete
+
 **Completed:** 2026-08-29
 
 ## What this did

@@ -1,9 +1,13 @@
 # Harvest the epix-mirror review-follow-ups batch into the C++, C and Python reference docs
 
 **Status:** proposed — all five questions answered 2026-12-01 (see "Decisions"); needs go-ahead
+
 **Priority:** 5 (no deadline; the lessons are fresh and the evidence is one branch)
+
 **Difficulty:** 3 (prose additions to eight reference docs, then a byte-identical re-copy downstream)
+
 **Created:** 2026-12-01 (William Emerison Six <billsix@gmail.com>: "if you learned anything along the way of refactoring the codebase … tell me about it, and we can update the C/C++/Python advice in runClaudeInContainer and runCrushInContainer", then "make a task in both")
+
 **Next:** github.com/billsix/runCrushInContainer `tasks/harvest-epix-mirror-batch-lessons-into-coding-standards.md` (the re-copy of the edited docs)
 
 ## BLUF

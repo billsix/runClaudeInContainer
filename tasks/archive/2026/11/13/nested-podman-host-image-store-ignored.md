@@ -1,6 +1,7 @@
 # Nested podman ignored the host image store (podman 6 drop-in reset)
 
 **Done:** 2026-11-13. **Started:** 2026-11-12.
+
 **Sibling:** runCrushInContainer `tasks/nested-podman-host-image-store-ignored.md` (same bug in the
 Crush client image, fixed the same way).
 

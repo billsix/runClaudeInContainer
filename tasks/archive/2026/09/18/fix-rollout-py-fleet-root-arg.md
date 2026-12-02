@@ -1,7 +1,9 @@
 # Fix rollout.py: derive the fleet root instead of hardcoding /foo/opt
 
 **Status:** complete
+
 **Completed:** 2026-09-18
+
 **Created:** 2026-09-18 (William Emerison Six <billsix@gmail.com>)
 
 ## What this did

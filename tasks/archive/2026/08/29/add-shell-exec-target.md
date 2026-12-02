@@ -13,8 +13,11 @@ a light image faithfully exercises the mechanics): script runs from the repo roo
 aborts before the script runs (script line absent, non-zero); `SCRIPT=` file resolves + runs; interactive
 no-arg path unchanged (hint + `exec bash`); graphics parity — `shell` and `shell-exec` carry identical
 `DISPLAY`/`WAYLAND_DISPLAY`/`/dev/input` tokens; `shell.sh` stays mode 755, `bash -n` clean.
+
 **Priority:** 3
+
 **Difficulty:** 3
+
 **Created:** 2026-08-29
 
 ## Goal

@@ -1,9 +1,13 @@
 # Sandbox commands in `tools/bin/`, on PATH in both sandboxes (`review-status` first)
 
 **Status:** proposed — needs go-ahead
+
 **Priority:** 6
+
 **Difficulty:** 3
+
 **Created:** 2026-11-09
+
 **Source:** conversation, 2026-11-09
 **Decisions** (William Emerison Six <billsix@gmail.com>, 2026-11-09):
 

@@ -1,6 +1,7 @@
 # Fan out: one inlay-hints task per project with a vendored Emacs config
 
 **Created:** 2026-12-02 (William Emerison Six <billsix@gmail.com>). **Done:** 2026-12-02.
+
 **Followed:** `tasks/archive/2026/12/02/emacs-lsp-inlay-hints-default.md` (the contract rule).
 
 ## Outcome

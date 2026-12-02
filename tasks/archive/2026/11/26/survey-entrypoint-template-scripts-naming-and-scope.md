@@ -1,7 +1,9 @@
 # Applied the bash naming and scope rules to every project's `entrypoint/*.sh`, once for the fleet
 
 **Completed:** 2026-11-26
+
 **Created:** 2026-11-25 (William Emerison Six <billsix@gmail.com>, asked whether the template's `entrypoint/*.sh` scripts should be surveyed once in this repository or per repository: "fleet wide"). Go-ahead 2026-11-26.
+
 **Source:** github.com/billsix/towersofhanoi `tasks/archive/2026/11/25/apply-naming-and-scope-rules-per-language-across-repositories.md` ("Not decided").
 
 ## What was done

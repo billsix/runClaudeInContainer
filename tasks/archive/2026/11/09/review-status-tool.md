@@ -1,7 +1,9 @@
 # A derived status view for review records: `review_status.py`, `/review-status`, and the deep audit's "Carried over"
 
 **Status:** complete
+
 **Created:** 2026-11-09
+
 **Completed:** 2026-11-09
 
 **Decisions** (William Emerison Six <billsix@gmail.com>, 2026-11-09):

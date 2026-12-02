@@ -1,8 +1,11 @@
 # Close the gaps in `nest_one_caller.py` found while nesting seven repositories
 
 **Status:** proposed — needs go-ahead
+
 **Priority:** 6 (the tool works; each gap costs a workaround or a hand fix in the next repository that hits it)
+
 **Difficulty:** 3 (small edits to one script, mirrored byte-identical in two repositories; the question is how the cross-file check should match)
+
 **Created:** 2026-11-25 (William Emerison Six <billsix@gmail.com>, from `git config`): raised by the agent after running the tool over the seven-repository naming-and-scope batch; the maintainer asked that everything discussed be in a task or on the work stack.
 
 ## BLUF

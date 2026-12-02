@@ -1,10 +1,15 @@
 # Made the shared checkers fail loudly, and fixed their own bugs
 
 **Status:** complete
+
 **Completed:** 2026-11-15
+
 **Priority:** 2
+
 **Difficulty:** 3
+
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §4.1, §4.2, §5.1, §5.2, §5.3, §5.4, §6.1 F3 F8 F9
 
 ## What this did

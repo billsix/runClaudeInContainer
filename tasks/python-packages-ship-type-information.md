@@ -1,9 +1,13 @@
 # Python standard: a package ships its type information
 
 **Status:** proposed — needs go-ahead (open questions below)
+
 **Priority:** 4
+
 **Difficulty:** 2
+
 **Created:** 2026-11-19 (William Emerison Six <billsix@gmail.com>)
+
 **Touches:** this repo and github.com/billsix/runCrushInContainer (the two copies); not the personal overlay.
 
 ## BLUF

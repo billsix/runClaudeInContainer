@@ -1,7 +1,9 @@
 # A shared, vendored checker for the C standard's dispatch rules
 
 **Created:** 2026-11-11 (William Emerison Six <billsix@gmail.com>)
+
 **Completed:** 2026-11-11
+
 **Branch:** `shared-dispatch-checker`, stacked on `c-dispatch-rules`
 
 ## Outcome

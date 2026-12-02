@@ -1,9 +1,13 @@
 # A review record should show which findings were handled, by which task, and in which commit
 
 **Status:** proposed — needs go-ahead (exploration first; the option is the maintainer's decision)
+
 **Priority:** 4
+
 **Difficulty:** 4
+
 **Created:** 2026-11-16 (William Emerison Six <billsix@gmail.com>)
+
 **Touches:** this repo (the conventions, the commands, `review_status.py`), and
 github.com/billsix/runCrushInContainer through its mirror task `tasks/review-record-shows-dispositions.md`
 

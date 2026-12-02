@@ -1,6 +1,7 @@
 # A `make ci-local` target in every project: run all CI jobs locally before merge
 
 **Archived:** 2026-12-01
+
 **Mirror:** github.com/billsix/runCrushInContainer `tasks/archive/2026/12/01/run-ci-jobs-locally-before-merge.md`
 
 Every project whose CI is a set of `make` targets got a local-only `make ci-local` target. It runs

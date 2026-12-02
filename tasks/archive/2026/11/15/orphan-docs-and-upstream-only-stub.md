@@ -1,10 +1,15 @@
 # Indexed the orphan reference docs and defined "upstream-only checkout" for forks
 
 **Status:** complete
+
 **Completed:** 2026-11-15
+
 **Priority:** 5
+
 **Difficulty:** 1
+
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §1.10, §1.12 F17
 
 ## What this did

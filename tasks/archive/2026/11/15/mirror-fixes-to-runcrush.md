@@ -1,10 +1,15 @@
 # Re-copied the drifted mirrors into runCrushInContainer
 
 **Status:** complete
+
 **Completed:** 2026-11-15
+
 **Priority:** 4
+
 **Difficulty:** 1
+
 **Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §1.8 F14
 
 ## What this did

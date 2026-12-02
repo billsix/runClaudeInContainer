@@ -1,10 +1,12 @@
 # `make shell-exec` checks that the image exists, and never builds it, in every project
 
 **Status:** done 2026-12-01 (overnight batch, branch `overnight-2026-12-01` in each repository)
+
 **Created:** 2026-12-01 (William Emerison Six <billsix@gmail.com>: "go with b, and make a task in runClaudeInContainer to do
 that to all of my projects that exist in /mnt/sda1/git/ that don't do it that way"); re-surveyed the same day on the
 maintainer's other machine, where the checkouts are in `/mnt/sda1/` ("update the task to everything in /mnt/sda1/ that
 seems reasonable")
+
 **Source:** `tasks/harvest-epix-mirror-batch-lessons-into-coding-standards.md`, item 21 and decision 5
 
 ## What was done

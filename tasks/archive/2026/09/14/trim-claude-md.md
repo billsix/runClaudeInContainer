@@ -1,6 +1,7 @@
 # Trim runClaudeInContainer's root CLAUDE.md (14,167 B ≈ 3.5K tok, loaded every session)
 
 **Status:** complete
+
 **Completed:** 2026-09-13 (archived 2026-09-14)
 
 ## What this did

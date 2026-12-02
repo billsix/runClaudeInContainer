@@ -1,7 +1,9 @@
 # Split project-specifics out of the shared Python coding standard
 
 **Status:** done 2026-10-12 (William Emerison Six <billsix@gmail.com>)
+
 **Priority:** 5
+
 **Difficulty:** 4
 
 ## BLUF

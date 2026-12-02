@@ -1,6 +1,7 @@
 # Write the shared C coding standard (sibling of the C++ and Python ones)
 
 **Status:** complete
+
 **Completed:** 2026-10-15 (William Emerison Six <billsix@gmail.com>)
 
 ## What this did

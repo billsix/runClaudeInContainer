@@ -1,6 +1,7 @@
 # Fan out: test the `shell-exec` usage guard in make, not the shell
 
 **Done:** 2026-12-02 (decision: William Emerison Six <billsix@gmail.com>, 2026-12-02)
+
 **Source:** `tasks/default-to-make-shell-exec-for-checks.md`, open question 3 and "Found while switching to it"
 
 The `shell-exec` usage guard every project copied, `@[ -n "$(SCRIPT)$(CMD)" ] || { echo ...; exit 2; }`,

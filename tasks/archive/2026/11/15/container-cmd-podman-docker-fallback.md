@@ -1,8 +1,11 @@
 # CONTAINER_CMD auto-detects podman, else docker, across the fleet
 
 **Status:** complete
+
 **Completed:** 2026-11-15
+
 **Created:** 2026-09-03 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/15/repo-review.md §9.2 F7
 
 ## What this did

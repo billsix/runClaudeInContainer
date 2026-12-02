@@ -1,8 +1,11 @@
 # Decide, per project, which Python packages should come from Fedora rather than PyPI
 
 **Status:** proposed — needs go-ahead
+
 **Priority:** 5
+
 **Difficulty:** 4
+
 **Mirror:** github.com/billsix/runCrushInContainer `tasks/decide-system-packages-per-project.md` (the client copies of the advice)
 
 ## BLUF
