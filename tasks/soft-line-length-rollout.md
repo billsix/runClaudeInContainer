@@ -64,3 +64,56 @@ branch".
 4. Template: the personal overlay's project template gains the step and the config file.
 5. Gates: each repo's `make format` twice (idempotent), `make check-format`, and its
    build.
+
+## Results (2026-12-02)
+
+Every repo below has a `soft-line-length` branch cut from the branch it was on, with
+unsigned commits: tooling, header split (blank lines only), mdformat rewrap, and
+`.git-blame-ignore-revs`. `rewrap_repo.sh` ran the header codemod and the formatter
+twice in each repo; the second run changed nothing every time. The scan
+(`scan_line_structure.py`) stopped about ten repos; every hit was a double space in a
+header line, a code span already broken across lines, or a `│`/`⊕` symbol in prose, so
+each was rerun with `SCAN_REVIEWED=1`.
+
+How the step is wired, by repo:
+
+- **`format.sh` runs from the repo root, gains a line:** runClaudeInContainer,
+  runCrushInContainer (the client `format` target now mounts the repo root), spimulator,
+  geometricalgebra, Programming3DComputerGraphics, modelviewprojection (its branch is
+  cut from the unmerged `overnight-2026-12-02`, so it carries those three commits).
+- **`format-markdown` target, run last by `format`** (`wire_make_target.py`; the
+  `format.sh` there runs in a subdirectory or mounts part of the tree): CodeTheClassics,
+  Craft, McNopperOpenGL, OpenGLSuperBibleV4Code, apue, duckgamevst, epix-mirror, gltron,
+  methodfinder, multivariate-math, openglredbook4.5, sb7code, smalltalk, smc,
+  texExpToPng.
+- **`format-markdown` plus a new `format` target** (image, no format step before):
+  buildLineageOS, essentialsOfProgrammingLanguages2ndEdition, graphicalcontainer.
+- **Root targets plus a `checks.yml` job (`check-format-markdown`):** hanoi (the root
+  image), impo (the `openstax/tooling` image).
+- **No image or gate; the files in `tools/` for a manual run:** billsEmacsConfigs,
+  buildGZDoom, dotfiles, hearnBakerCarithers4thEdition, mathnotebooks, whitakers-words,
+  whitelistnetwork.
+
+hanoi, gltron and essentialsOfProgrammingLanguages2ndEdition have an allowlist
+`.dockerignore`; each gained `!entrypoint/install-mdformat.sh` and
+`!entrypoint/mdformat-requirements.txt` in a fifth commit, without which the image build
+fails at the mdformat step.
+
+Upstream-authored Markdown excluded in `.mdformat.toml` (each checked unchanged on the
+branch): Craft `deps/**`; McNopperOpenGL `AGENTS.md`, `Binaries/README.md`, `README.md`,
+`THIRD-PARTY.md`; epix-mirror, openglredbook4.5, smc, whitakers-words `README.md`;
+sb7code `README.md`, `extern/**`; smc `third_party/**`; spimulator
+`Documentation/SourceForge/**`; hearnBakerCarithers4thEdition `contrib/**`.
+
+Not done:
+
+- **imps:** its `master` already has a staged change (the `fix-shell-exec-cmd-guard`
+  archive move), and imps is stage-only, so staging the rollout would put two units into
+  the maintainer's next commit. Run it there once that move is committed.
+- **osbooks-algebra-1:** its only Markdown is the upstream `README.md`.
+- **baldwin:** private records, not a software project; quoted messages there may depend
+  on their line breaks, so it was left alone pending the maintainer's word.
+
+The personal project template (github.com/billsix/dotfiles
+`.ai-coding-conventions.personal.template.md`) gained the step on that repo's
+`soft-line-length` branch.
