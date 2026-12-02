@@ -8,11 +8,12 @@
 ## BLUF
 
 Every project image now installs every Python package into `/venv` from PyPI with
-`pip install --force-reinstall`, even where Fedora ships the same package as `python3-*`. Decide
-whether some packages should instead come from Fedora (dnf) and be used as they are, without
-`--force-reinstall`, and which. Make the call per project, not as one rule. Done means a
-recorded decision per project, the advice updated to match, and a task per project where the
-decision changes its image.
+`pip install --force-reinstall`, even where Fedora ships the same package as `python3-*`. The
+maintainer decided that the default flips: a package comes from Fedora (dnf) whenever Fedora's
+build works for the project, even if it is a little older, and from PyPI only when Fedora's lacks
+something the project needs (see "Decisions"). Apply that per project. Done means a recorded
+package list per project, the advice updated to match, and a task per project whose image
+changes.
 
 ## Context
 
@@ -53,6 +54,21 @@ decision changes its image.
     updates it.
   - Every console script the project runs must be able to import the project.
 
+## Decisions
+
+1. **Default to the system package when it works for the project, even if it is a little older;
+   use the PyPI one only when the system package does not provide what the project needs**
+   (William Emerison Six <billsix@gmail.com>, 2026-12-02). This replaces the question of whether the
+   goal is image size, dnf security updates or Fedora's library builds: none of them is the test.
+   The test is whether the Fedora build does the job.
+   - **How the agent reads "does not provide what we need"** (an interpretation, not part of the
+     maintainer's words; correct it if wrong): the "Constraints any answer must keep" above are
+     such needs. A gate tool must stay at a pinned version so CI cannot move under the project
+     (Fedora's unpinned `ty` broke three repos' gates on 2026-12-01). A console script the project
+     runs must import the project, which a distro script under `#!/usr/bin/python3` cannot do when
+     the project lives in `/venv`. Missing features, a version too old for an API the project calls,
+     or a package Fedora does not ship are the other cases.
+
 ## Plan
 
 1. For each project with a Python image, list its packages in three groups:
@@ -68,6 +84,4 @@ decision changes its image.
 
 ## Open questions
 
-1. Is the goal mainly a smaller image, security updates through dnf, or using Fedora's builds of
-   packages that link system libraries? The answer changes which packages move. (Recommended:
-   Fedora's builds of library-linking packages first, gate tools always from pinned PyPI.)
+None.
