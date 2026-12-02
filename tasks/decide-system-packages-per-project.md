@@ -3,7 +3,7 @@
 **Status:** proposed — needs go-ahead
 **Priority:** 5
 **Difficulty:** 4
-**Mirror needed:** the outcome changes the advice in github.com/billsix/runCrushInContainer too.
+**Mirror:** github.com/billsix/runCrushInContainer `tasks/decide-system-packages-per-project.md` (the client copies of the advice)
 
 ## BLUF
 
