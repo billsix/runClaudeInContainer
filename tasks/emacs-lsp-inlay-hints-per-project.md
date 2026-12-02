@@ -1,56 +1,45 @@
 # Fan out: one inlay-hints task per project with a vendored Emacs config
 
-**Status:** in progress
-**Priority:** 3
-**Difficulty:** 4
-**Created:** 2026-12-02 (William Emerison Six <billsix@gmail.com>)
-**Follows:** `tasks/archive/2026/12/02/emacs-lsp-inlay-hints-default.md` (the contract rule).
+**Created:** 2026-12-02 (William Emerison Six <billsix@gmail.com>). **Done:** 2026-12-02.
+**Followed:** `tasks/archive/2026/12/02/emacs-lsp-inlay-hints-default.md` (the contract rule).
 
-## BLUF
+## Outcome
 
-Create a task in each of the maintainer's projects under `/mnt/sda1` that vendors an Emacs config, to
-add the inlay-hints lines the contract now requires (`tasks/reference/emacs-container-contract.md`,
-the language block), then carry each one out on that repo's `overnight-2026-12-02` branch. Some
-projects hold several configs in nested folders; each config gets the lines. Done means every
-lsp-mode config listed below sets `lsp-inlay-hint-enable` and
-`lsp-rust-analyzer-display-parameter-hints`, each repo's task is archived, and the list below records
-the outcome.
+The maintainer asked for a task in every project under `/mnt/sda1` that vendors an Emacs config ("be
+aware some of these projects have nested folders with multiple emacs configurations"), carried out once
+committed (2026-12-02). Discovery: `git ls-files '*.emacs.d/init.el'` in each git repo at
+`/mnt/sda1/*` (plus the nested `modelviewprojection/modelviewprojection`), keeping repos with a remote
+at a private-range address or `github.com/billsix/`; each config was grepped for lsp-mode vs eglot.
 
-## Context
+Each repo below got, on its `overnight-2026-12-02` branch, three unsigned commits: the task
+(`tasks/emacs-lsp-inlay-hints.md`), the lines plus its done-record, and the archive move. Two scripts
+did it, now removed as one-shot (they are in this task's archive commit's parent):
+`tasks/adhoc/emacs-lsp-inlay-hints-per-project/add_inlay_hint_lines.py` (idempotent insert after the
+`prog-mode-hook` lsp hook, else `(require 'lsp-mode)`, else a mode hook to `lsp`; doctested) and
+`fan_out.sh` (the per-repo commit cycle, with a `check-parens` parse check of each file).
 
-- Request (William Emerison Six <billsix@gmail.com>, 2026-12-02): "make a follow up task to make a task
-  in all my projects in /mnt/sda1 that use emacs configs to add that, be aware some of these projects
-  have nested folders with multiple emacs configurations"; "after you commit the task, carry them out".
-- Discovery (2026-12-02): for each git repo at `/mnt/sda1/*` (and the nested
-  `modelviewprojection/modelviewprojection`), `git ls-files '*.emacs.d/init.el'`, keeping repos with a
-  remote at a private-range address or `github.com/billsix/` (upstream-only clones are read-only).
-  Each config was then grepped for `lsp-mode` vs `eglot`.
-- Already done before this fan-out: runClaudeInContainer's own config (with the contract change) and
-  github.com/billsix/spimulator (its own task, archived 2026-12-02).
-- eglot configs need no change (eglot turns its inlay hints on by default; the contract says so).
-
-## The list
-
-| Repo | Configs (lsp-mode unless noted) |
+| Repo | Configs changed |
 |---|---|
-| github.com/billsix/Craft | `entrypoint/dotfiles/.emacs.d/` |
-| github.com/billsix/Programming3DComputerGraphics | `entrypoint/dotfiles/.emacs.d/` |
-| github.com/billsix/apue | `entrypoint/dotfiles/.emacs.d/` |
-| billsEmacsConfigs (no `github` remote) | 20 under `<language>/entrypoint/dotfiles/.emacs.d/`; 17 lsp-mode, 3 eglot (csharp, nushell, swift: no change) |
-| github.com/billsix/dotfiles | `.emacs.d/` (the host Emacs; lsp-mode is set up in `c++-mode.el`) |
-| github.com/billsix/geometricalgebra | `entrypoint/dotfiles/.emacs.d/` |
-| github.com/billsix/gltron-mirror (the `gltron` checkout) | `entrypoint/dotfiles/.emacs.d/` |
-| github.com/billsix/towersofhanoi (the `hanoi` checkout) | `python/`, `rust/`, `cpp/` `entrypoint/dotfiles/.emacs.d/` |
-| github.com/billsix/multivariate-math | `entrypoint/dotfiles/.emacs.d/` |
-| smalltalk (no `github` remote) | `entrypoint/dotfiles/.emacs.d/` |
-| github.com/billsix/tex-expression-to-png (the `texExpToPng` checkout) | `entrypoint/dotfiles/.emacs.d/` |
-| github.com/billsix/modelviewprojection | `entrypoint/dotfiles/.emacs.d/` |
+| github.com/billsix/Craft | `entrypoint/dotfiles/.emacs.d/init.el` |
+| github.com/billsix/Programming3DComputerGraphics | same |
+| github.com/billsix/apue | same |
+| billsEmacsConfigs (no `github` remote) | 17 `<language>/entrypoint/dotfiles/.emacs.d/init.el`; csharp, nushell and swift use eglot and were left alone |
+| github.com/billsix/dotfiles | `.emacs.d/c++-mode.el` (the host Emacs; lsp-mode is set up there) |
+| github.com/billsix/geometricalgebra | `entrypoint/dotfiles/.emacs.d/init.el` |
+| github.com/billsix/gltron-mirror (the `gltron` checkout) | same |
+| github.com/billsix/towersofhanoi (the `hanoi` checkout) | `python/`, `rust/`, `cpp/` configs; its `tasks/reference/per-language-subproject-layout.md` and `CLAUDE.md` now list inlay hints as the fourth `init.el` must-do |
+| github.com/billsix/multivariate-math | `entrypoint/dotfiles/.emacs.d/init.el` |
+| smalltalk (no `github` remote) | same |
+| github.com/billsix/tex-expression-to-png (the `texExpToPng` checkout) | same |
+| github.com/billsix/modelviewprojection | same |
 
-## Plan (per repo)
+Earlier the same day: this repo's own config, and github.com/billsix/spimulator (its own task).
 
-1. Branch `overnight-2026-12-02` off the current branch (hanoi already has it).
-2. Commit `tasks/emacs-lsp-inlay-hints.md` (task-add).
-3. Add the two lines after the config's `prog-mode-hook` lsp hook, or after `(require 'lsp-mode)`.
-4. Check the file still parses (`check-parens` in batch Emacs); run `tools/check_lsp_inlay_hints.sh`
-   where a project image with a hint-capable server exists (hanoi `rust/` for rust-analyzer).
-5. Done-record, commit; archive (`git mv`), commit.
+**Verified with `tools/check_lsp_inlay_hints.sh`** in the project images: spimulator's C config on
+`src/run.c` (clangd, 32 hints) and hanoi's Rust config on `hanoigame/src/engine.rs` (rust-analyzer, 79
+hints, which shows the `lsp-rust-analyzer-display-parameter-hints` line works). The other configs were
+checked to parse only; their servers are clangd, rust-analyzer, or ones the contract lists.
+
+**Not run:** each repo's format gate. The commits touch only `.el` and `.md` files, which none of the
+repos' formatters (ruff, clang-format, rustfmt, shfmt) read, and every `format` target there depends
+on `make image`, which would rebuild each image for the baked `init.el`.
