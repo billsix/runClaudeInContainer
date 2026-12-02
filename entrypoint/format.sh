@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Format this repo's shell scripts in place with shfmt.
+# Format this repo in place: shell scripts with shfmt, Markdown with mdformat.
 #
-# Scoped to entrypoint/*.sh ONLY.  The vendored entrypoint/dotfiles/.emacs.d/ tree is
-# off-limits (see CLAUDE.md) and must never be reformatted, so it is not matched here.
+# shfmt is scoped to entrypoint/*.sh ONLY. The vendored entrypoint/dotfiles/.emacs.d/
+# tree is off-limits (see CLAUDE.md) and must never be reformatted, so it is not matched
+# here. Indent: 4 spaces (`-i 4`), the dominant style already in these scripts.
 #
-# Indent: 4 spaces (`-i 4`) -- matches the dominant style already in these scripts
-# (01-install-base.sh, the ~460-package list, uses 4-space), so churn stays minimal.
+# Markdown: entrypoint/format-markdown.sh, configured by the root .mdformat.toml.
 #
 # Portable: run from the repo root -- in-container via `make format` (which cd's to the
-# mounted repo so fixes land on the host), or on the host directly (shfmt is in the
-# image and commonly on dev hosts).  Relative paths only, so a single
-# `cd <repo-root> && bash entrypoint/format.sh` works in both.
-#
-# One command, so its exit status IS the gate (safe by shape -- no accumulation needed).
-shfmt -w -i 4 entrypoint/*.sh
+# mounted repo so fixes land on the host), or on the host directly. Relative paths only.
+# Every step runs, and the script fails if any step failed.
+status=0
+shfmt -w -i 4 entrypoint/*.sh || status=1
+bash entrypoint/format-markdown.sh || status=1
+exit $status

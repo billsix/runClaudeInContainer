@@ -203,6 +203,10 @@ and by whom (main thread or a reader).
 
 ## Lifecycle
 
+- **Format the record once, when it is written** (`mdformat <record>`, the repo's `.mdformat.toml`),
+  then freeze it. Every `.mdformat.toml` excludes `tasks/review/**`, so `make format` never edits a
+  record afterwards (William Emerison Six <billsix@gmail.com>, 2026-12-02;
+  `tasks/reference/soft-line-length.md`).
 - **Never edit a record after it is written.** Act on it by making tasks that cite it by
   path and section (by hand, or with `/findings-to-tasks <record> [§sections]`) (`tasks/review/2026/11/08/repo-review.md` §1.3). Its value as a baseline
   depends on it staying exactly what was found that day. Two exceptions: correcting the

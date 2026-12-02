@@ -19,6 +19,12 @@ For non-trivial work — multi-step features, refactors, investigations, anythin
 
 ### Priority & difficulty (rough triage for "what to work on next")
 
+**Each header field is its own paragraph** (a blank line between `**Status:**`, `**Priority:**` and the
+rest). `make format` runs mdformat, which joins consecutive lines into one wrapped paragraph; separate
+paragraphs keep every field at the start of a line, where `review_status.py`, `source_coverage.py` and
+`/recheck-blocked` read it (a long field may wrap; those tools join the continuation lines).
+`tasks/reference/soft-line-length.md` has the detail.
+
 Every task doc carries two 1–10 ratings in its header, directly under `**Status:**`:
 
 - **`**Priority:** N`** — `1` = highest (do first), `10` = least. Judge by value × urgency × whether finishing it unblocks other work. Parked / not-approved / someday tasks get a *high* number (low priority) — as do **blocked** tasks (see "Blocked tasks" below), which aren't actionable until an external condition clears.
