@@ -65,3 +65,23 @@ clangd resolves a cross-file definition in its `make shell`.
 - **Verification per repo, no image rebuild:** run the edited `entrypoint/shell.sh` from
   the mount under `make shell-exec`, then `clangd --check=<a source file>` (no "file not
   found", no "Failed to find compilation database").
+- **Per repo, 2026-12-03** (branch `overnight-2026-12-03` in each repo changed; the
+  block comes from `tasks/adhoc/clangd-compile-commands-in-containers/block.py insert`,
+  idempotent; clangd's "N errors" total counts its refactoring self-tests, so the check
+  is the database line and the absence of "file not found"):
+  - Already worked, no change: apue, epix-mirror (both load `build/`), texExpToPng (the
+    image's root `compile_commands.json` symlink and the selected-file mounts keep it
+    valid).
+  - Committed and checked: hanoi `cpp/` (CMake `build`), Craft (Meson `builddir`),
+    gltron (CMake `bld`; `shell.sh` dropped `shell-exec`'s arguments, fixed),
+    OpenGLSuperBibleV4Code (CMake `build/cmake-ctr`, default generator), duckgamevst
+    (`port/.build`; reconfigure in place when the database is missing, so the cached
+    JUCE build survives; image copies `shell.sh`, needs `make image`), smalltalk
+    (`build-meson`; image copies `shell.sh`).
+  - smc: `.clangd` names `/opt/smc-build` (the image's build dir), `build.sh` exports;
+    the image was two months old with no cmake, rebuilding.
+  - McNopperOpenGL, openglredbook4.5, sb7code: `loadpackages.sh` already configures
+    `/opt/*-build` at every shell start; added the export flag there and in the
+    Dockerfile, and a `.clangd` naming the absolute dir. No image existed; building.
+  - Skipped: billsEmacsConfigs `c/` and `cpp/` (the texExpToPng layout, which works),
+    hearnBakerCarithers4thEdition (no container Makefile).
