@@ -8,6 +8,10 @@
 # The Dockerfile bind-mounts this script and the requirements file into one RUN, as
 # /usr/local/bin/install-basedpyright.sh and /usr/local/bin/basedpyright-requirements.txt.
 # Host-runnable too: `sudo bash entrypoint/install-basedpyright.sh`.
+#
+# Canonical copy: github.com/billsix/runClaudeInContainer entrypoint/; a project
+# whose Emacs is its only basedpyright user carries a byte-identical copy
+# (tasks/reference/emacs-container-contract.md there).
 set -euo pipefail
 requirements="$(dirname "$0")/basedpyright-requirements.txt"
 command -v python3 >/dev/null || dnf install -y python3
