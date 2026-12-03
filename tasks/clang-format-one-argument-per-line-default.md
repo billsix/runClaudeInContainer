@@ -25,7 +25,7 @@ first, Lisp-style) the default for new projects and sweep it through every C/C++
 of the maintainer's under `/mnt/sda1`. Done = the rule and the canonical file are in the
 conventions (github.com/billsix/dotfiles personal template, this repo's
 `tasks/reference/cpp-coding-standard.md` and `c-coding-standard.md`, and the baked
-copies in github.com/billsix/runCrushInContainer, whose pointer task is
+copies in github.com/billsix/runCrushInContainer, whose mirror of this task is
 `tasks/clang-format-one-argument-per-line-default.md` there), and each project is
 reformatted in its own commit, listed in `.git-blame-ignore-revs`, and still builds.
 

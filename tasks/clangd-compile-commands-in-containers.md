@@ -18,7 +18,7 @@ into the conventions as the default for every C/C++ project that builds out-of-t
 (meson always does): the personal template (github.com/billsix/dotfiles
 `.ai-coding-conventions.personal.template.md`), this repo's
 `tasks/reference/emacs-container-contract.md` and the baked copies in
-github.com/billsix/runCrushInContainer (its pointer task:
+github.com/billsix/runCrushInContainer (its mirror of this task:
 `tasks/clangd-compile-commands-in-containers.md` there); then apply it to each C/C++
 project. Done = rule written, each C/C++ project of the maintainer's applies it and
 clangd resolves a cross-file definition in its `make shell`.

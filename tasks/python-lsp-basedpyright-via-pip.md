@@ -1,6 +1,6 @@
 # Python language server: basedpyright from pip, no npm
 
-**Status:** proposed — needs go-ahead (open questions below)
+**Status:** ready — questions answered 2026-12-03
 
 **Priority:** 3
 
@@ -45,7 +45,7 @@ completion, go-to-definition and inlay hints offline.
     (`use-package lsp-pyright` block), and the mirrored personal template in
     `entrypoint/dotfiles/.claude/` if it carries the same text (grep it).
   - github.com/billsix/runCrushInContainer: the baked copies of the same docs under
-    `client/entrypoint/dotfiles/.config/crush/` (its pointer task:
+    `client/entrypoint/dotfiles/.config/crush/` (its mirror of this task:
     `tasks/python-lsp-basedpyright-via-pip.md` there).
 - **Pip rule that applies:** the cross-project `CLAUDE.md` section "Python deps in a
   container image": `pip install --force-reinstall` into `/venv`, pinned in
@@ -73,10 +73,11 @@ completion, go-to-definition and inlay hints offline.
    snippet as the end-to-end check (pick the smallest, e.g.
    github.com/billsix/towersofhanoi `python/`).
 
-## Open questions
+## Decisions
 
-1. geometricalgebra also runs pyright **outside** Emacs (its CI `checks.yml`,
-   `make check-notebooks`, `tests/test_operator_typing.py`), where diagnostics are a
-   gate. Recommendation: this rule covers the **editor only**; a project that gates on
-   pyright keeps it until a separate decision (basedpyright reports some things
-   differently). Agree?
+1. **basedpyright only, everywhere** (William Emerison Six <billsix@gmail.com>,
+   2026-12-03): the rule covers every pyright use, not just the editor. A project that
+   gates on pyright (github.com/billsix/geometricalgebra: CI `checks.yml`,
+   `make check-notebooks`, `tests/test_operator_typing.py`) switches its gate to
+   basedpyright too, and npm `pyright` leaves the conventions. Expect the gate's
+   diagnostics to differ; the sweep task fixes or configures them per repo.

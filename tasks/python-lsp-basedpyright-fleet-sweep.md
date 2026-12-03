@@ -31,8 +31,8 @@ each repo's change is staged (or committed, if the batch is authorized).
   - github.com/billsix/geometricalgebra: `Dockerfile`, `Makefile`,
     `entrypoint/01-install-base.sh`, `init.el`, plus pyright used as a gate
     (`.github/workflows/checks.yml`, `entrypoint/install-epix*.sh`,
-    `tests/test_operator_typing.py`) — follow the decision in the rule task's open
-    question 1 for the gate uses.
+    `tests/test_operator_typing.py`) — these switch to basedpyright too (rule task,
+    Decisions 1), and their diagnostics are re-checked.
   - github.com/billsix/Programming3DComputerGraphics: `Dockerfile`,
     `entrypoint/04-install-emacs.sh`, `init.el`, `entrypoint/epix/install-epix.sh`
   - github.com/billsix/multivariate-math: `entrypoint/02-install-emacs.sh`, `init.el`
