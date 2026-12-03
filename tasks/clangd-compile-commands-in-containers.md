@@ -48,3 +48,20 @@ clangd resolves a cross-file definition in its `make shell`.
    github.com/billsix and that has a `compile_commands.json` producer: meson, CMake
    `CMAKE_EXPORT_COMPILE_COMMANDS`, bear), list them here, apply per repo, verify
    go-to-definition across files in `make shell-exec`, stage.
+
+## Progress
+
+- **2026-12-03, rule written:** the spimulator task chose `.clangd` +
+  reconfigure-in-`shell.sh` (its options (a)+(c)); written into
+  `tasks/reference/emacs-container-contract.md` ("clangd finds the compile database
+  through a committed `.clangd`…"), byte-identical in runCrushInContainer, and into the
+  github.com/billsix/dotfiles template (beside the basedpyright paragraph).
+- **Discovery** (repos with a Pi-box or github.com/billsix remote and a root or
+  per-subproject `meson.build`/`CMakeLists.txt`, vendored trees skipped; command in the
+  done-record): Craft, McNopperOpenGL, OpenGLSuperBibleV4Code, apue (meson per chapter),
+  billsEmacsConfigs (`c/`, `cpp/` examples), duckgamevst (`port/`), epix-mirror, gltron,
+  hanoi (`cpp/`), hearnBakerCarithers4thEdition, openglredbook4.5, sb7code, smalltalk,
+  smc (`smc/`), texExpToPng. spimulator is done (its own task).
+- **Verification per repo, no image rebuild:** run the edited `entrypoint/shell.sh` from
+  the mount under `make shell-exec`, then `clangd --check=<a source file>` (no "file not
+  found", no "Failed to find compilation database").
