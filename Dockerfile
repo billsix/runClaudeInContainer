@@ -47,6 +47,12 @@ RUN --mount=type=bind,source=entrypoint/install-mdformat.sh,target=/usr/local/bi
     --mount=type=bind,source=entrypoint/mdformat-requirements.txt,target=/usr/local/bin/mdformat-requirements.txt \
     /usr/local/bin/install-mdformat.sh
 
+# basedpyright, the Python language server the vendored Emacs config drives
+# (lsp-pyright), in its own pinned venv; pip brings its Node.js, so no npm.
+RUN --mount=type=bind,source=entrypoint/install-basedpyright.sh,target=/usr/local/bin/install-basedpyright.sh \
+    --mount=type=bind,source=entrypoint/basedpyright-requirements.txt,target=/usr/local/bin/basedpyright-requirements.txt \
+    /usr/local/bin/install-basedpyright.sh
+
 # The dotfiles, the nested-podman config and the Emacs-config opt-out change more often than the
 # toolchain, so they come after the slow layers above: editing them rebuilds only these.
 COPY entrypoint/dotfiles/ /root/

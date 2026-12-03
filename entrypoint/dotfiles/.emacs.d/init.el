@@ -39,6 +39,9 @@
 
 (use-package lsp-pyright
   :after lsp-mode
+  :init
+  ;; The server is basedpyright (pip-installed; it has inlay hints, npm pyright has none).
+  (setq lsp-pyright-langserver-command "basedpyright")
   :hook (python-mode . (lambda ()
                          (require 'lsp-pyright)
                          (lsp-deferred)))  ; or just (lsp)
