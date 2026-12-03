@@ -6,10 +6,11 @@ argument-hint: <what we are diverting TO>
 We are about to divert from what we're working on. Push the CURRENT work onto the stack
 so it isn't lost, then start on `$ARGUMENTS`.
 
-The stack file is `~/.claude/stack.md`. Create it if missing, with the header `# Work stack` and
-the sections `## Active diversion chain`, `## Owed to the maintainer — branch merges / git state`
-and `## Waiting on the maintainer — passive, easy to forget`. Entries go in **Active diversion
-chain**; the other two sections are not touched by this command.
+The stack file is `~/.claude/stack.md`. Create it if missing, with the header
+`# Work stack` and the sections `## Active diversion chain`,
+`## Owed to the maintainer — branch merges / git state` and
+`## Waiting on the maintainer — passive, easy to forget`. Entries go in **Active
+diversion chain**; the other two sections are not touched by this command.
 
 Steps:
 
@@ -17,8 +18,9 @@ Steps:
    conversation, the current repo's `tasks/`, and `git status`. If genuinely ambiguous,
    ask once.
 
-2. **Push a new entry onto the top of the "Active diversion chain" section** (newest first, so
-   the top of the section is the top of the stack). Entry format — every field required:
+2. **Push a new entry onto the top of the "Active diversion chain" section** (newest
+   first, so the top of the section is the top of the stack). Entry format — every field
+   required:
 
    ```markdown
    ## <one-line description of the PAUSED work>
@@ -34,8 +36,8 @@ Steps:
 
 3. **The `resume with` and `open questions` fields are the point of this command.** A
    vague "continue the doctest work" is a failure; "write doctests for `util/`, starting
-   with `clipping.py`; nothing blocks it" is right. Any question I have not answered goes
-   in verbatim, numbered, so resuming does not silently drop it.
+   with `clipping.py`; nothing blocks it" is right. Any question I have not answered
+   goes in verbatim, numbered, so resuming does not silently drop it.
 
 4. **Do not duplicate the task doc.** The stack records *attention order*; `tasks/*.md`
    records *the work*. If the paused work has no task doc and is non-trivial, create one

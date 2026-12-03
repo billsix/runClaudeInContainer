@@ -22,6 +22,6 @@ Steps:
 3. Remove the entry and confirm what remains on the stack.
 
 4. **Never treat "we decided against it" as done.** If work was completed, that is
-   `/stack-pop`. If it turned out to be unnecessary, or was based on a premise that proved
-   wrong, that is this command, and the write-up should say which — including when the
-   premise was wrong, because that is the most useful thing to know later.
+   `/stack-pop`. If it turned out to be unnecessary, or was based on a premise that
+   proved wrong, that is this command, and the write-up should say which — including
+   when the premise was wrong, because that is the most useful thing to know later.

@@ -41,6 +41,12 @@ RUN --mount=type=bind,source=entrypoint/install-lean.sh,target=/usr/local/bin/in
     /usr/local/bin/install-lean.sh
 ENV PATH="/root/.elan/bin:${PATH}"
 
+# mdformat, the Markdown formatter `make format` runs (entrypoint/format-markdown.sh), in
+# its own pinned venv: tasks/reference/soft-line-length.md.
+RUN --mount=type=bind,source=entrypoint/install-mdformat.sh,target=/usr/local/bin/install-mdformat.sh \
+    --mount=type=bind,source=entrypoint/mdformat-requirements.txt,target=/usr/local/bin/mdformat-requirements.txt \
+    /usr/local/bin/install-mdformat.sh
+
 # The dotfiles, the nested-podman config and the Emacs-config opt-out change more often than the
 # toolchain, so they come after the slow layers above: editing them rebuilds only these.
 COPY entrypoint/dotfiles/ /root/

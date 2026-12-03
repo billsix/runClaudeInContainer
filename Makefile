@@ -350,7 +350,7 @@ shell-exec: ## Run a script/command in the container env (no TTY): make shell-ex
 	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) $${STORE:+-v "$$STORE":/var/lib/containers:z} $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh $(SHELL_EXEC_ARGS)
 
 .PHONY: format
-format: image ## Format the repo's shell scripts in place with shfmt (fixes land on the host)
+format: image ## Format the repo's shell scripts (shfmt) and Markdown (mdformat) in place; fixes land on the host
 	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
