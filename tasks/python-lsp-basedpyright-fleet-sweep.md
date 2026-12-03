@@ -8,8 +8,8 @@
 
 **Created:** 2026-12-03 (William Emerison Six <billsix@gmail.com>)
 
-**Depends on:** `tasks/python-lsp-basedpyright-via-pip.md` (the rule and the tested
-snippet).
+**Depends on:** `tasks/archive/2026/12/03/python-lsp-basedpyright-via-pip.md` (the rule
+and the tested snippet).
 
 **Next:** `tasks/evaluate-ty-1-as-python-language-server.md`.
 
