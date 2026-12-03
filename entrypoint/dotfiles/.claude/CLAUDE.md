@@ -575,7 +575,8 @@ unpinned, and propose pinning it. Detail:
 run `make image` on the host, so don't ask me to, even when the shell warns of no native
 overlay diff (then accept the slow commits). Note the build in the task doc, and check
 `pgrep -fa "podman build"` before retrying a build that seems stuck (it may be one long
-commit, and a leftover build holds the storage lock).
+commit, and a leftover build holds the storage lock). Build one image at a time:
+parallel builds corrupt the shared dnf cache mount (`nested-run-and-gates.md`).
 
 ## Task documents
 
