@@ -124,6 +124,19 @@ embedded GLSL/SQL/regex) — shorten/restructure, never just insert a newline; *
 re-verify: linter clean, formatter idempotent (`--check` no changes), code still
 **builds**. Full detail + examples: `~/.claude/reference/code-style-conventions.md`.
 
+## Never format third-party code
+
+**A formatter, a linter's autofix or a codemod never rewrites code that someone else
+wrote and maintains:** not an upstream-only checkout, and not third-party code vendored
+into a project, even though it is in version control. Exclude it where the tool looks,
+with a comment naming the upstream: a `.clang-format` holding `DisableFormat: true` in
+the vendored directory, a ruff `extend-exclude`, a path filter in `format.sh`. Whether a
+project's own tree counts as the user's (a fork of an abandoned upstream that the user
+now maintains) is the user's decision, recorded in that project's `CLAUDE.md`; a fork
+under the user's account is not enough to decide it (William Emerison Six
+<billsix@gmail.com>, 2026-12-03). Detail:
+`~/.claude/reference/code-style-conventions.md` ("Third-party code is never formatted").
+
 ## How much to tell me: if it went well, four sentences
 
 **Work went as planned → four sentences or fewer**: the outcome and where the detail is
@@ -1191,10 +1204,11 @@ single-CLAUDE.md rationale into the per-topic docs below):
   extending a Lean 4 / Mathlib formalization: coordinates first, then leaf constructs,
   and the other transferable lessons.
 - **`~/.claude/reference/code-style-conventions.md`** — read when reflowing comments,
-  changing a line-length limit, handling an externally-defined name, naming a
-  loop/iteration variable, extracting a function, deciding whether a local earns its
-  name or a helper should be nested, or choosing total dispatch (the "use your
-  discretion" 80-column worked example lives here too).
+  changing a line-length limit, running a formatter over a tree that holds third-party
+  code, handling an externally-defined name, naming a loop/iteration variable,
+  extracting a function, deciding whether a local earns its name or a helper should be
+  nested, or choosing total dispatch (the "use your discretion" 80-column worked example
+  lives here too).
 - **`~/.claude/reference/recursive-design.md`** — read **before** writing or reviewing a
   non-trivial recursion, or choosing a recursion scheme (map/filter/fold as named
   schemes, nil/cons structural recursion, mapping over the tail vs. an accumulator, fold
