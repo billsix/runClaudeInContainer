@@ -52,7 +52,10 @@ overview.
   `tasks/reference/emacs-container-contract.md`. `check_lsp_inlay_hints.{sh,el}` checks,
   in a project's container, that its config shows LSP inlay hints
   (`bash tools/check_lsp_inlay_hints.sh <.emacs.d> <source file>`); mirrored the same
-  way.
+  way. `check_lexical_binding_cookie.sh` checks that every tracked `.emacs.d/*.el`
+  (outside `elpa/`) in the repositories given has the `lexical-binding` cookie Emacs 31
+  wants on line 1 (`bash tools/check_lexical_binding_cookie.sh <repo>...`; the rule:
+  `tasks/reference/emacs-lisp-coding-standard.md`); mirrored the same way.
 
 ## The layered Claude config
 

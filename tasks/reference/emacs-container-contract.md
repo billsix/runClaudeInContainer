@@ -28,6 +28,13 @@ A subproject layout (hanoi) has one `.emacs.d` per language folder, each standal
 host Emacs is github.com/billsix/dotfiles `.emacs.d/` (same `helm.el`; its own
 `bills-preferences.el` and per-mode files).
 
+**Line 1 of every `.el` file listed above (not `elpa/`) is
+`;; -*- lexical-binding: t; -*-`**, on a line of its own. Emacs 31 warns at load about a
+file without it. The rule, the conversion check and the reasons are in
+`emacs-lisp-coding-standard.md` ("Rule 1");
+`tools/check_lexical_binding_cookie.sh <repo>` (in
+github.com/billsix/runClaudeInContainer) checks a repository.
+
 ## Container side (summary; the authoritative rule is in the personal overlay)
 
 - **Invariant:** Emacs is installed **binary-only** (`dnf install emacs …` plus the

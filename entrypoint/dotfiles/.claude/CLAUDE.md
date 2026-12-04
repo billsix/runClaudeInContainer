@@ -244,7 +244,7 @@ The offenders, grouped:
   variation (in technical prose, repeat the exact term — synonym-cycling creates
   ambiguity).
 
-## The shared coding standards live in reference docs (Python, C++, C, Rust, Haskell, JavaScript)
+## The shared coding standards live in reference docs (Python, C++, C, Rust, Haskell, JavaScript, Emacs Lisp)
 
 For **Python** specifically, the full coding standard — the ruff-enforced tiers plus the
 judgment calls ruff can't check (naming grammar, expression / mutate-vs-return,
@@ -275,10 +275,15 @@ Google's Rust style guide). For **Haskell** there is
 `hlint`/`ormolu`) as tier (a), and as tier (b) the annotate-every-binding rule in
 Haskell's forms (do-binds, `let`/`where`, the exempt pattern variables, `forall` for
 outer type variables, concrete-over-polymorphic locals), totality, ADTs for options,
-explicit/qualified imports and strictness. The language-agnostic conventions in this
-file apply to all of these languages too; a project keeps only its own repo-specific
-invariants inline in its `CLAUDE.md`. Each doc's canonical source and its mirrors
-(including the Crush client's baked copies) are named in its header.
+explicit/qualified imports and strictness. For **Emacs Lisp** there is
+**`~/.claude/reference/emacs-lisp-coding-standard.md`**: line 1 of every `.el` file the
+user writes (each `.emacs.d` config file included, never `elpa/`) is
+`;; -*- lexical-binding: t; -*-` (Emacs 31 warns at load without it), checked by
+`tools/check_lexical_binding_cookie.sh`, plus what to look for when converting a file to
+lexical binding. The language-agnostic conventions in this file apply to all of these
+languages too; a project keeps only its own repo-specific invariants inline in its
+`CLAUDE.md`. Each doc's canonical source and its mirrors (including the Crush client's
+baked copies) are named in its header.
 
 ## Python deps in a container image: the venv copy wins, and lock everything
 
@@ -1137,6 +1142,11 @@ single-CLAUDE.md rationale into the per-topic docs below):
   every do-bind and `let`/`where` binding (pattern variables exempt), `forall` for outer
   type variables, concrete types for single-use locals, totality, ADTs over strings, and
   how to enforce the typing with a `.hie`-file checker.
+- **`~/.claude/reference/emacs-lisp-coding-standard.md`** — read **before** writing,
+  reviewing or converting Emacs Lisp (a `.emacs.d` config file, a project's mode, a
+  `tools/*.el` check): line 1 of every first-party `.el` file turns on lexical binding
+  (`;; -*- lexical-binding: t; -*-`; Emacs 31 warns at load without it), the conversion
+  hazards, and `tools/check_lexical_binding_cookie.sh`.
 - **`~/.claude/reference/javascript-coding-standard.md`** — read **before**
   writing/reviewing vanilla JavaScript, for JSDoc type annotations on **every binding**
   (the Python-style "annotate everything" rule via JSDoc), the `checkJs` strict
@@ -1189,7 +1199,8 @@ single-CLAUDE.md rationale into the per-topic docs below):
 - **`~/.claude/reference/emacs-container-contract.md`** — read **before** creating or
   changing a project's vendored `.emacs.d` (or conforming a new project): the `init.el`
   order and LSP-root pin, the byte-identical `helm.el`/`preferences.el`, the
-  package-list tiers, and the known drift.
+  package-list tiers, and the known drift. How each `.el` file is written (line 1's
+  `lexical-binding` cookie) is `emacs-lisp-coding-standard.md`.
 - **`~/.claude/reference/build-time-bind-mounts-for-install-scripts.md`** — read
   **before** adding or changing how a `Dockerfile` brings in an install or build script
   (`RUN --mount=type=bind` per script, not `COPY`): the measured cache behaviour, the
