@@ -166,7 +166,12 @@ CLAUDE_JSON_MOUNT := $(shell [ -f $(CLAUDE_JSON_FILE) ] || echo '{}' > $(CLAUDE_
 # in every session while the docs stay in their conventional tasks/reference home.
 CLAUDE_DOTFILES_MOUNT := -v ./entrypoint/dotfiles/.claude/CLAUDE.md:/root/.claude/CLAUDE.md:z \
                          -v ./entrypoint/dotfiles/.claude/commands:/root/.claude/commands:z \
-                         -v ./tasks/reference:/root/.claude/reference:z
+                         -v ./tasks/reference:/root/.claude/reference:z \
+                         -v ./entrypoint/dotfiles/etc/claude-code/managed-settings.d/50-attribution.json:/etc/claude-code/managed-settings.d/50-attribution.json:ro,z
+# The last mount is a managed-settings drop-in: Claude Code merges it over the host's
+# ~/.claude/settings.json without shadowing that file, so the host keeps its permissions and
+# theme. It sets attribution.sessionUrl=false (no Claude-Session trailer; Co-Authored-By
+# stays). tasks/reference/claude-config-layering.md, "Tracked settings".
 
 # Personal overlay. The tracked CLAUDE.md @-imports ~/.claude/ai-coding-conventions.personal.md; the repo
 # ships a BLANK ai-coding-conventions.personal.md as the baked default (so a bare `podman run` without this
