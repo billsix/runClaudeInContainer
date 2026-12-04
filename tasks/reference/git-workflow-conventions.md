@@ -233,6 +233,16 @@ request. The target is local only; no workflow calls it.
     Rerun just the red jobs with `python3 tools/ci_local.py --only FILE:JOB`, fresh as
     before.
 
+- **A pass is evidence, not proof.** `ci-local` builds the same Dockerfile on this
+  machine; it does not run the bytes CI runs. Anything that depends on the build host
+  can differ: directory order on the filesystem, the podman version (5.7.0 on
+  `ubuntu-latest`, Ubuntu 26.04, against Fedora's here), the kernel. On 2026-12-04 four
+  repos passed `ci-local` and failed CI because two installed mdformat plugins shared
+  one name and the filesystem picked a different winner (`soft-line-length.md`, "One
+  `tables` plugin"). When CI fails and `ci-local` passes, look for what depends on the
+  build host's order or version, reproduce it by forcing the other outcome in a
+  throwaway container, and remove the ambiguity.
+
 - **Where it does not fit.** A fork whose CI belongs to its upstream (McNopperOpenGL's
   three-OS CMake matrix, whitakers-words' apt-get + `make`) gets no `ci-local` target,
   so its build files stay mergeable with upstream; there, run what the Linux job runs by
