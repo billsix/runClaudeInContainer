@@ -82,9 +82,11 @@ re-copy over every vendored copy (runCrush mirrors all five byte-identically).
 So is `source_coverage.py` (by `/source-coverage`: which entries of a
 `tasks/sources/<key>.toml` outline a project's pages tag and its tasks cite;
 `tasks/reference/external-source-outlines.md`). So are `nest_one_caller.py` (nests a
-Python helper that has one caller) and `survey_names_and_scope.py` (lists leads for the
-naming and scope rules in Rust, C++, C, Haskell, bash and JavaScript; the rules are each
-language standard's "Locals and helpers" section).
+Python helper that has one caller), `add_trailing_commas.py` (adds the trailing comma
+that makes `ruff format` stack a wrapped call's arguments; `python-coding-standard.md`)
+and `survey_names_and_scope.py` (lists leads for the naming and scope rules in Rust,
+C++, C, Haskell, bash and JavaScript; the rules are each language standard's "Locals and
+helpers" section).
 
 **Where the vendored copies are (2026-11-16):**
 
