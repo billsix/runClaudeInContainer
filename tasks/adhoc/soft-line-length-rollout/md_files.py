@@ -50,7 +50,10 @@ def main() -> int:
         pathlib.Path(".mdformat.toml").read_text(encoding="utf-8")
     )
     tracked: list[str] = subprocess.run(
-        ["git", "ls-files", "*.md"], capture_output=True, text=True, check=True,
+        ["git", "ls-files", "*.md"],
+        capture_output=True,
+        text=True,
+        check=True,
     ).stdout.splitlines()
     print("\n".join(formatted_files(tracked, config.get("exclude", []))))
     return 0
