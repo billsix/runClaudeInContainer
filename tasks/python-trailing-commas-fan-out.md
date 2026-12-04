@@ -1,6 +1,7 @@
 # Fan out the trailing-comma rule: one task per Python repository, done overnight
 
-**Status:** in progress (go-ahead 2026-12-04; overnight batch)
+**Status:** in progress (go-ahead 2026-12-04; overnight batch). Every repository is done
+but the two that open question 1 holds back.
 
 **Priority:** 3
 
@@ -79,4 +80,26 @@ means every listed repository has the commas and the reformat on its
 
 - [x] geometricalgebra (its archived task: github.com/billsix/geometricalgebra
   `tasks/archive/2026/12/04/python-format-arguments-stacked-under-open-bracket.md`).
-- [ ] The rest, in the table's order.
+- [x] Done 2026-12-04 on each repository's overnight branch (hanoi: its batch branch
+  `wx-resize-and-compare-table`), with its own record at
+  `tasks/archive/2026/12/04/python-trailing-commas.md` (impo and imps:
+  `tasks/archive/<project>/…`): Programming3DComputerGraphics, OpenGLSuperBibleV4Code,
+  epix-mirror, spimulator, hanoi, multivariate-math, impo, billsEmacsConfigs,
+  methodfinder, smc, apue (no commas needed; one baseline format), mathnotebooks, and
+  this repository and runCrushInContainer (their own `tools/` and `tasks/adhoc/` only).
+- [x] **Staged, not committed**, by those repositories' own rule (the maintainer
+  commits): imps and baldwin. Each record says the archive move is owed.
+- [x] **Skipped: Craft.** The table above called `world.py` the maintainer's own; its
+  history says otherwise: Michael Fogleman wrote it (2014), and the maintainer's two
+  commits (2020) changed only the copyright and the server build. All three `.py` files
+  there are upstream code, which the rules leave alone.
+- [x] **Left out everywhere: the shared tools** (`ci_local.py`,
+  `check_local_annotations.py` and the rest of `tasks/reference/`'s Python), since every
+  copy must stay byte-identical; `tasks/shared-python-tools-trailing-commas.md` does
+  them all at once.
+- [ ] CodeTheClassics and osbooks-algebra-1: open question 1.
+- How the repositories were checked: each one's own gates where it has them (format,
+  type check, tests, a book or port harness); where it has none, every file's AST
+  compared before and after. Where a repository's `format.sh` does not cover every file,
+  the uncovered files had often drifted from its ruff; a baseline format commit came
+  first, listed in `.git-blame-ignore-revs` with the reformat.
