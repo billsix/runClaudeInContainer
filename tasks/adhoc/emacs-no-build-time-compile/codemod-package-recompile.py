@@ -36,9 +36,7 @@ BLOCK: str = (
 )
 CLANG_USE: str = "(use-package clang-format\n"
 CLANG_BIND: str = "  :bind (:map c-mode-base-map\n"
-CLANG_AFTER: str = (
-    "  :after cc-mode               ; c-mode-base-map is defined by cc-mode; wait for it\n"
-)
+CLANG_AFTER: str = "  :after cc-mode               ; c-mode-base-map is defined by cc-mode; wait for it\n"
 
 
 def convert(path: pathlib.Path) -> str:
@@ -55,7 +53,9 @@ def convert(path: pathlib.Path) -> str:
         else:
             raise SystemExit(f"{path}: no (package-initialize) line")
     if CLANG_USE + CLANG_BIND in text:
-        text = text.replace(CLANG_USE + CLANG_BIND, CLANG_USE + CLANG_AFTER + CLANG_BIND)
+        text = text.replace(
+            CLANG_USE + CLANG_BIND, CLANG_USE + CLANG_AFTER + CLANG_BIND
+        )
         changes.append("added :after cc-mode")
     path.write_text(text)
     return ", ".join(changes) if changes else "unchanged"
