@@ -54,7 +54,7 @@ def convert(path: pathlib.Path) -> str:
             raise SystemExit(f"{path}: no (package-initialize) line")
     if CLANG_USE + CLANG_BIND in text:
         text = text.replace(
-            CLANG_USE + CLANG_BIND, CLANG_USE + CLANG_AFTER + CLANG_BIND
+            CLANG_USE + CLANG_BIND, CLANG_USE + CLANG_AFTER + CLANG_BIND,
         )
         changes.append("added :after cc-mode")
     path.write_text(text)
