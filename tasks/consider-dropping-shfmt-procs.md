@@ -1,28 +1,25 @@
 # Drop procs; keep shfmt (the Fedora 44 leftovers in /usr/local/bin)
 
-**Status:** proposed — decided 2026-11-15 (drop procs, keep shfmt); ready to implement
-
-**Priority:** 6
-
-**Difficulty:** 2
-
 **Created:** 2026-11-06 (William Emerison Six <billsix@gmail.com>); investigated
 2026-11-15
 
-**Spans:** this repo and github.com/billsix/runCrushInContainer (its client reuses the
-same `01b-install-binary-tools.sh`; the twin task there points here). Decide once, apply
-in both.
+**Done:** 2026-12-04, in the overnight batch, on branch `overnight-2026-12-04` here and
+in github.com/billsix/runCrushInContainer (its twin task points here).
 
-## BLUF
+## What was done
 
-The only Fedora 44 leftovers either sandbox installs outside dnf are **shfmt** and
-**procs**, fetched as pinned, checksum-verified upstream binaries into `/usr/local/bin`
-by `entrypoint/01b-install-binary-tools.sh`. Fedora retired both from Fedora 45: shfmt
-because its package failed to build, procs because it was orphaned. **Recommendation:
-drop procs** (nothing uses it, and Fedora 45's `htop`, `btop`, `ps` and `pstree` cover
-it), and **keep shfmt**, because no Fedora 45 package formats shell and both sandboxes'
-`make format` gates run it. Done means procs is gone from both images and every doc, and
-shfmt's status is recorded as a deliberate keep.
+- `entrypoint/01b-install-binary-tools.sh` installs only shfmt: the procs block,
+  `PROCS_VERSION`, `PROCS_SHA256` and `unzip` in its tool check are gone, and its header
+  says shfmt is a deliberate keep. runCrushInContainer's
+  `client/entrypoint/01b-install-binary-tools.sh` is the same file again.
+- procs is gone from `CLAUDE.md`, `README.md`, the `Dockerfile` comment,
+  `tasks/reference/image-build-and-storage-pipeline.md`,
+  `tasks/reference/sandbox-capability-map.md` and
+  `tasks/tools-layout-commands-and-shared-sources.md` (and runCrush's equivalents).
+- Verified: the script run in a fresh `fedora:45` container exits 0, installs shfmt
+  v3.14.1 and leaves no `procs`; `entrypoint/format.sh` passes in both sandboxes. **Not
+  run:** `make image` of either sandbox (the change only removes a block from a script
+  checked on its own; both images are the maintainer's to rebuild on the host).
 
 ## Decision (William Emerison Six <billsix@gmail.com>, 2026-11-15)
 
@@ -85,15 +82,3 @@ billsEmacsConfigs' `bash/entrypoint/format.sh` (and its `ksh`/`zsh` siblings) ru
 only `if command -v shfmt`, on a Fedora 45 image without shfmt, so its format gate
 silently does nothing. It also formats `src/texExpToPng`, which looks copied from
 another project. Its own task, if wanted.
-
-## Plan (on go-ahead)
-
-1. `entrypoint/01b-install-binary-tools.sh`: remove the procs block, `PROCS_VERSION`,
-   `PROCS_SHA256` and `unzip` from its tool check (if nothing else needs it); keep
-   shfmt. Re-copy the script into runCrushInContainer's `client/entrypoint/` (the two
-   are identical).
-2. Docs: drop procs from `CLAUDE.md`, `README.md`, the Dockerfile comment,
-   `tasks/reference/sandbox-capability-map.md` (and runCrush's baked copy), and say
-   shfmt is a deliberate keep with the reason.
-3. Verify: `make image` in both (nested is fine); `command -v procs` fails,
-   `shfmt --version` prints v3.14.1, `make format` passes.

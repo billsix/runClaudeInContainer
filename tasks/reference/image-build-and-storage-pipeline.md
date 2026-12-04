@@ -47,8 +47,7 @@ host's **rootless** podman. Pipeline (see the `Dockerfile`):
    mount**, discarded after the build (it is *not* a layer, not in the image).
 3. `RUN /usr/local/bin/01-install-base.sh` — the ~460-package toolchain (a host-runnable
    script the Dockerfile sources, not an inline `dnf install`).
-4. `RUN /usr/local/bin/01b-install-binary-tools.sh` — shfmt and procs from upstream
-   binaries.
+4. `RUN /usr/local/bin/01b-install-binary-tools.sh` — shfmt from its upstream binary.
 5. `RUN curl …/install.sh | bash` + `claude update` — install Claude Code; then
    `RUN /usr/local/bin/install-lean.sh` — Lean via elan.
 6. `COPY entrypoint/dotfiles/ /root/` — dotfiles, incl.

@@ -101,8 +101,8 @@ The build (`Dockerfile`):
    packages). The package list lives in that script — host-runnable on its own
    (`sudo ./entrypoint/01-install-base.sh` on a bare Fedora box), not just at build time
    — while the dnf cache mounts (which keep rebuilds fast) stay in the `Dockerfile`.
-3. Runs `entrypoint/01b-install-binary-tools.sh` (shfmt and procs, which Fedora 45 does
-   not package).
+3. Runs `entrypoint/01b-install-binary-tools.sh` (shfmt, which Fedora 45 does not
+   package; `make format` runs it).
 4. Installs Claude Code via `curl -fsSL https://claude.ai/install.sh | bash`, then Lean
    via `entrypoint/install-lean.sh`.
 5. Copies `entrypoint/dotfiles/` into `/root/` (bash prompt, Emacs config, the tracked
@@ -301,7 +301,7 @@ podman images --format '{{.Repository}}:{{.Tag}} R/O {{.ReadOnly}}'
 | `Makefile` | `make image` / `make shell` / `make shell-exec` (shared `SHELL_RUN_FLAGS`); host-mount detection; X11/Wayland passthrough |
 | `exampleRunClaude.sh` | Saved `make shell` invocation with extra mounts |
 | `entrypoint/01-install-base.sh` | The ~460-package `dnf install`, host-runnable; the Dockerfile sources it |
-| `entrypoint/01b-install-binary-tools.sh` | Upstream binaries Fedora does not package (shfmt, procs) |
+| `entrypoint/01b-install-binary-tools.sh` | The upstream binary Fedora does not package (shfmt) |
 | `entrypoint/install-lean.sh` | The Lean toolchain (elan) |
 | `entrypoint/format.sh` | The repo's formatter: shfmt over the entrypoint scripts, then `entrypoint/format-markdown.sh` (mdformat, configured by `.mdformat.toml`) |
 | `entrypoint/entrypoint.sh` | Image entrypoint (`exec bash`) |

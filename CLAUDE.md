@@ -18,7 +18,8 @@ overview.
   script the Dockerfile runs, not an inline `dnf install`; each install script is
   bind-mounted into its `RUN`, never `COPY`'d:
   `tasks/reference/build-time-bind-mounts-for-install-scripts.md`);
-  `entrypoint/01b-install-binary-tools.sh` (shfmt, procs); Claude Code via the official
+  `entrypoint/01b-install-binary-tools.sh` (shfmt, kept on purpose: `make format` runs
+  it and Fedora 45 packages no shell formatter); Claude Code via the official
   `install.sh`; Lean via `entrypoint/install-lean.sh`; then the often-edited part:
   `entrypoint/dotfiles/` into `/root/`, the nested podman's `storage.conf` /
   `containers.conf` drop-ins, and the `USE_EMACS_CONFIG` opt-out. Entrypoint is
