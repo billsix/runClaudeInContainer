@@ -281,6 +281,8 @@ list, from the 34-config survey:
 
 - `bash tools/check_helm_file_at_point.sh <path>/.emacs.d` (this repo): the helm
   `C-x C-f` behavior against the config's own vendored helm.
+- `bash tools/check_lexical_binding_cookie.sh <repo>` (this repo): every `.emacs.d/*.el`
+  outside `elpa/` has the line-1 `lexical-binding` cookie.
 - `md5sum <path>/.emacs.d/helm.el` against the canonical (any conforming project's
   copy): it must match byte for byte. Same for `preferences.el` unless the project is a
   documented variant.
@@ -316,3 +318,8 @@ Fixing these is `tasks/emacs-contract-conformance.md`.
 - **spimulator's `preferences.el`** has no eglot block at all.
 - **Theme:** `material` vs `modus-vivendi` as the active theme (a variant, unless one is
   chosen as the standard).
+- **modelviewprojection has no `lexical-binding` cookies yet.** The 2026-12-04 sweep
+  (`tasks/archive/2026/12/04/emacs-lexical-binding-cookies-fleet.md`) converted the
+  other 13 repositories but could not reach this one: it was not mounted in that
+  sandbox. Prepend `;; -*- lexical-binding: t; -*-` to its four `.emacs.d/*.el`, then
+  run `tools/check_lexical_binding_cookie.sh` on it.
