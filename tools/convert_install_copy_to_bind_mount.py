@@ -21,10 +21,8 @@ import re
 import sys
 
 COPY_START: re.Pattern[str] = re.compile(r"^COPY\s+entrypoint/[\w.-]+\.sh\b")
-SCRIPT_USE: re.Pattern[str] = re.compile(
-    r"/usr/local/bin/((?:\d+\w?-)?(?:install|build)-[\w.-]+\.sh)"
-)
-RUNTIME_SCRIPTS: frozenset[str] = frozenset({"entrypoint.sh", "shell.sh"})
+SCRIPT_NAME: str = r"(?:\d+\w?-)?(?:install|build)-[\w.-]+\.sh"
+SCRIPT_USE: re.Pattern[str] = re.compile(rf"/usr/local/bin/({SCRIPT_NAME})")
 
 
 def instructions(lines: list[str]) -> list[list[str]]:
@@ -41,17 +39,26 @@ def instructions(lines: list[str]) -> list[list[str]]:
 
 
 def is_install_copy(group: list[str]) -> bool:
-    """Say whether an instruction is a COPY of install scripts into /usr/local/bin/."""
+    """Say whether an instruction is a COPY of install scripts into /usr/local/bin/.
+
+    Every source must be named like an install or build script; a COPY that also
+    carries a script the image runs later (``build.sh``, ``run.sh``) is kept.
+
+    >>> is_install_copy(["COPY entrypoint/01-install-base.sh /usr/local/bin/\\n"])
+    True
+    >>> is_install_copy(["COPY entrypoint/build.sh entrypoint/run.sh /usr/local/bin/\\n"])
+    False
+    """
     text: str = " ".join(line.rstrip("\\\n ") for line in group)
     words: list[str] = text.split()
     return (
         bool(COPY_START.match(group[0]))
         and words[-1] == "/usr/local/bin/"
         and all(
-            word.startswith("entrypoint/") and word.endswith(".sh")
+            word.startswith("entrypoint/")
+            and re.fullmatch(SCRIPT_NAME, word.removeprefix("entrypoint/"))
             for word in words[1:-1]
         )
-        and not any(word.split("/")[-1] in RUNTIME_SCRIPTS for word in words[1:-1])
     )
 
 
