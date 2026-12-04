@@ -90,6 +90,35 @@ matters (an audit, a comparison), read the overlay from its working copy,
 github.com/billsix/dotfiles `.ai-coding-conventions.personal.md`, if that repo is
 mounted, and `cmp` it against the mounted copy.
 
+## Tracked settings — a managed-settings drop-in, not a shadowing `settings.json`
+
+The repo ships one settings file,
+`entrypoint/dotfiles/etc/claude-code/managed-settings.d/50-attribution.json`, mounted
+read-only at `/etc/claude-code/managed-settings.d/50-attribution.json` (the last line of
+`CLAUDE_DOTFILES_MOUNT`). It sets `attribution.sessionUrl: false`: commits keep the
+`Co-Authored-By` trailer and lose the `Claude-Session:` URL (William Emerison Six
+<billsix@gmail.com>, 2026-12-04, option (b) of
+`tasks/suppress-claude-session-trailer.md`).
+
+- **Why not a tracked `~/.claude/settings.json`:** a bind mount over
+  `/root/.claude/settings.json` would replace the host file wholesale (permissions,
+  theme, plugins). Claude Code merges its settings sources key by key, and the managed
+  sources (`/etc/claude-code/managed-settings.json` and every file in
+  `managed-settings.d/`) are one of them, so a drop-in adds a key without touching the
+  host file.
+- **Managed settings outrank every other source**, so the host or a project cannot turn
+  the key back on. Put only sandbox-wide policy there.
+- Claude Code checks that a managed file is not writable by the account (file 0644,
+  folder 0755); a rootless bind mount shows the host user's file as root-owned, which
+  passes.
+- Side effect, seen in a debug log (Claude Code 2.1.336): with managed settings present,
+  the built-in `cc-plugin-sec-default` is "seated outermost: this machine has managed
+  settings".
+- Verified 2026-12-04 that Claude Code 2.1.336 reads the folder (the debug log line
+  above with the file in place). Not verified: a commit from a fresh session (a child
+  `claude -p` in the sandbox had no valid login). Re-check the key's name after a Claude
+  Code update; `includeCoAuthoredBy` was renamed into `attribution` before.
+
 ## If the login menu returns despite the mounts
 
 The onboarding persistence (mount 2) only works if `~/.claude.json` is actually

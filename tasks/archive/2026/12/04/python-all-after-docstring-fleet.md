@@ -1,21 +1,14 @@
 # Move `__all__` to the PEP 8 place in every Python module that declares it
 
-**Status:** ready
+**Created:** 2026-12-04 (William Emerison Six <billsix@gmail.com>). **Done:**
+2026-12-04, overnight batch.
 
-**Priority:** 6
-
-**Difficulty:** 2
-
-**Created:** 2026-12-04 (William Emerison Six <billsix@gmail.com>)
-
-## BLUF
+## What it was
 
 The Python coding standard now puts `__all__` after the module docstring and any
 `from __future__ import`, before the other imports
 (`tasks/reference/python-coding-standard.md`, "`__all__` goes after the module
 docstring, before the imports"). 15 modules in three repos put it after their imports.
-Done means each of them has it in the PEP 8 place, on a branch per repo with an unsigned
-commit, each repo's format gate and tests green.
 
 ## Context
 
@@ -42,3 +35,23 @@ commit, each repo's format gate and tests green.
 - Per repo: branch, move the assignment with its type annotation and any comment above
   it, run the repo's format gate (`make format` or its CI format job) and test gate,
   commit unsigned (`git commit --no-gpg-sign`).
+
+## What was done
+
+- A one-shot codemod (`tasks/adhoc/python-all-after-docstring-fleet/move_all.py`,
+  removed in the archive commit) moved each `__all__`, with any comment above it, to
+  just after the docstring and future imports, or to the top when the module has
+  neither. It parses each file with `ast`, refuses a file with other than one `__all__`,
+  and leaves a file already in shape alone: a second run moved nothing. `ruff format`
+  then normalized the blank lines.
+- **github.com/billsix/geometricalgebra**, branch `overnight-2026-12-04`, commit "Put
+  `__all__` after the module docstring, before the imports" (11 modules): `format.sh`
+  passed and `pytest -m "not slow"` passed (1449).
+- **github.com/billsix/Programming3DComputerGraphics**, branch `overnight-2026-12-04` (3
+  modules): ruff, ty and pytest (55) passed. `format.sh` still exits 1, because the
+  local image predates `entrypoint/install-mdformat.sh` and has no mdformat; the
+  Markdown step is unverified until a `make image`. `format.sh` does not lint
+  `book/figures/`, which has 66 older ruff findings; the two moved figure modules are
+  ruff-formatted.
+- **methodfinder**, branch `overnight-2026-12-04` (1 module, no docstring, so `__all__`
+  comes first): `format.sh` and the 16 tests passed.

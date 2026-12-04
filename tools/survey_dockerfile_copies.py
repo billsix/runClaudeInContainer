@@ -70,7 +70,11 @@ def named_outside(repo: pathlib.Path, dockerfile: str, needle: str) -> bool:
 
 
 def classify(
-    repo: pathlib.Path, dockerfile: str, source: str, target: str, runs: str
+    repo: pathlib.Path,
+    dockerfile: str,
+    source: str,
+    target: str,
+    runs: str,
 ) -> str:
     """Classify one copied file by where its in-image path is named."""
     context: pathlib.Path = (repo / dockerfile).parent

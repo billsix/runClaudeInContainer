@@ -1,8 +1,14 @@
 # Stop Claude Code appending `Claude-Session:` URLs to commit messages
 
-**Status:** proposed — needs go-ahead
+**Status:** blocked (done 2026-12-04 on branch `overnight-2026-12-04`; one runtime check
+left)
 
-**Priority:** 4
+**Blocked on:** a commit made from a fresh `make shell` session.
+
+**Recheck:** `[HOST] make shell`, have Claude commit in a scratch repo, `git log -1`.
+Cleared when the message has `Co-Authored-By` and no `Claude-Session:` line.
+
+**Priority:** 8
 
 **Difficulty:** 3
 
@@ -119,8 +125,25 @@ Every commit Claude writes in a sandbox session carries `Co-Authored-By` and no
 - The maintainer is explicit that AI co-authorship attribution is **wanted**; only the
   session identifier is unwanted. Any fix that drops both is wrong.
 
-## Open questions
+## Decision (William Emerison Six <billsix@gmail.com>, 2026-12-04)
 
-1. Which of the three placements — host-only, tracked-and-merged, or per-project — do
-   you want? My recommendation is to investigate the tracked option and fall back to
-   host-only if Claude Code's precedence rules make merging awkward.
+**(b) tracked in the sandbox repo.** Implemented as a managed-settings drop-in rather
+than a merge step at container start: Claude Code already merges its sources, so no
+entrypoint code is needed. Detail: `tasks/reference/claude-config-layering.md`, "Tracked
+settings".
+
+## What was done (2026-12-04)
+
+- `entrypoint/dotfiles/etc/claude-code/managed-settings.d/50-attribution.json`:
+  `{"attribution": {"sessionUrl": false}}`.
+- `Makefile`: `CLAUDE_DOTFILES_MOUNT` mounts it read-only into
+  `/etc/claude-code/managed-settings.d/`.
+- `tasks/reference/claude-config-layering.md`: the "Tracked settings" section.
+- Checked: with the file at that path, Claude Code 2.1.336's debug log says the machine
+  has managed settings. A commit from a fresh session could not be made here (a child
+  `claude -p` had no valid login), hence the Recheck above.
+- `commitTrailers` was not examined further; `attribution.sessionUrl` does the job
+  alone.
+- `tasks/default-allow-file-rw-in-sandbox.md` waited on this layering choice; a managed
+  drop-in is the same answer for it, except that managed permissions cannot be loosened
+  by the host, so that task should weigh it on its own.

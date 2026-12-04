@@ -5,3 +5,9 @@
 5b43dc78e3afb29a47ea0155ab5016bab5e13011
 # Markdown: rewrap to 88 columns with mdformat
 cd599949129f7b4c950d3428f22eaa32c9ea726c
+
+# ruff format of the files that had drifted, before the trailing commas
+0815d116d67c980e29dbe3a71fc00fdab517bede
+
+# ruff format after trailing commas: wrapped calls stack one argument per line
+df71b2e1cab8a6d336608e674b14c88aafa253be

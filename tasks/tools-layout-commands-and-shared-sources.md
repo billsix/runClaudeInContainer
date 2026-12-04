@@ -47,18 +47,17 @@ What already exists:
   `tools/bin/` directory baked into `/usr/local/bin` and each file bind-mounted over its
   baked copy at run time (the pattern `shell.sh` already uses), with `review_status.py`
   becoming `tools/bin/review-status`. It does not cover kind 3.
-- `tasks/recopy-shared-checkers-downstream.md` (2026-11-15, proposed) re-copies the
-  kind-3 files into spimulator, methodfinder, modelviewprojection and impo. Moving kind
-  3 changes the banners in those same copies, so the two tasks are cheaper done
-  together.
+- `tasks/archive/2026/12/04/recopy-shared-checkers-downstream.md`: the kind-3 copies in
+  spimulator, methodfinder and impo were found already byte-identical to the canonical
+  files on 2026-12-04 (modelviewprojection was not checked: not mounted). Moving kind 3
+  changes the banners in those copies, so this task touches them once more.
 
 Constraints found on 2026-11-15:
 
 - **Never bind-mount a directory over `/usr/local/bin`.** Things installed there would
-  be hidden: `shfmt` and `procs` (both images, from
-  `entrypoint/01b-install-binary-tools.sh`) and `crush` itself in runCrush
-  (`GOBIN=/usr/local/bin`). Bake with `COPY` and mount file by file, or mount a separate
-  directory and put it on `PATH`.
+  be hidden: `shfmt` (both images, from `entrypoint/01b-install-binary-tools.sh`) and
+  `crush` itself in runCrush (`GOBIN=/usr/local/bin`). Bake with `COPY` and mount file
+  by file, or mount a separate directory and put it on `PATH`.
 - **What cites the current paths:** in this repo, 5 references in the shared
   `CLAUDE.md`, the commands and the reference docs (`grep -rn 'reference/<tool>'`); in
   runCrush, 10 files. Plus the banners in every vendored copy downstream, and this
@@ -86,9 +85,9 @@ Constraints found on 2026-11-15:
    as commands (`check-local-annotations`, …) in `tools/bin/`. Recommended: (a);
    projects vendor them so their CI is self-contained, so they stay files, not only
    commands.
-5. **Do this together with `tasks/recopy-shared-checkers-downstream.md`?** The
-   downstream banners change either way. Recommended: yes, in one batch, so each
-   downstream copy is touched once.
+5. **Do this together with `tasks/recopy-shared-checkers-downstream.md`?** No longer
+   applies: that task was found already done and archived on 2026-12-04
+   (`tasks/archive/2026/12/04/recopy-shared-checkers-downstream.md`).
 
 ## Plan (after the questions are answered)
 
@@ -100,5 +99,5 @@ Constraints found on 2026-11-15:
    the moved files.
 4. Verify in a freshly launched container of each sandbox: `review-status` (or its new
    name) runs from any repo root; the shared sources are readable at their mounted path;
-   `shfmt`, `procs` and (runCrush) `crush` still resolve; `git grep` for the old paths
-   finds nothing outside the archive and review records.
+   `shfmt` and (runCrush) `crush` still resolve; `git grep` for the old paths finds
+   nothing outside the archive and review records.

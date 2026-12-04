@@ -70,6 +70,27 @@ with the same tool and built nested with default flags: 42 and 18 minutes, both 
 `make format` green against each, and neither image holds an install script in
 `/usr/local/bin`.
 
+**The fleet, 2026-12-04 (overnight batch).** 17 more repositories, each on its own
+`overnight-2026-12-04` branch with a done-record in its archive; every image built
+nested with its default flags (plus `USE_EMACS=1` in multivariate-math) and passed its
+gate, except buildLineageOS, whose last step (mdformat on Ubuntu 20.04) had failed since
+before the change (that repository's
+`tasks/mdformat-step-breaks-the-ubuntu-20-04-image.md`). imps waits (its N64 images, and
+a staged change of its own). What the run taught:
+
+- **The conversion tool** removes a `COPY` only when every source has an install or
+  build script's name (`0N-install-*.sh`, `install-*.sh`, `0N-build-*.sh`), with the
+  destination `/usr/local/bin/`, `/usr/local/bin`, or the script's own path there. A
+  `COPY` that also carries a script the container runs (`build.sh`, `run.sh`,
+  `format.sh`) stays; until 2026-12-04 the tool removed it.
+- **By hand:** a build-only script with another name (`buildDebug.sh` where only the
+  image-build `RUN` calls it), a pip requirements file (drop the `rm` after the install:
+  a mounted file cannot be removed and never reaches the layer), and a script that runs
+  a sibling (multivariate-math's `02-install-emacs.sh` runs `install-basedpyright.sh`,
+  which reads its requirements file: mount all three).
+- **Flag-gated scripts** run only when their flag is on; build with it on once, or the
+  mount of a gated script is unverified.
+
 ## SELinux — a plain mount passes on an enforcing host
 
 The worry: every project Makefile mounts its repo with `:Z`, so after `make shell` or

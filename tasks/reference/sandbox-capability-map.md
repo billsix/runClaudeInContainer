@@ -3,7 +3,7 @@
 **What this is:** an inventory of what a `make shell` sandbox can do, for answering "can
 the sandbox do X?" without re-reading the ~460 package names in
 `entrypoint/01-install-base.sh` (plus the upstream binaries
-`entrypoint/01b-install-binary-tools.sh` fetches: shfmt and procs; and Lean via
+`entrypoint/01b-install-binary-tools.sh` fetches: shfmt; and Lean via
 `entrypoint/install-lean.sh`) and the Makefile's flag blocks. Those scripts are the
 authority; this maps them by capability.
 

@@ -99,7 +99,8 @@ def main(arguments: list[str]) -> int:
         )
     makefile: pathlib.Path = repo / "Makefile"
     makefile.write_text(
-        wire_makefile(makefile.read_text(encoding="utf-8"), entry), encoding="utf-8"
+        wire_makefile(makefile.read_text(encoding="utf-8"), entry),
+        encoding="utf-8",
     )
     print(f"wired {repo}")
     return 0

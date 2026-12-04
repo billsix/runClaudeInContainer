@@ -18,7 +18,8 @@ overview.
   script the Dockerfile runs, not an inline `dnf install`; each install script is
   bind-mounted into its `RUN`, never `COPY`'d:
   `tasks/reference/build-time-bind-mounts-for-install-scripts.md`);
-  `entrypoint/01b-install-binary-tools.sh` (shfmt, procs); Claude Code via the official
+  `entrypoint/01b-install-binary-tools.sh` (shfmt, kept on purpose: `make format` runs
+  it and Fedora 45 packages no shell formatter); Claude Code via the official
   `install.sh`; Lean via `entrypoint/install-lean.sh`; then the often-edited part:
   `entrypoint/dotfiles/` into `/root/`, the nested podman's `storage.conf` /
   `containers.conf` drop-ins, and the `USE_EMACS_CONFIG` opt-out. Entrypoint is
@@ -82,9 +83,11 @@ re-copy over every vendored copy (runCrush mirrors all five byte-identically).
 So is `source_coverage.py` (by `/source-coverage`: which entries of a
 `tasks/sources/<key>.toml` outline a project's pages tag and its tasks cite;
 `tasks/reference/external-source-outlines.md`). So are `nest_one_caller.py` (nests a
-Python helper that has one caller) and `survey_names_and_scope.py` (lists leads for the
-naming and scope rules in Rust, C++, C, Haskell, bash and JavaScript; the rules are each
-language standard's "Locals and helpers" section).
+Python helper that has one caller), `add_trailing_commas.py` (adds the trailing comma
+that makes `ruff format` stack a wrapped call's arguments; `python-coding-standard.md`)
+and `survey_names_and_scope.py` (lists leads for the naming and scope rules in Rust,
+C++, C, Haskell, bash and JavaScript; the rules are each language standard's "Locals and
+helpers" section).
 
 **Where the vendored copies are (2026-11-16):**
 
