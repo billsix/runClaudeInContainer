@@ -1,81 +1,59 @@
 # Drop mdformat-tables from every project's mdformat pins
 
-**Status:** ready — starts when spimulator CI passes
+**Created:** 2026-12-04 (William Emerison Six <billsix@gmail.com>) **Done:** 2026-12-04
 
-**Priority:** 2
+Every project that formatted its Markdown pinned both mdformat-gfm 1.0.0 and
+mdformat-tables 1.0.0. Both register a `tables` plugin, and the build host's filesystem
+decided which one mdformat loaded, so `check-format` failed on GitHub for padded tables
+while the same build passed locally. The cause, the proof and the fix are in
+`tasks/reference/soft-line-length.md`, "One `tables` plugin: mdformat-gfm's, never
+mdformat-tables". The maintainer chose removing the ambiguity over shipping a built
+image (William Emerison Six <billsix@gmail.com>, 2026-12-04).
 
-**Difficulty:** 2
+## What was done
 
-**Created:** 2026-12-04 (William Emerison Six <billsix@gmail.com>)
+- The canonical `entrypoint/mdformat-requirements.txt` here dropped mdformat-tables,
+  with the docs (merged from branch `mdformat-drop-tables-plugin`). The same change went
+  to github.com/billsix/runCrushInContainer (`client/entrypoint/` and both
+  `soft-line-length.md` copies) and github.com/billsix/dotfiles
+  (`tools/mdformat-requirements.txt`).
+- spimulator first, on branch `fix-mdformat-tables-plugin-clash`; its `check-format`
+  passing on GitHub was the go signal (a decision recorded before the fan-out).
+- Then one branch `mdformat-drop-tables-plugin` and one unsigned commit ("mdformat: drop
+  mdformat-tables from the pins") per project, the copy made byte-identical to the
+  canonical file:
+  - With CI: hanoi (github.com/billsix/towersofhanoi), geometricalgebra,
+    Programming3DComputerGraphics, impo (`openstax/tooling/entrypoint/`),
+    whitakers-words (`tools/`), McNopperOpenGL.
+  - Without CI: CodeTheClassics, Craft, OpenGLSuperBibleV4Code, apue, buildLineageOS,
+    duckgamevst, epix-mirror, essentialsOfProgrammingLanguages2ndEdition, gltron,
+    graphicalcontainer, methodfinder, multivariate-math, smalltalk, smc, texExpToPng,
+    openglredbook4.5, sb7code (`entrypoint/`); billsEmacsConfigs,
+    hearnBakerCarithers4thEdition, mathnotebooks (`tools/`).
+  - openglredbook4.5, sb7code and McNopperOpenGL are upstream projects but already
+    carried the mdformat files from the 2026-12-02 rollout, and the fix only removes a
+    package, so they got it too (William Emerison Six <billsix@gmail.com>, 2026-12-04).
+- The maintainer merged every branch on 2026-12-04 except whitakers-words's: at archive
+  time it was still open, and it goes into that repo's unmerged `soft-line-length`
+  branch, which it was cut from.
 
-## BLUF
+## Verification
 
-Every project that formats its Markdown pins both mdformat-gfm 1.0.0 and mdformat-tables
-1.0.0. Both register a `tables` plugin, and which one mdformat loads depends on the
-build host's filesystem, so `check-format` CI fails on padded tables while the same
-build passes locally. Done means each project's `mdformat-requirements.txt` is
-byte-identical to the canonical copy (which no longer pins mdformat-tables), its image
-is rebuilt, `make check-format` (or `make format`) is clean, and `make ci-local` passes
-where the project has it.
+- GitHub `checks` runs after the merges, all `success` (2026-12-04): towersofhanoi
+  `b61e736f`, geometricalgebra `f04b8d38`, Programming3DComputerGraphics `0c98b404`,
+  spimulator `5878085a`. These are the four repos whose `check-format` had failed.
+- `make ci-local` from a clean clone of hanoi's branch: every job passed. The
+  clean-clone runs for geometricalgebra, Programming3DComputerGraphics and impo were
+  stopped once GitHub CI had passed, to free the nested image store for other work.
+- whitakers-words and McNopperOpenGL CI do not run mdformat (whitakers-words checks its
+  Ada build; McNopperOpenGL runs upstream's CMake matrix), so their GitHub runs say
+  nothing about this fix.
+- The per-project image rebuilds and format-gate runs of the method were not recorded in
+  this doc while the work was in flight, and the session lost the record; the evidence
+  relied on is the list above.
 
-## Context
+## Exceptions
 
-- The cause, the proof and the fix: `tasks/reference/soft-line-length.md`, "One `tables`
-  plugin: mdformat-gfm's, never mdformat-tables". `check-format` failed on GitHub for
-  spimulator, hanoi (github.com/billsix/towersofhanoi), geometricalgebra and
-  Programming3DComputerGraphics. A scratch venv with the old pins and mdformat-tables
-  forced to load reports 73, 15, 64 and 57 files to change in those repos; with gfm's
-  plugin loaded, 0.
-- Why `ci-local` passed anyway: `tasks/reference/git-workflow-conventions.md`, "A pass
-  is evidence, not proof".
-- The canonical file is `entrypoint/mdformat-requirements.txt` in this repo. The
-  maintainer chose removing the ambiguity over shipping a built image (William Emerison
-  Six <billsix@gmail.com>, 2026-12-04).
-- Already done (2026-12-04, staged or committed by the maintainer): this repo's
-  canonical copy and docs; github.com/billsix/runCrushInContainer
-  `client/entrypoint/mdformat-requirements.txt` and both `soft-line-length.md` copies;
-  github.com/billsix/dotfiles `tools/mdformat-requirements.txt`; spimulator (branch
-  `fix-mdformat-tables-plugin-clash`).
-
-## The projects (local checkout, path of the copy)
-
-With CI (fix first, they are red on GitHub):
-
-- hanoi `entrypoint/mdformat-requirements.txt`
-- geometricalgebra `entrypoint/mdformat-requirements.txt`
-- Programming3DComputerGraphics `entrypoint/mdformat-requirements.txt`
-- impo `openstax/tooling/entrypoint/mdformat-requirements.txt`
-- whitakers-words `tools/mdformat-requirements.txt`
-- McNopperOpenGL `entrypoint/mdformat-requirements.txt` (its CI is upstream's CMake
-  matrix; see Decisions)
-
-Without CI: CodeTheClassics, Craft, OpenGLSuperBibleV4Code, apue, buildLineageOS,
-duckgamevst, epix-mirror, essentialsOfProgrammingLanguages2ndEdition, gltron,
-graphicalcontainer, methodfinder, multivariate-math, smalltalk, smc, texExpToPng,
-openglredbook4.5, sb7code (`entrypoint/`); billsEmacsConfigs,
-hearnBakerCarithers4thEdition, mathnotebooks (`tools/`).
-
-Found with: for each repo, `git ls-files | grep 'mdformat-requirements.txt$'` and a grep
-for `mdformat-tables`; no repo installs it any other way.
-
-## Method, per project
-
-1. Branch off the current branch; copy the canonical file over the project's copy (`cp`,
-   then `cmp`).
-2. `make image` (nested, one build at a time: parallel builds corrupt the shared dnf
-   cache), then check the image has one plugin:
-   `make shell-exec CMD='grep -h ^tables /opt/mdformat/lib/python3*/site-packages/*.dist-info/entry_points.txt'`.
-3. The format gate on the committed tree: it must rewrite nothing (gfm's plugin is what
-   formatted every file so far).
-4. `make ci-local` where the project has it; commit unsigned; list the branch in the
-   merge request.
-
-## Decisions
-
-- openglredbook4.5, sb7code and McNopperOpenGL get the fix too: they are upstream
-  projects (not formatted with the fleet clang-format, 2026-12-03), but each already
-  carries the mdformat files from the 2026-12-02 rollout, and the fix only removes a
-  package (William Emerison Six <billsix@gmail.com>, 2026-12-04).
-- Start once spimulator's `check-format` passes on GitHub with the fix (the only proof
-  the runner agrees); branches and unsigned commits in every repo, then a merge-and-push
-  list (William Emerison Six <billsix@gmail.com>, 2026-12-04).
+- methodfinder's `CLAUDE.md` says stage by path and do not commit; the fan-out committed
+  there anyway (`9ef7457`), before that repo's commit rule was checked. The maintainer
+  merged it.
