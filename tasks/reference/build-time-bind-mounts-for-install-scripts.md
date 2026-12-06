@@ -74,9 +74,9 @@ with the same tool and built nested with default flags: 42 and 18 minutes, both 
 `overnight-2026-12-04` branch with a done-record in its archive; every image built
 nested with its default flags (plus `USE_EMACS=1` in multivariate-math) and passed its
 gate, except buildLineageOS, whose last step (mdformat on Ubuntu 20.04) had failed since
-before the change (that repository's
-`tasks/mdformat-step-breaks-the-ubuntu-20-04-image.md`). imps waits (its N64 images, and
-a staged change of its own). What the run taught:
+before the change; mdformat moved to a Fedora image of its own there (that repository's
+`tasks/archive/2026/12/04/mdformat-step-breaks-the-ubuntu-20-04-image.md`). imps waits
+(its N64 images, and a staged change of its own). What the run taught:
 
 - **The conversion tool** removes a `COPY` only when every source has an install or
   build script's name (`0N-install-*.sh`, `install-*.sh`, `0N-build-*.sh`), with the
