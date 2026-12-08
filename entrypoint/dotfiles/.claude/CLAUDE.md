@@ -275,15 +275,16 @@ Google's Rust style guide). For **Haskell** there is
 `hlint`/`ormolu`) as tier (a), and as tier (b) the annotate-every-binding rule in
 Haskell's forms (do-binds, `let`/`where`, the exempt pattern variables, `forall` for
 outer type variables, concrete-over-polymorphic locals), totality, ADTs for options,
-explicit/qualified imports and strictness. For **Emacs Lisp** there is
-**`~/.claude/reference/emacs-lisp-coding-standard.md`**: line 1 of every `.el` file the
-user writes (each `.emacs.d` config file included, never `elpa/`) is
-`;; -*- lexical-binding: t; -*-` (Emacs 31 warns at load without it), checked by
-`tools/check_lexical_binding_cookie.sh`, plus what to look for when converting a file to
-lexical binding. The language-agnostic conventions in this file apply to all of these
-languages too; a project keeps only its own repo-specific invariants inline in its
-`CLAUDE.md`. Each doc's canonical source and its mirrors (including the Crush client's
-baked copies) are named in its header.
+records built by field name (record syntax, or do-binds plus `RecordWildCards`'
+`Foo {..}`; never `{..}` in a pattern), explicit/qualified imports and strictness. For
+**Emacs Lisp** there is **`~/.claude/reference/emacs-lisp-coding-standard.md`**: line 1
+of every `.el` file the user writes (each `.emacs.d` config file included, never
+`elpa/`) is `;; -*- lexical-binding: t; -*-` (Emacs 31 warns at load without it),
+checked by `tools/check_lexical_binding_cookie.sh`, plus what to look for when
+converting a file to lexical binding. The language-agnostic conventions in this file
+apply to all of these languages too; a project keeps only its own repo-specific
+invariants inline in its `CLAUDE.md`. Each doc's canonical source and its mirrors
+(including the Crush client's baked copies) are named in its header.
 
 ## Python deps in a container image: the venv copy wins, and lock everything
 
@@ -1140,8 +1141,9 @@ single-CLAUDE.md rationale into the per-topic docs below):
   writing/reviewing Haskell (including a throwaway `tasks/adhoc/` program or a `tools/`
   tool), for the `-Wall -Werror`/`hlint`/`ormolu` tier and the judgment calls: a type on
   every do-bind and `let`/`where` binding (pattern variables exempt), `forall` for outer
-  type variables, concrete types for single-use locals, totality, ADTs over strings, and
-  how to enforce the typing with a `.hie`-file checker.
+  type variables, concrete types for single-use locals, totality, ADTs over strings,
+  records built by field name (`RecordWildCards` for construction only), and how to
+  enforce the typing with a `.hie`-file checker.
 - **`~/.claude/reference/emacs-lisp-coding-standard.md`** — read **before** writing,
   reviewing or converting Emacs Lisp (a `.emacs.d` config file, a project's mode, a
   `tools/*.el` check): line 1 of every first-party `.el` file turns on lexical binding
