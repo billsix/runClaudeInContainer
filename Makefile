@@ -311,7 +311,10 @@ SHELL_EXEC_ARGS = -c 'cd $(REPO_MOUNT) && $(if $(CMD),$(CMD),exec bash $(SCRIPT)
 # rootful podman writes image layers owned by MAPPED SUBUIDS and with the image's read-only
 # dir perms (dr-xr-x---), so a plain host `rm -rf` is neither the owner nor root over them and
 # dies with "Permission denied", leaking the dir on EVERY exit; `podman unshare` makes the host
-# user root over its whole subuid range (CAP_DAC_OVERRIDE) so rm can delete it all. Every exit
+# user root over its whole subuid range (CAP_DAC_OVERRIDE) so rm can delete it all. As root (a
+# sandbox's own Makefile run inside a sandbox) `podman unshare` refuses ("please use unshare
+# with rootless") and is not needed, root already overriding the modes, so the trap runs a
+# plain `rm -rf` when `id -u` is 0. Every exit
 # also appends a block (timestamp, store, rm output + exit code, clean/LEFTOVER) to
 # $(NESTED_PODMAN_STORE_BASE)/runclaude-nested-cleanup.log -- outside the store dir so it survives
 # the rm and a later session can read what the trap did. tmpfs mode /
@@ -327,7 +330,7 @@ shell: ## Get shell. Opts: NESTED_PODMAN=1 (podman-in-podman), NESTED_PODMAN_STO
 	  STORE="$$(mktemp -d "$(NESTED_PODMAN_STORE_BASE)/runclaude-nested.XXXXXX")"; \
 	  trap 'LOG="$(NESTED_PODMAN_STORE_BASE)/runclaude-nested-cleanup.log"; \
 	    { echo "== $$(date -Is) store=$$STORE"; \
-	      $(CONTAINER_CMD) unshare rm -rf "$$STORE" 2>&1; echo "== rm exit=$$?"; \
+	      if [ "$$(id -u)" = 0 ]; then rm -rf "$$STORE"; else $(CONTAINER_CMD) unshare rm -rf "$$STORE"; fi 2>&1; echo "== rm exit=$$?"; \
 	      [ -e "$$STORE" ] && echo "== LEFTOVER: $$STORE" || echo "== clean"; \
 	    } 2>&1 | tee -a "$$LOG"' EXIT INT TERM HUP; \
 	fi; \
@@ -348,7 +351,7 @@ shell-exec: ## Run a script/command in the container env (no TTY): make shell-ex
 	  STORE="$$(mktemp -d "$(NESTED_PODMAN_STORE_BASE)/runclaude-nested.XXXXXX")"; \
 	  trap 'LOG="$(NESTED_PODMAN_STORE_BASE)/runclaude-nested-cleanup.log"; \
 	    { echo "== $$(date -Is) store=$$STORE"; \
-	      $(CONTAINER_CMD) unshare rm -rf "$$STORE" 2>&1; echo "== rm exit=$$?"; \
+	      if [ "$$(id -u)" = 0 ]; then rm -rf "$$STORE"; else $(CONTAINER_CMD) unshare rm -rf "$$STORE"; fi 2>&1; echo "== rm exit=$$?"; \
 	      [ -e "$$STORE" ] && echo "== LEFTOVER: $$STORE" || echo "== clean"; \
 	    } 2>&1 | tee -a "$$LOG"' EXIT INT TERM HUP; \
 	fi; \
