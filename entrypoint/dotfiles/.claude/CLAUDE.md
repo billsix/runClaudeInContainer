@@ -547,9 +547,12 @@ decisions into the task doc and commit → implement, a commit per meaningful st
 rewrite, done whether or not a squash follows — commit → archive (`git mv`), commit →
 **repeat for every task** → a single **session-end sweep** (reconcile the always-read
 docs, run the gate), commit → **ask me to merge** the branch into whatever I was on, and
-stop. The stage-only default still governs; this is only for a batch I explicitly told
-you to commit, and the say-so doesn't carry to the next session. Full choreography:
-`~/.claude/reference/git-workflow-conventions.md`.
+stop. **When I answer several tasks' questions in one message, record every answer
+first, in ONE commit per repo, before any work** (not one decisions commit per task; the
+work, done-record and archive commits stay per task; William Emerison Six
+<billsix@gmail.com>, 2026-12-08). The stage-only default still governs; this is only for
+a batch I explicitly told you to commit, and the say-so doesn't carry to the next
+session. Full choreography: `~/.claude/reference/git-workflow-conventions.md`.
 
 **Every commit you make is unsigned, by a flag on that command:
 `git commit --no-gpg-sign`** (also on `cherry-pick`, `merge`, `revert`, `rebase`;
