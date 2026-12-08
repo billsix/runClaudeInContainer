@@ -285,7 +285,20 @@ task-lifecycle, and session-sweep rules into one choreography (William Emerison 
      (`tasks: add <slug>`).
    - **open questions:** raise them inline AND as a closing numbered list, then **wait**
      — an open question blocks implementation. When I answer, **write the decisions into
-     the task doc** and commit that.
+     the task doc** and commit that. **Answers in bulk get one commit:** when one
+     message of mine answers the questions of several tasks (I often answer a whole
+     batch at once, then leave you to work through it), write every answered task's
+     decisions into its doc as the batch's first step, and commit them together, **one
+     commit per repository** (`tasks: record decisions for <slug>, <slug>`), before
+     implementing any of them. Don't record each task's decisions on its own just before
+     its work starts: that scatters one answer across the history, between other tasks'
+     work commits. Only this step is merged; each task's implementation, done-record and
+     archive commits stay its own. A task added later in the batch (a request I make
+     partway through) still gets its own task-add commit, with its decisions in it if I
+     have already settled them (William Emerison Six <billsix@gmail.com>, 2026-12-08;
+     the batch that prompted this recorded the decisions of two
+     Programming3DComputerGraphics tasks in two commits, the second only after the first
+     task was archived).
    - **implement:** do the work, committing as you go — quick-saves, one commit per
      meaningful step, so a multi-step task is several commits.
    - **done-record rewrite:** rewrite the task doc into a lean done-record — harvest the
