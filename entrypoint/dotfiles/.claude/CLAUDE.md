@@ -1097,6 +1097,12 @@ don't re-read a file you just edited. Keep this file and `stack.md` **lean** —
 word here is paid every turn and by every fork. Full detail + the measured incident +
 the pre-action self-check: `~/.claude/reference/token-and-context-economy.md`.
 
+**A lookup with a known one-command answer gets that command, not reasoning:** the
+newest task is `ls -ltr tasks/*.md`, the commit that added a string is `git log -S`,
+what changed on a branch is `git log --oneline master..HEAD`. The table of them, by
+topic (files, search, git, processes, podman, JSON, text, network):
+`~/.claude/reference/command-line-cookbook.md`.
+
 ## Reference docs — read-on-demand at a trigger, plus the two that are auto-imported
 
 Claude Code inlines `@`-path references from this file at load, putting the target's
@@ -1291,6 +1297,10 @@ single-CLAUDE.md rationale into the per-topic docs below):
   `covers:`, citing such a source, or answering "which of its topics have I not
   covered?" (the file format, permanent entry IDs, what may be committed, the
   `source_coverage.py` report).
+- **`~/.claude/reference/command-line-cookbook.md`** — read when a question looks like a
+  lookup (newest file, biggest directory, who changed a line, which branches are
+  unmerged, what is running, a JSON field) and you are about to reason out a pipeline or
+  read files to answer it: the one command for each.
 - **`~/.claude/reference/token-and-context-economy.md`** — read **before** spawning a
   subagent/fork or a parallel fan-out, or before reading large / vendored / generated
   files; the rules for not burning tokens (the everyday essence is inline above under
