@@ -304,7 +304,9 @@ task-lifecycle, and session-sweep rules into one choreography (William Emerison 
    - **done-record rewrite:** rewrite the task doc into a lean done-record — harvest the
      commit history and normalize it, and any reference docs you touched, into one
      consistent past-tense voice (the completion rewrite; done whether or not a squash
-     follows — see the squash section above and `task-doc-conventions.md`); commit.
+     follows — see the squash section above and `task-doc-conventions.md`), and update
+     the project's other open tasks the work changed ("Reconcile the other open tasks"
+     there); commit.
    - **archive:** `git mv` the task into `tasks/archive/<YYYY>/<MM>/<DD>/` (and `git rm`
      one-shot scripts); commit — the archive is its own commit, after the work.
 4. **Repeat step 3** for every task I asked for.

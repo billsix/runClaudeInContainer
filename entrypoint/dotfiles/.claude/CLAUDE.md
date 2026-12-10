@@ -638,13 +638,17 @@ the moment of completion — no go/no-go question**; never present a done task a
 archive *candidate*. **The moment a task is done, rewrite it into a lean done-record**
 (one past-tense voice; drop the plan-shaped BLUF, "Context (read first)", Plan, Open
 questions and the stale `Status:`), whether or not a squash follows, and harvest durable
-knowledge into reference docs. **Three commits:** (1) task-add, (2) work + adhoc scripts
-\+ the done-record rewrite, (3) the archive move (`git mv`, **never a plain `mv`**) +
-one-shot `git rm`. **Stage the work and STOP**; move to the archive only once the work
-commit exists (I make it by default), and record the move as owed until then. When
-authorized to commit, make both commits in order, never one combined "work + archive".
-At session start, scan `tasks/` (not `tasks/archive/`) for in-flight work, list
-easy-wins-first, and list `blocked` tasks separately. Full lifecycle + incidents:
+knowledge into reference docs. **Then reconcile the project's other open tasks:**
+`git grep` `tasks/*.md` for the finished task's slug, files, symbols and subject, read
+the hits, and update the facts the work changed (a prerequisite met, a stale claim,
+planned work that now exists); never another task's status, priority or decisions, which
+you report instead. **Three commits:** (1) task-add, (2) work + adhoc scripts + the
+done-record rewrite, (3) the archive move (`git mv`, **never a plain `mv`**) + one-shot
+`git rm`. **Stage the work and STOP**; move to the archive only once the work commit
+exists (I make it by default), and record the move as owed until then. When authorized
+to commit, make both commits in order, never one combined "work + archive". At session
+start, scan `tasks/` (not `tasks/archive/`) for in-flight work, list easy-wins-first,
+and list `blocked` tasks separately. Full lifecycle + incidents:
 `~/.claude/reference/task-doc-conventions.md`.
 
 ## Ad-hoc scripts — save the substantive ones under `tasks/adhoc/`
