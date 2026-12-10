@@ -237,8 +237,10 @@ misplaced detail, and units redefined mid-session. Finding a finished unit's doc
 here means the staging-time rule was missed — do the update, and tighten up.
 
 1. **Read**, for each project we touched this session: its **`CLAUDE.md`**, **every
-   `tasks/reference/*` doc**, and its **`README.md`**. (Scope to projects we touched —
-   don't sweep unrelated mounts.)
+   `tasks/reference/*` doc**, and its **`README.md`**, and search its open tasks
+   (`tasks/*.md`) for what the session finished, as the net for an archive that skipped
+   "Reconcile the other open tasks" (`task-doc-conventions.md`). (Scope to projects we
+   touched — don't sweep unrelated mounts.)
 2. **Reconcile against what happened this session** — new or changed code, decisions
    made, things learned, conventions established, subsystems added or reshaped. Look for
    what's now **stale** (a claim no longer true), **missing** (a

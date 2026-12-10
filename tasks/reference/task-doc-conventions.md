@@ -151,9 +151,10 @@ useful.
 question (William Emerison Six <billsix@gmail.com>, 2026-08-31; timing corrected
 2026-09-07).** The instant a task's done-state is met and its gates are green, the
 archive is *owed*: harvest durable knowledge to reference docs, **rewrite the task doc
-into a lean done-record** (see "The done-record rewrite" below), fix inbound pointers,
-`git mv` the task into `tasks/archive/…`, and `git rm` any one-shot adhoc scripts.
-**Never ask whether to archive, and never present a done task as an archive
+into a lean done-record** (see "The done-record rewrite" below), update the other open
+tasks the work changes (see "Reconcile the other open tasks" below), fix inbound
+pointers, `git mv` the task into `tasks/archive/…`, and `git rm` any one-shot adhoc
+scripts. **Never ask whether to archive, and never present a done task as an archive
 *candidate*** — that surprise-me-by-asking behavior is the failure this rule exists to
 stop (origin: two verifiably-done gacalc tasks presented with a go/no-go question — "I'm
 just surprised you didn't archive what you thought was done"). Ask only when the
@@ -200,6 +201,34 @@ triggers it, not its only trigger. (Harvesting durable knowledge into a *referen
 is separate and still happens too — `reference-doc-conventions.md`.) Origin: the
 2026-11-02 incident where four tasks were archived with their scaffolding intact because
 the rewrite was defined as squash-only.
+
+**Reconcile the other open tasks (William Emerison Six <billsix@gmail.com>,
+2026-12-10).** Archiving already harvests into reference docs and checks the other
+reference docs for stale or missing claims; it does the same for the project's other
+**open tasks** (`tasks/*.md`, not the archive), because a finished task often does part
+of another one's work, meets its prerequisite, or makes one of its claims false, and
+nothing else will notice.
+
+- **Find candidates by search, then read.** `git grep` the open tasks for the finished
+  task's slug, the files and symbols it changed, and its subject words; read each hit's
+  relevant section. Reading every open task in full costs too much in a repo with 30+.
+- **Update facts in place:** a prerequisite now met, a claim no longer true, planned
+  work that now exists (name the theorem, file or function and the archived record),
+  nothing left to do. Write it as an `**Update (<date>):**` note or by correcting the
+  stale line, citing the archived record by its `tasks/archive/…` path.
+- **Never change another task's status, priority or decisions.** If the work means a
+  task could close, unpark, or should be rethought, say so in the report and let the
+  maintainer decide.
+- **This repo only.** If an open task in another mounted repo obviously depends on the
+  work, name it in the report; editing it belongs to a session working there.
+- **When:** with the done-record rewrite, so the updates ship in the work commit (commit
+  2). Report each changed task in one line.
+
+Origin: on 2026-12-10, in github.com/billsix/geometricalgebra, two parked Lean tasks
+still listed as open work that tasks archived on 2026-11-07 and 2026-11-23 had already
+done, and a third described a notation reverted that night; nobody noticed until the
+maintainer asked for the tasks to be checked against everything archived since they were
+written.
 
 Older flat archives (`tasks/archive/<slug>.md`) from before this convention are not
 migrated automatically; the `/archive-task` command will detect them on each run and
