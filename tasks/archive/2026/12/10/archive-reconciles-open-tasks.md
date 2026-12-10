@@ -2,7 +2,8 @@
 
 **Created:** 2026-12-10 (William Emerison Six <billsix@gmail.com>). **Completed:**
 2026-12-10. **Sibling:** github.com/billsix/runCrushInContainer
-`tasks/archive-reconciles-open-tasks.md`, the same rule in the Crush client.
+`tasks/archive/2026/12/10/archive-reconciles-open-tasks.md`, the same rule in the Crush
+client.
 
 ## What this did
 
