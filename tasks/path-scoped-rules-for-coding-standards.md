@@ -32,8 +32,9 @@ Python rule loaded, and the conventions' trigger list says the rules exist.
   `Makefile` and `tasks/reference/claude-config-layering.md`.
 - Check the current Claude Code docs for user-level `~/.claude/rules/` support and the
   `paths:` semantics before building on them.
-- The soft line-length investigation (`tasks/soft-line-length-limit-automation.md`) may
-  want to add a Markdown rule to the same set.
+- The soft line-length investigation
+  (`tasks/archive/2026/12/02/soft-line-length-limit-automation.md`) may want to add a
+  Markdown rule to the same set.
 
 ## Open questions
 
