@@ -1140,7 +1140,8 @@ single-CLAUDE.md rationale into the per-topic docs below):
   can't check (fixed-width types, manual ownership / free-once, `snprintf`-not-`strncpy`
   buffers, undefined behavior / strict aliasing, language-over-macro, the C23
   `nullptr`/attributes/`_Generic` set, dispatch: a `switch` with a `default` plus
-  `-Wswitch-enum`, one `else if` chain per decision).
+  `-Wswitch-enum`, one `else if` chain per decision; an `#ifdef` that selects an
+  implementation goes inside each function's body).
 - **`~/.claude/reference/rust-coding-standard.md`** — read **before** writing/reviewing
   Rust, for the rustfmt/clippy/compiler-lint tiers and the judgment calls they can't
   check (the std method/getter vocabulary, derives + standard traits,
