@@ -124,6 +124,7 @@ dnf install -y \
     gh \
     git-filter-repo \
     ghc \
+    ghdl \
     giflib-devel \
     git \
     git-lfs \
@@ -164,6 +165,7 @@ dnf install -y \
     ipset \
     iptables \
     iputils \
+    iverilog \
     jansson-devel \
     java-25-openjdk \
     java-25-openjdk-devel \
@@ -455,6 +457,7 @@ dnf install -y \
     units \
     unzip \
     valgrind \
+    verilator \
     vim-ale \
     vim-commentary \
     vim-default-editor \
@@ -481,6 +484,7 @@ dnf install -y \
     xz \
     xz-devel \
     yasm \
+    yosys \
     yq \
     zenity \
     zig \
