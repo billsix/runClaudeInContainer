@@ -3,7 +3,8 @@
 **Created and completed:** 2026-12-11 (William Emerison Six <billsix@gmail.com>).
 **Sibling:** github.com/billsix/runCrushInContainer
 `tasks/archive/2026/12/11/c-ifdef-inside-each-function.md`. **Consumer:**
-github.com/billsix/spimulator `tasks/alu-ifdef-inside-each-function.md`.
+github.com/billsix/spimulator
+`tasks/archive/2026/12/11/alu-ifdef-inside-each-function.md`.
 
 ## What this did
 
