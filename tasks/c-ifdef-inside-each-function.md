@@ -1,6 +1,6 @@
 # C: an `#ifdef` goes inside each function's body by default
 
-**Status:** proposed — needs go-ahead (open question below)
+**Status:** proposed — question answered; ready to start
 
 **Priority:** 3
 
@@ -42,8 +42,7 @@ shared `CLAUDE.md`'s one-line C summary if it fits.
    exceptions above.
 2. Run this repo's format script; stage; tell the runCrush sibling the wording.
 
-## Open questions
+## Decision (William Emerison Six <billsix@gmail.com>, 2026-12-11)
 
-1. Should the C++ standard (`tasks/reference/cpp-coding-standard.md`) get the same rule?
-   Recommend yes: the preprocessor works the same way there, and one line pointing at
-   the C rule is enough.
+1. **The C++ standard gets the rule too**: one line in
+   `tasks/reference/cpp-coding-standard.md` pointing at the C rule.

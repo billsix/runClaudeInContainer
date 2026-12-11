@@ -1,6 +1,6 @@
 # Python projects error when a name shadows another
 
-**Status:** proposed — needs go-ahead (open questions below)
+**Status:** proposed — questions answered; ready to start
 
 **Priority:** 4
 
@@ -49,29 +49,30 @@ green.
 
 ## Plan
 
-1. Write the rule in `python-coding-standard.md` (tier (a), the ruff config: rules,
-   `select` vs `extend-select`, where a public parameter keeps a builtin name), and
-   reconcile it with "shadow deliberately" per question 2.
-2. If question 1 picks a house checker, write it next to `check_local_annotations.py`
-   and vendor it like that one (copies listed in this repo's `CLAUDE.md`).
-3. Mirror into runCrush (sibling task); note the overlay change (sibling task).
-4. Sweep: per project, a branch, the config change, fixes for what it reports (rename a
+1. Write the rule in `python-coding-standard.md` (tier (a), the ruff config: `A001`,
+   `A002`, `A005`, `PLR1704`, `PLW2901`, `F402`, `select` vs `extend-select`, where a
+   public parameter keeps a builtin name), and say beside it that "shadow deliberately"
+   still holds for a nested helper (question 2).
+2. Mirror into runCrush (sibling task); note the overlay change (sibling task).
+3. Sweep: per project, a branch, the config change, fixes for what it reports (rename a
    local; a public parameter or an externally-defined name gets a narrow `noqa` with the
    reason), its format gate and `make ci-local` where it has one. One task doc per
    project, created when its sweep starts.
 
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-11)
+
+- **Question 1: ruff alone enforces it** (option (a)): `A001`, `A002`, `PLR1704`,
+  `PLW2901`, `F402`. No house checker, no pylint.
+- **Question 3: `A005` is on**, with a per-file ignore (and its reason) for an existing
+  public module whose name it flags.
+- **Question 4: the sweep list above is right**: the twelve projects, without
+  McNopperOpenGL, openglredbook4.5 and sb7code.
+- **Question 2: the nested-helper rule stays** ("When nesting, shadow deliberately, and
+  verify the shadowing", `python-coding-standard.md`, "Locals and helpers"): a helper
+  nested in its one caller may reuse the caller's name for the same kind of value. Only
+  shadowing a builtin is an error, which is all ruff checks (question 1), so plan step 1
+  states the two rules side by side and needs no reconciling.
+
 ## Open questions
 
-1. What enforces it? (a) ruff alone: `A001`, `A002`, `PLR1704`, `PLW2901`, `F402`,
-   builtins and rebinding only; (b) (a) plus a house checker, like
-   `check_local_annotations.py`, for names hiding an enclosing function's local or a
-   module global; (c) (a) plus pylint for `W0621` only, a new tool in every image.
-   Recommend (a) now; (b) only if question 2 drops deliberate shadowing.
-2. The nested-helper rule says to shadow the caller's names on purpose. Keep it, so only
-   builtin shadowing is an error (recommended: the nesting rule and `nest_one_caller.py`
-   depend on it), or reverse it, so a nested helper renames its parameters?
-3. Is `A005` (a module named like a stdlib module, e.g. `types.py`) in? Renaming a
-   module breaks importers. Recommend: on, with a per-file ignore for an existing public
-   module.
-4. Is the sweep list above right (the twelve projects, the three upstream ones left
-   out)? Recommend yes.
+None.
