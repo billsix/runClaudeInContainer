@@ -125,11 +125,11 @@ byte-identically into each project (compare with `cmp` after editing the canonic
 - **Task headers.** Consecutive `**Status:**`, `**Priority:**`, ... lines are one
   Markdown paragraph, so the rewrap merged them onto shared lines. Each header field is
   now its own paragraph (a blank line between fields): the `/new-task` skeleton and
-  `tasks/reference/task-doc-conventions.md` say so, and
-  `tasks/adhoc/soft-line-length-rollout/separate_header_fields.py` converted the
-  existing docs before each repo's rewrap. A long field still wraps, so
-  `review_status.py` and `source_coverage.py` join a field's continuation lines
-  (`logical_lines`).
+  `tasks/reference/task-doc-conventions.md` say so, and a one-shot codemod,
+  `separate_header_fields.py` (in `tasks/adhoc/soft-line-length-rollout/` until
+  2026-12-12; `git show 6d09092:<that path>`), converted the existing docs before each
+  repo's rewrap. A long field still wraps, so `review_status.py` and
+  `source_coverage.py` join a field's continuation lines (`logical_lines`).
 - **YAML front matter** (a jupytext header, a slash command's `description:`) is turned
   into a horizontal rule and a heading by plain mdformat; the frontmatter plugin leaves
   it alone. Front matter that is not strict YAML (Claude Code's `argument-hint: [key]`)
@@ -141,8 +141,9 @@ byte-identically into each project (compare with `cmp` after editing the canonic
   (they were already loose lists, so the rendering is unchanged).
 - **Line breaks with meaning outside a code fence** (an ASCII diagram, aligned columns)
   would be joined without changing the HTML, so mdformat's own check cannot catch it.
-  `tasks/adhoc/soft-line-length-rollout/scan_line_structure.py` lists such lines before
-  a repo's rewrap, to be fenced or excluded first.
+  The rollout's `scan_line_structure.py` (same folder and commit) listed such lines
+  before each repo's rewrap, to be fenced or excluded first; a quoted string holding a
+  run of spaces counts too (put it in a code span).
 - **Review records** are formatted once, when written (`/audit-repo`), then excluded.
 - **`format.sh` does not always run from the repo root.** Where it runs in a
   subdirectory, or the `format` target mounts only part of the tree, the project instead
@@ -152,7 +153,8 @@ byte-identically into each project (compare with `cmp` after editing the canonic
 - **An allowlist `.dockerignore`** (`*` then `!entrypoint/...`) hides the two install
   files from the build context, so the mdformat `RUN` fails until both are allowlisted.
 - **Where it is rolled out**, wired which way, and what each repo excludes:
-  `tasks/archive/2026/12/03/soft-line-length-rollout.md`.
+  `tasks/archive/2026/12/03/soft-line-length-rollout.md`; imps followed on 2026-12-12
+  (files in `tools/`, no excludes: `tasks/archive/2026/12/12/soft-line-length-imps.md`).
 
 Each repo's rewrap is its own commit, listed with the header-split commit in its
 `.git-blame-ignore-revs`. Not done: a Claude Code `PostToolUse` hook (`make format` runs
