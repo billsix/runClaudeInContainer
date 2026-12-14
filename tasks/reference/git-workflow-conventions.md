@@ -91,6 +91,14 @@ are the maintainer's own host commands, not an agent's.
 
 **If asked to push,** say that pushing is the maintainer's and give the exact command.
 
+**Signing keys stay out too.** A GPG signature means the maintainer made the commit, and
+an agent's commits are unsigned (`--no-gpg-sign`), so no container needs `~/.gnupg` or a
+gpg-agent socket. The keys would let an agent sign as the maintainer, and gpg-agent can
+serve an authentication subkey to SSH. Both sandboxes mounted the host `~/.gnupg` until
+2026-12-14 and now refuse it (`NO_SIGNING_KEYS` and `shell.sh`). With the maintainer's
+`~/.gitconfig` mounted, a `git commit` in a container without `--no-gpg-sign` now fails
+instead of signing, as it should.
+
 **Enforced in runClaudeInContainer and runCrushInContainer:**
 
 - `make shell` and `make shell-exec` refuse an `EXTRA_PODMAN_FLAGS` or `EXTRA_MOUNTS`

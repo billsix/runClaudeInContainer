@@ -139,7 +139,7 @@ disuse lapses the mounted refresh token (a single browser login renews it).
 
 ## Why the host mount is `mkdir -p`, not an existence check
 
-The other host mounts (`~/.tmux.conf`, `~/.gitconfig`, `~/.gnupg`) are *conditional* —
+The other host mounts (`~/.tmux.conf`, `~/.gitconfig`, `~/.vimrc`) are *conditional* —
 skipped if absent, correctly, because they're optional conveniences. `~/.claude` is
 different: **if the mount silently no-ops, the whole private layer is written to the
 container's overlay and dies with the container.** That actually happened (diagnosed
@@ -264,6 +264,11 @@ passthrough:
   or anything under `.ssh`;
 - `entrypoint/shell.sh` exits 1 before any setup when `SSH_AUTH_SOCK` is set or a file
   under `~/.ssh` holds a private key.
+
+**Nor are signing keys:** the host `~/.gnupg` is not mounted (it was until 2026-12-14),
+and the Makefile's `NO_SIGNING_KEYS` and `shell.sh` refuse `~/.gnupg`, a gpg-agent
+socket or GPG private keys under `~/.gnupg`. Agents commit unsigned, so the container
+has no use for them.
 
 The rule, its reasons and the commit-in-container, push-from-host pattern:
 `tasks/reference/git-workflow-conventions.md` ("Pushing is mine").

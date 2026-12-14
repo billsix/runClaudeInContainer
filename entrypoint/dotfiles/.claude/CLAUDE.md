@@ -576,7 +576,9 @@ session. Full choreography: `~/.claude/reference/git-workflow-conventions.md`.
 otherwise `git -c commit.gpgsign=false <command>`). **Never run
 `git config commit.gpgsign`.** A signature means I made the commit myself. However I
 word it ("turn gpg signing off temporarily", "commit unsigned"), this is what I mean
-(William Emerison Six <billsix@gmail.com>, 2026-11-30).
+(William Emerison Six <billsix@gmail.com>, 2026-11-30). So no signing key enters a
+container either: never mount `~/.gnupg` or a gpg-agent socket; the sandboxes refuse
+both (2026-12-14).
 
 **Run the repo's format gate before every commit you make** (William Emerison Six
 <billsix@gmail.com>, 2026-12-01): `make format`, or the steps its CI format job runs, on
