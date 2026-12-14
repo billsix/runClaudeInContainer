@@ -21,6 +21,10 @@ match, and a task per project whose image changes.
 
 ## Context
 
+- **What Fedora ships and how its Python packages behave** (versions, the PyOpenGL EGL
+  patch, wheel gaps, console scripts): `tasks/reference/fedora-45.md`, "Python". First
+  project moved to Fedora-first: github.com/billsix/multivariate-math
+  `tasks/archive/2026/12/14/fedora-first-python-deps.md` (2026-12-14).
 - **The current rule** (`tasks/reference/python-coding-standard.md`, "Pin direct
   dependencies"; the shared `CLAUDE.md`, "Python deps in a container image"): everything
   goes into `/venv` at a version pinned in `constraints.txt`. Only a package with no

@@ -1,83 +1,53 @@
 # One reference doc per operating system, and an index of them
 
-**Status:** proposed — needs go-ahead
+**Created:** 2026-12-14 (William Emerison Six <billsix@gmail.com>). **Done:**
+2026-12-14.
 
-**Priority:** 4
+**Mirror:** github.com/billsix/runCrushInContainer `tasks/per-os-reference-docs.md`.
 
-**Difficulty:** 4
+The maintainer asked for a reference doc per OS release holding the knowledge that had
+been scattered through task docs (the Python/OpenGL findings of 2026-12-14 the example),
+plus an index of the releases, built from the history of every project checkout (William
+Emerison Six <billsix@gmail.com>, 2026-12-14). Open question 1 (one doc per release, or
+one per distribution with a section per release) was answered with the recommendation:
+one doc per release.
 
-**Mirror:** github.com/billsix/runCrushInContainer `tasks/per-os-reference-docs.md` (the
-client's copies)
+## What was made
 
-**Created:** 2026-12-14 (William Emerison Six <billsix@gmail.com>)
+- `tasks/reference/operating-systems.md`: the index (which images are on which release,
+  what a release doc covers, how to start the next one, the repo-name convention).
+- `tasks/reference/fedora-45.md`: versions, what moved from 44, then Python, graphics
+  and headless runs, toolchains, containers, dnf, editors and TeX, and package names.
+- `tasks/reference/fedora-44.md`: only how 44 differs from 45, for the six images still
+  on it.
+- Pointers: a trigger in `entrypoint/dotfiles/.claude/CLAUDE.md`, the base line of
+  `tasks/reference/sandbox-capability-map.md`, and the Context of
+  `tasks/decide-system-packages-per-project.md`.
 
-## BLUF
+## How the facts were gathered
 
-What a project image must work around on its base operating system is written today in
-whichever task or reference doc first hit it. Collect it into one reference doc per
-operating system, starting with `tasks/reference/fedora-45.md`, and add an index doc
-that lists every supported OS and points to its doc (one entry for now). Done means both
-docs exist, the facts they hold are moved out of (or linked from) the docs that held
-them, the always-read `CLAUDE.md` points at the index, and runCrushInContainer mirrors
-the result.
+Four read-only readers went through the Fedora-based checkouts under the maintainer's
+project directory, split by family (the sandboxes and editor configs; the Python
+projects; the C and C++ graphics projects; the language and tool projects), reading
+`tasks/`, `CLAUDE.md`, Dockerfiles, install scripts and the commits that bumped `FROM`
+lines or package lists. Upstream-only clones and the Ubuntu-based buildLineage were
+skipped. Every version and every "absent", "renamed" and "provided by" claim was then
+checked with `dnf repoquery --releasever=44` and `=45`, and every cited path was checked
+to exist.
 
-## Context
+## Judgment calls
 
-- **The maintainer's request** (William Emerison Six <billsix@gmail.com>, 2026-12-14):
-  "a reference doc section per OS, like fedora 45 in our case for now", with the
-  Python/OpenGL knowledge gathered that day as the example, plus "another reference doc
-  that points to all of the OSes". The work is done here and mirrored to
-  runCrushInContainer.
-- **Facts gathered on 2026-12-14** (each needs a check against the current image before
-  it goes into the doc):
-  - Fedora 45's `python3` was 3.15 in github.com/billsix/multivariate-math's image; PyPI
-    has no `PyOpenGL-accelerate` 4.0.0 wheel for it.
-  - Fedora's `python3-pyopengl` carries a patch that selects EGL when
-    `XDG_SESSION_TYPE=wayland`; PyPI's PyOpenGL needs `PYOPENGL_PLATFORM=egl` instead.
-    PyPI's PyOpenGL 4.0 next to Fedora's `OpenGL_accelerate` 3.1.10 (visible through
-    `--system-site-packages`) turns accelerate off by itself
-    (`OpenGL.acceleratesupport.ACCELERATE_AVAILABLE` is `False`). multivariate-math
-    record: `tasks/archive/2026/12/14/pin-ruff-and-ty.md`.
-  - PyPI's `glfw` wheel bundles its own libglfw;
-    `PYGLFW_LIBRARY=/usr/lib64/libglfw.so.3` points it at Fedora's dual X11+Wayland
-    `glfw` so a C extension and pyglfw share one GLFW, and one GL context
-    (github.com/billsix/pyNuklear `tasks/archive/2026/12/14/first-ruff-format-pass.md`;
-    multivariate-math's `Makefile`).
-  - `ruff` and `ty` from dnf are unpinned; Fedora keeps only the current build, and a
-    newer one reddened gates (geometricalgebra
-    `tasks/archive/2026/12/01/fix-ci-format-ty-rule-renamed.md`). Fedora 45's ruff 0.17
-    enables several hundred rules under a minimal `[tool.ruff]` config.
-  - Package names a headless check installs: `xorg-x11-server-Xvfb`, `mesa-dri-drivers`
-    (llvmpipe), `mesa-vulkan-drivers` (lavapipe), `vulkan-validation-layers`, `xdotool`;
-    `glslc` is its own package (shaderc).
-  - From the shared Python standard and `tasks/decide-system-packages-per-project.md`: a
-    distro console script runs as `#!/usr/bin/python3` and cannot import `/venv`; a venv
-    `mpmath` broke the distro `sympy` (2026-11-12); pip, unlike uv, treats
-    `--system-site-packages` packages as installed.
-- **Docs that hold OS-specific facts now** (start the inventory here):
-  `tasks/reference/sandbox-capability-map.md`, `nested-run-and-gates.md`,
-  `python-coding-standard.md` ("Pin direct dependencies"), `minimal-nested-images.md`,
-  `image-build-and-storage-pipeline.md`, and the personal template's tier spec.
-- **Related:** `tasks/decide-system-packages-per-project.md` decides which Python
-  packages come from Fedora; the OS doc records what Fedora ships and how it behaves,
-  that task records each project's choice.
-
-## Plan
-
-1. Inventory: `git grep -n -i "fedora\|dnf\|python3-"` over `tasks/reference/`,
-   `CLAUDE.md` and the personal template; list each OS-specific fact with its source.
-2. Write `tasks/reference/fedora-45.md`: packages and their names, the Python version
-   and its wheel gaps, graphics (Mesa, GLFW, PyOpenGL, Vulkan), what dnf leaves
-   unpinned, each with the date checked and a one-line recheck command.
-3. Write the index (`tasks/reference/operating-systems.md`): one row per OS, its doc,
-   which images use it, and what a new OS doc must cover.
-4. Move or link: OS-specific facts leave the general docs, which keep a pointer. Point
-   the shared `CLAUDE.md` at the index in one line.
-5. Mirror into runCrushInContainer (its task names the copies).
-
-## Open questions
-
-1. One doc per release (`fedora-45.md`, then `fedora-46.md`) or one per distribution
-   with a section per release? Recommendation: one per release, as the request says;
-   when a new release arrives, its doc starts as a copy and the old one stays while any
-   image still uses it.
+- **Linked, not moved.** The plan had OS facts leave the general docs. They stayed: each
+  sits in the context of its topic (the nested-podman design, the Python pinning rule,
+  the capability map), and those docs are mirrored byte-identically into
+  runCrushInContainer, so moving text would churn both repos for no reader gain. The OS
+  docs cite them instead.
+- **Facts the repository check corrected:** dnf's ty is 1.2.0 on F45 (records said
+  0.0.107); `swift-lang` 6.3.2 is packaged on 44 and 45 (billsEmacsConfigs' Swift notes
+  say Fedora has none); CEGUI is absent on 44 too (smc's
+  `tasks/reference/building-2010-era-smc-today.md` says F44 had 0.8); no package
+  provides `ninja` (OpenGL's dnf list asks for it); only `glx-utils` ships `glxinfo`.
+- **Left out:** project-specific workarounds, ecosystem facts that do not depend on the
+  OS (pyright's Node download, Python 3.15's `frozendict`), and Fedora 43, which only
+  lldbassemblyhelper uses.
+- Nine repos have no `github` remote, so the docs name them with a † instead of a URL.
