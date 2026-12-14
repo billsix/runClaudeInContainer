@@ -3,7 +3,8 @@
 **Created:** 2026-12-14 (William Emerison Six <billsix@gmail.com>). **Done:**
 2026-12-14.
 
-**Mirror:** github.com/billsix/runCrushInContainer `tasks/per-os-reference-docs.md`.
+**Mirror:** github.com/billsix/runCrushInContainer
+`tasks/archive/2026/12/14/per-os-reference-docs.md`.
 
 The maintainer asked for a reference doc per OS release holding the knowledge that had
 been scattered through task docs (the Python/OpenGL findings of 2026-12-14 the example),
