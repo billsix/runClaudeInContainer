@@ -2,8 +2,8 @@
 
 A Podman-based Fedora dev sandbox for running
 [Claude Code](https://claude.com/claude-code) (and doing general development) inside a
-disposable container, with your host's Claude configuration, git/GPG identity, and
-project directories bind-mounted in.
+disposable container, with your host's Claude configuration, git identity, and project
+directories bind-mounted in (never your SSH or GPG keys).
 
 The image is a "batteries-included" Fedora 45 box: compilers and runtimes for a couple
 dozen languages, build tooling, debuggers/profilers, graphics dev libraries, a
@@ -113,9 +113,8 @@ The build (`Dockerfile`):
 The run (`make shell`) mounts, on top of the image:
 
 - The current working directory at `/<project-dir-name>` (`:Z` SELinux relabel).
-- Host `~/.tmux.conf`, `~/.gitconfig`, `~/.gnupg` and `~/.vimrc` — **only if they
-  exist** on the host — and always `~/.claude` and `~/.claude.json` (created on the host
-  if missing).
+- Host `~/.tmux.conf`, `~/.gitconfig` and `~/.vimrc` — **only if they exist** on the
+  host — and always `~/.claude` and `~/.claude.json` (created on the host if missing).
 - The repo-tracked `CLAUDE.md` and `commands/` from `entrypoint/dotfiles/.claude/`,
   layered over the host `~/.claude` mount, plus this repo's `tasks/reference/` at
   `~/.claude/reference/` (reference docs the `CLAUDE.md` cites **read-on-demand** at
@@ -156,6 +155,11 @@ make shell EXTRA_PODMAN_FLAGS="-v /home/me/project:/project:z"
 > mounted host directory with this container's private SELinux category pair, which
 > locks every normal *confined* container (e.g. a `podman build` of that repo on the
 > host) out of those files until you run `sudo restorecon -R <dir>`.
+
+> **No push credentials.** `make shell` refuses `EXTRA_PODMAN_FLAGS` that mount an
+> ssh-agent socket, `~/.ssh` or `~/.gnupg`, and the container refuses to start with one:
+> you push from the host and sign your own commits, a coding agent never does
+> (`tasks/reference/git-workflow-conventions.md`, "Pushing is mine").
 
 `exampleRunClaude.sh` is a saved example of this (nested Podman enabled, mounting
 several host directories). Its paths are the maintainer's — edit them for your own use;

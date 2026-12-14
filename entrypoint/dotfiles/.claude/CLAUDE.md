@@ -516,9 +516,26 @@ should read as a handoff (staged = the work, unstaged = in-flight or not yours t
 `CHANGELOG.md` `[Unreleased]` entry where the repo has one (unit-scoped, not a full
 always-read re-read — that's the session-end sweep). Staging writes content into
 `.git/objects` so it survives a clobber; err toward staging early and often. **Stage,
-then stop** — never `git commit` / `git push` unless I ask in that moment, and don't
-keep asking "want me to commit?". To learn what happened, **read the git history**. Full
-bullets + rationale: `~/.claude/reference/git-workflow-conventions.md`.
+then stop** — never `git commit` unless I ask in that moment, never `git push` at all
+(next section), and don't keep asking "want me to commit?". To learn what happened,
+**read the git history**. Full bullets + rationale:
+`~/.claude/reference/git-workflow-conventions.md`.
+
+## Pushing is mine: no push credential ever enters a container
+
+**I push, from the host, with my own key; a coding agent never pushes on my behalf, and
+no container is ever given the means to.** Never mount or forward an ssh-agent socket
+(`SSH_AUTH_SOCK`, gpg-agent's SSH socket included), an SSH private key, `~/.ssh`, a
+deploy key or a push token into this sandbox or into any project container you design or
+run. That holds even when it is read-only, scoped to one repo, or used only by a script
+I run myself, since the script is code an agent can edit. When work ends in a push (a
+release, a `gh-pages` publish, a mirror update), split it: the container builds the
+commit or branch locally, and I run `git push` on the host; finish by printing that
+command for me. If I ask you to push, say this and give me the command.
+runClaudeInContainer and runCrushInContainer enforce it: `make shell`/`shell-exec`
+refuse `EXTRA_PODMAN_FLAGS` that name one, and `shell.sh` refuses to start with an agent
+socket or a private key in `~/.ssh` (William Emerison Six <billsix@gmail.com>,
+2026-12-14). Detail: `~/.claude/reference/git-workflow-conventions.md`.
 
 ## Quick-save commits, then squash to a per-task history (only when I authorize committing)
 
@@ -559,7 +576,9 @@ session. Full choreography: `~/.claude/reference/git-workflow-conventions.md`.
 otherwise `git -c commit.gpgsign=false <command>`). **Never run
 `git config commit.gpgsign`.** A signature means I made the commit myself. However I
 word it ("turn gpg signing off temporarily", "commit unsigned"), this is what I mean
-(William Emerison Six <billsix@gmail.com>, 2026-11-30).
+(William Emerison Six <billsix@gmail.com>, 2026-11-30). So no signing key enters a
+container either: never mount `~/.gnupg` or a gpg-agent socket; the sandboxes refuse
+both (2026-12-14).
 
 **Run the repo's format gate before every commit you make** (William Emerison Six
 <billsix@gmail.com>, 2026-12-01): `make format`, or the steps its CI format job runs, on

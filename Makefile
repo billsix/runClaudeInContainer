@@ -22,6 +22,21 @@ EXTRA_PODMAN_FLAGS ?=
 # EXTRA_MOUNTS is the old name, still accepted (it is appended after EXTRA_PODMAN_FLAGS).
 EXTRA_MOUNTS ?=
 
+# Push credentials never enter the sandbox: the maintainer pushes from the host, an agent
+# never does (tasks/reference/git-workflow-conventions.md, "Pushing is mine"). The first
+# recipe line of shell and shell-exec: refuse EXTRA_PODMAN_FLAGS/EXTRA_MOUNTS that name an
+# ssh-agent socket (by name, by the usual socket paths, or by the host's own $SSH_AUTH_SOCK
+# value, since the shell expands $SSH_AUTH_SOCK before make sees it) or anything under ~/.ssh.
+# entrypoint/shell.sh refuses the same inside the container.
+PUSH_CREDENTIAL_PATTERNS := SSH_AUTH_SOCK ssh-agent /agent. S.gpg-agent.ssh keyring/ssh .ssh $(SSH_AUTH_SOCK)
+NO_PUSH_CREDENTIALS = $(if $(strip $(foreach p,$(PUSH_CREDENTIAL_PATTERNS),$(findstring $(p),$(EXTRA_PODMAN_FLAGS) $(EXTRA_MOUNTS)))),$(error refusing: EXTRA_PODMAN_FLAGS/EXTRA_MOUNTS name an ssh-agent socket or ~/.ssh. No push credential enters a container; push from the host (tasks/reference/git-workflow-conventions.md, "Pushing is mine")))
+
+# Signing keys never enter the container either: a signature means the maintainer made the
+# commit, and agents commit unsigned. Refuse EXTRA_PODMAN_FLAGS/EXTRA_MOUNTS that name ~/.gnupg
+# or a gpg-agent socket. The host ~/.gnupg is not mounted.
+SIGNING_KEY_PATTERNS := .gnupg S.gpg-agent
+NO_SIGNING_KEYS = $(if $(strip $(foreach p,$(SIGNING_KEY_PATTERNS),$(findstring $(p),$(EXTRA_PODMAN_FLAGS) $(EXTRA_MOUNTS)))),$(error refusing: EXTRA_PODMAN_FLAGS/EXTRA_MOUNTS name ~/.gnupg or a gpg-agent socket. No signing key enters a container; agents commit unsigned))
+
 # Opt-in nested Podman (run `podman` inside the sandbox). Off by default to keep
 # normal sessions minimal. The host podman stays rootless either way: these flags
 # only let the container's (already unprivileged, namespace-mapped) root drive an
@@ -119,10 +134,6 @@ GITCONFIG_FILE := $(HOME)/.gitconfig
 GITCONFIG_REAL_PATH := $(shell readlink -f $(GITCONFIG_FILE))
 GITCONFIG_MOUNT := $(shell if [ -f $(GITCONFIG_REAL_PATH) ]; then echo "-v $(GITCONFIG_REAL_PATH):/root/.gitconfig:z" ; fi)
 
-GNUPG_FILE := $(HOME)/.gnupg
-GNUPG_REAL_PATH := $(shell readlink -f $(GNUPG_FILE))
-GNUPG_MOUNT := $(shell if [ -d $(GNUPG_REAL_PATH) ]; then echo "-v $(GNUPG_REAL_PATH):/root/.gnupg:z" ; fi)
-
 # Host ~/.vimrc shadows the baked entrypoint/dotfiles/.vimrc when present (2026-09-10); conditional
 # like tmux/gitconfig — a vim user without a dotfile gets the baked defaults, nothing breaks.
 VIMRC_FILE := $(HOME)/.vimrc
@@ -210,7 +221,6 @@ PROJECT_DIR ?= $(notdir $(CURDIR))
 FILES_TO_MOUNT = -v $(shell pwd):/$(PROJECT_DIR)/:z \
 		-v ./entrypoint/entrypoint.sh:/entrypoint.sh:z \
                 $(TMUX_MOUNT) \
-                $(GNUPG_MOUNT) \
                 $(GITCONFIG_MOUNT) \
                 $(VIMRC_MOUNT)
 
@@ -324,6 +334,8 @@ SHELL_EXEC_ARGS = -c 'cd $(REPO_MOUNT) && $(if $(CMD),$(CMD),exec bash $(SCRIPT)
 # tasks/archive/2026/11/08/nested-store-cleanup-permission-denied.md.
 .PHONY: shell
 shell: ## Get shell. Opts: NESTED_PODMAN=1 (podman-in-podman), NESTED_PODMAN_STORE=tmpfs (RAM store vs the default ephemeral disk dir), EXTRA_PODMAN_FLAGS="-v /host:/path:z -e VAR=value" (extra podman-run flags; mounts ":z"/no flag, never ":Z"), USE_CONTROLLER=0 (skip gamepad passthrough)
+	$(NO_PUSH_CREDENTIALS)
+	$(NO_SIGNING_KEYS)
 	@STORE=""; \
 	if [ "$(NESTED_PODMAN)" = "1" ] && [ "$(NESTED_PODMAN_STORE)" = "dir" ]; then \
 	  mkdir -p "$(NESTED_PODMAN_STORE_BASE)"; \
@@ -344,6 +356,8 @@ REQUIRE_IMAGE = @$(CONTAINER_CMD) image exists $(CONTAINER_NAME) || \
 
 shell-exec: ## Run a script/command in the container env (no TTY): make shell-exec SCRIPT=path | CMD='...'
 	$(if $(strip $(SCRIPT)$(CMD)),,$(error usage: make shell-exec SCRIPT=<repo-relative path> | CMD="..."))
+	$(NO_PUSH_CREDENTIALS)
+	$(NO_SIGNING_KEYS)
 	$(REQUIRE_IMAGE)
 	@STORE=""; \
 	if [ "$(NESTED_PODMAN)" = "1" ] && [ "$(NESTED_PODMAN_STORE)" = "dir" ]; then \

@@ -139,7 +139,7 @@ disuse lapses the mounted refresh token (a single browser login renews it).
 
 ## Why the host mount is `mkdir -p`, not an existence check
 
-The other host mounts (`~/.tmux.conf`, `~/.gitconfig`, `~/.gnupg`) are *conditional* —
+The other host mounts (`~/.tmux.conf`, `~/.gitconfig`, `~/.vimrc`) are *conditional* —
 skipped if absent, correctly, because they're optional conveniences. `~/.claude` is
 different: **if the mount silently no-ops, the whole private layer is written to the
 container's overlay and dies with the container.** That actually happened (diagnosed
@@ -247,6 +247,31 @@ Persistence belongs in *host directories mounted in*, never in the container.
   *not* needed for config changes.
 - Never route secrets through the repo: `.credentials.json` is host-layer only (the
   2026-07-09 task explicitly declined shuttling it through git — sign in fresh instead).
+
+## What is never mounted: push credentials
+
+No push credential reaches the sandbox: no ssh-agent socket (`SSH_AUTH_SOCK`,
+gpg-agent's `S.gpg-agent.ssh` included), no SSH private key, no `~/.ssh`, no deploy key
+or push token. The maintainer pushes from the host; an agent never does (William
+Emerison Six <billsix@gmail.com>, 2026-12-14). None of the mounts above carries one, and
+two guards stop one arriving through the `EXTRA_PODMAN_FLAGS`/`EXTRA_MOUNTS`
+passthrough:
+
+- the Makefile's `NO_PUSH_CREDENTIALS` check, the first recipe line of `shell` and
+  `shell-exec`, refuses flags that names an ssh-agent socket (`SSH_AUTH_SOCK`,
+  `ssh-agent`, `/agent.`, `S.gpg-agent.ssh`, `keyring/ssh`, or the host's own
+  `$SSH_AUTH_SOCK` value, since the shell expands `$SSH_AUTH_SOCK` before make sees it)
+  or anything under `.ssh`;
+- `entrypoint/shell.sh` exits 1 before any setup when `SSH_AUTH_SOCK` is set or a file
+  under `~/.ssh` holds a private key.
+
+**Nor are signing keys:** the host `~/.gnupg` is not mounted (it was until 2026-12-14),
+and the Makefile's `NO_SIGNING_KEYS` and `shell.sh` refuse `~/.gnupg`, a gpg-agent
+socket or GPG private keys under `~/.gnupg`. Agents commit unsigned, so the container
+has no use for them.
+
+The rule, its reasons and the commit-in-container, push-from-host pattern:
+`tasks/reference/git-workflow-conventions.md` ("Pushing is mine").
 
 ## Related
 

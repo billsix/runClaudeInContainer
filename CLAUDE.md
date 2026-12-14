@@ -28,9 +28,9 @@ overview.
   ephemeral (`--rm`) container; **`make shell-exec SCRIPT=… | CMD=…`** is its batch twin
   (runs a script/command in the same env, no TTY). `shell` and `shell-exec` share one
   **`SHELL_RUN_FLAGS`** variable so they can't drift. It conditionally mounts host
-  `~/.tmux.conf`, `~/.gitconfig`, `~/.gnupg` and `~/.vimrc` (each only if it exists) and
-  always `~/.claude` and `~/.claude.json` (created if missing), mounts the CWD at
-  `/<project-dir>`, and sets up X11 + Wayland passthrough.
+  `~/.tmux.conf`, `~/.gitconfig` and `~/.vimrc` (each only if it exists; never
+  `~/.gnupg` or `~/.ssh`) and always `~/.claude` and `~/.claude.json` (created if
+  missing), mounts the CWD at `/<project-dir>`, and sets up X11 + Wayland passthrough.
 - **`entrypoint/entrypoint.sh`** — image entrypoint; just `exec bash`.
 - **`entrypoint/shell.sh`** — what `make shell` / `make shell-exec` run; `set -e`,
   `cd /`, then **`exec bash "$@"`** (interactive with no args; runs the `shell-exec`
@@ -175,6 +175,11 @@ is the sandbox it launches.
 - **Keep host mounts conditional.** New host-file mounts in the `Makefile` should follow
   the existing `readlink -f` + existence-test pattern so the build/run still works on
   machines that lack the file.
+- **Never mount a push credential or a signing key.** No ssh-agent socket, SSH key,
+  `~/.ssh` or `~/.gnupg` enters the sandbox; the maintainer pushes from the host and
+  agents commit unsigned. `NO_PUSH_CREDENTIALS`/`NO_SIGNING_KEYS` (Makefile) and the
+  checks at the top of `entrypoint/shell.sh` enforce it; keep both when changing the
+  mounts (`tasks/reference/git-workflow-conventions.md`, "Pushing is mine").
 - **Never `:Z` on a host tree.** The sandbox runs `--security-opt label=disable`, so
   `:Z` gains nothing and relabels the host directory with this container's private
   category, locking other confined containers out of it. Use `:z` or no label (README,

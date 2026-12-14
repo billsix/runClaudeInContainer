@@ -1,10 +1,10 @@
 # Git workflow — staging, quick-save commits, squash, and the pre-squash harvest
 
 **Reference document** — the full bullets, mechanics, and rationale behind the terse Git
-rules in the cross-project `CLAUDE.md` ("Git: I commit, you don't — but you DO stage"
-and "Quick-save commits, then squash"). Read on demand when staging finished work, or
-when the user has authorized committing for a long unattended task and you need the
-quick-save/squash rhythm.
+rules in the cross-project `CLAUDE.md` ("Git: I commit, you don't — but you DO stage",
+"Pushing is mine" and "Quick-save commits, then squash"). Read on demand when staging
+finished work, or when the user has authorized committing for a long unattended task and
+you need the quick-save/squash rhythm.
 
 ## Git: I commit, you don't — but you DO stage
 
@@ -44,8 +44,8 @@ an option.**
   `git add -A`.** A blanket add sweeps in build artifacts, scratch files, and anything I
   was editing myself — that makes the handoff *less* useful, not more. If something is
   generated or gitignored, leave it out and mention it.
-- **Stage, then stop.** Never `git commit`, and never `git push`, unless I ask in that
-  moment. Turning staged work into commits is mine.
+- **Stage, then stop.** Never `git commit` unless I ask in that moment, and never
+  `git push` at all ("Pushing is mine" below). Turning staged work into commits is mine.
 - **Don't keep asking "want me to commit?"** after finishing work. Stage it, tell me
   what changed, and move on — assume I'll commit it myself.
 - **If you're curious about what was done** — earlier in this session, in a prior
@@ -53,6 +53,66 @@ an option.**
   `git diff`) rather than asking or assuming. The working tree lives on a host bind
   mount, so my out-of-container commits show up there; the history is the source of
   truth for "what happened."
+
+## Pushing is mine: no push credential ever enters a container
+
+The maintainer pushes, from the host, with the maintainer's own key. A coding agent
+never pushes on the maintainer's behalf, and no container is ever given the means to
+(William Emerison Six <billsix@gmail.com>, 2026-12-14: "I do the pushing, coding agents
+should never do that on my behalf").
+
+**What never enters a container** (this sandbox, runCrushInContainer's client, or any
+project container an agent designs or runs):
+
+- a forwarded ssh-agent socket (`SSH_AUTH_SOCK`), including gpg-agent's SSH socket
+  (`S.gpg-agent.ssh`);
+- an SSH private key, or the whole `~/.ssh`;
+- a deploy key or a push-capable token (a fine-grained GitHub token, `GH_TOKEN`).
+
+**Why the narrow versions are refused too.** Each was proposed for impo's first GitHub
+Pages publish (github.com/billsix/impo,
+`tasks/impo-make-target-per-book-and-publish.md`, "First Pages publish") and rejected:
+
+- A forwarded agent lets every process in the container sign with the maintainer's key,
+  for every repository the key reaches, for as long as the socket is mounted.
+- A deploy key or token scoped to one repository, mounted only into a target the
+  maintainer runs, still hands push rights to code an agent can edit: the target runs a
+  script from the repository.
+- Mounting a key into the agent's sandbox gives the agent push rights directly.
+
+**The pattern when work ends in a push.** Split it at the push. The container does
+everything up to it and writes the result into the local repository (a commit, a tag, a
+`gh-pages` branch); the maintainer runs `git push` on the host. A script or Makefile
+target ends by printing the command, never by running it. impo's publish is the example:
+the toolchain container runs `ghp-import` without `--push`, and the maintainer runs
+`git push --force github gh-pages`. Pushes the maintainer already makes from the host
+(PyPI uploads with `~/.pypirc` in github.com/billsix/geometricalgebra, mirror pushes)
+are the maintainer's own host commands, not an agent's.
+
+**If asked to push,** say that pushing is the maintainer's and give the exact command.
+
+**Signing keys stay out too.** A GPG signature means the maintainer made the commit, and
+an agent's commits are unsigned (`--no-gpg-sign`), so no container needs `~/.gnupg` or a
+gpg-agent socket. The keys would let an agent sign as the maintainer, and gpg-agent can
+serve an authentication subkey to SSH. Both sandboxes mounted the host `~/.gnupg` until
+2026-12-14 and now refuse it (`NO_SIGNING_KEYS` and `shell.sh`). With the maintainer's
+`~/.gitconfig` mounted, a `git commit` in a container without `--no-gpg-sign` now fails
+instead of signing, as it should.
+
+**Enforced in runClaudeInContainer and runCrushInContainer:**
+
+- `make shell` and `make shell-exec` refuse an `EXTRA_PODMAN_FLAGS` or `EXTRA_MOUNTS`
+  that names an ssh-agent socket (`SSH_AUTH_SOCK`, `ssh-agent`, `/agent.`,
+  `S.gpg-agent.ssh`, `keyring/ssh`, or the host's own `$SSH_AUTH_SOCK` value, since the
+  shell expands `$SSH_AUTH_SOCK` before make sees it) or anything under `.ssh`. The
+  check is the recipe's first line (`NO_PUSH_CREDENTIALS`), so it stops make before
+  podman runs.
+- `shell.sh` refuses to start (exit 1, before any setup) when `SSH_AUTH_SOCK` is set or
+  a file under `~/.ssh` holds a private key (`PRIVATE KEY` header). The container still
+  ships `openssh-clients`: fetching over SSH and `ssh` to another machine need no push
+  credential, and without a key or agent the client cannot authenticate a push.
+- The guards catch the common mistakes, not a determined user: the maintainer can still
+  type any `podman run` by hand. The rule itself is what binds an agent.
 
 ## Quick-save commits, then squash to a per-task history (only when I authorize committing)
 
