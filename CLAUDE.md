@@ -175,6 +175,10 @@ is the sandbox it launches.
 - **Keep host mounts conditional.** New host-file mounts in the `Makefile` should follow
   the existing `readlink -f` + existence-test pattern so the build/run still works on
   machines that lack the file.
+- **Never mount a push credential.** No ssh-agent socket, SSH key or `~/.ssh` enters the
+  sandbox; the maintainer pushes from the host. `NO_PUSH_CREDENTIALS` (Makefile) and the
+  check at the top of `entrypoint/shell.sh` enforce it; keep both when changing the
+  mounts (`tasks/reference/git-workflow-conventions.md`, "Pushing is mine").
 - **Never `:Z` on a host tree.** The sandbox runs `--security-opt label=disable`, so
   `:Z` gains nothing and relabels the host directory with this container's private
   category, locking other confined containers out of it. Use `:z` or no label (README,

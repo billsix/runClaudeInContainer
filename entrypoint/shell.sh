@@ -6,6 +6,22 @@
 # shell.sh does venv/editable-install/codegen -- see tasks/archive/2026/08/29/add-shell-exec-target.md.)
 set -e
 
+# Push credentials never enter this container: the maintainer pushes from the host, an agent
+# never does (~/.claude/reference/git-workflow-conventions.md, "Pushing is mine"). Refuse to
+# start, before any setup, with a forwarded ssh-agent socket or a private key under ~/.ssh. The
+# Makefile refuses EXTRA_PODMAN_FLAGS that name one; this catches whatever got past it.
+if [ -n "${SSH_AUTH_SOCK:-}" ] || grep -rqs -- 'PRIVATE KEY' "$HOME/.ssh"; then
+    if [ -n "${SSH_AUTH_SOCK:-}" ]; then
+        found="an ssh-agent socket (SSH_AUTH_SOCK=$SSH_AUTH_SOCK)"
+    else
+        found="a private key under ~/.ssh"
+    fi
+    printf '\033[31m[push credentials]\033[0m refusing to start: this container has %s.\n' "$found" >&2
+    printf '  No push credential enters a container; push from the host. See\n' >&2
+    printf '  ~/.claude/reference/git-workflow-conventions.md ("Pushing is mine").\n' >&2
+    exit 1
+fi
+
 cd /
 
 # Auth hint (printed once per shell, only when no long-lived token is set, and only

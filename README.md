@@ -157,6 +157,11 @@ make shell EXTRA_PODMAN_FLAGS="-v /home/me/project:/project:z"
 > locks every normal *confined* container (e.g. a `podman build` of that repo on the
 > host) out of those files until you run `sudo restorecon -R <dir>`.
 
+> **No push credentials.** `make shell` refuses `EXTRA_PODMAN_FLAGS` that mount an
+> ssh-agent socket or `~/.ssh`, and the container refuses to start with one: you push
+> from the host, a coding agent never does
+> (`tasks/reference/git-workflow-conventions.md`, "Pushing is mine").
+
 `exampleRunClaude.sh` is a saved example of this (nested Podman enabled, mounting
 several host directories). Its paths are the maintainer's — edit them for your own use;
 see `FORKING.md`.
