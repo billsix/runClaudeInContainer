@@ -46,8 +46,8 @@ to exist.
 - **Facts the repository check corrected:** dnf's ty is 1.2.0 on F45 (records said
   0.0.107); `swift-lang` 6.3.2 is packaged on 44 and 45 (billsEmacsConfigs' Swift notes
   say Fedora has none); CEGUI is absent on 44 too (smc's
-  `tasks/reference/building-2010-era-smc-today.md` says F44 had 0.8); no package
-  provides `ninja` (OpenGL's dnf list asks for it); only `glx-utils` ships `glxinfo`.
+  `tasks/reference/building-2010-era-smc-today.md` says F44 had 0.8); only `glx-utils`
+  ships `glxinfo`.
 - **Left out:** project-specific workarounds, ecosystem facts that do not depend on the
   OS (pyright's Node download, Python 3.15's `frozendict`), and Fedora 43, which only
   lldbassemblyhelper uses.
