@@ -1295,6 +1295,11 @@ single-CLAUDE.md rationale into the per-topic docs below):
   **`~/.claude/reference/nested-podman-design.md`** for the flag design/lore and
   **`~/.claude/reference/minimal-nested-images.md`** for the RAM-store / lean-image
   scope.
+- **`~/.claude/reference/operating-systems.md`** — read **before** naming a package in a
+  `dnf install` list, bumping an image's `FROM` release, or blaming a project for
+  something that differs between two images: it indexes one doc per OS release
+  (`fedora-45.md`, `fedora-44.md`) with the versions, missing and renamed packages,
+  distro patches and upgrade breakages.
 - **`~/.claude/reference/sandbox-capability-map.md`** — read **before** concluding "the
   sandbox can't do X," or when you need to know what tools/services/languages the image
   ships.
