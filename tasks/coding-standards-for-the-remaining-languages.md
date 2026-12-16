@@ -1,6 +1,6 @@
 # Write a coding standard for each language that has none, deduced from the others
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress — decisions made by the agent, 2026-12-16
 
 **Priority:** 4
 
@@ -88,14 +88,57 @@ official style guide and Google's guide where one exists); write the guide.
 guide carries: here, runCrushInContainer `tasks/reference/`, and runCrushInContainer
 `client/entrypoint/dotfiles/.config/crush/reference/`.
 
-## Open questions
+## Decisions
 
-1. Shells: one guide for bash, ksh and zsh, or one per shell?
-2. TypeScript: its own guide, or a section of the JavaScript guide?
-3. Go: its linters flag a redundant type (`var x int = 1`). Does the
-   annotate-every-binding rule still win?
-4. Inline tests: which mechanism does each guide name as its doctest equivalent?
-5. How do the conventions files list 13 new guides without growing every session's
-   context?
-6. Do the guides require tools the examples' images don't install yet?
-7. Do the personal overlay and template in dotfiles change?
+Made by the agent at the maintainer's direction (William Emerison Six
+<billsix@gmail.com>, 2026-12-16: "ask yourself the open questions, answer them using
+your discretion, and commit the decision and why in the task"). The maintainer will
+review them in this task and correct any.
+
+1. **Shells: one guide, `shell-coding-standard.md`, for bash, with ksh and zsh as
+   deltas.** The three examples are the same script under shfmt; ShellCheck covers bash
+   and ksh but not zsh, so the guide says so. `shell-and-gate-scripts.md` stays the doc
+   for gate and format scripts and the new guide links it, so neither repeats the other.
+   Nushell gets its own guide: it is typed and structured, not a POSIX shell.
+2. **TypeScript gets its own guide.** Its annotations are syntax, not JSDoc comments, so
+   annotate-every-binding takes a different shape and `tsc --strict` is the checker. It
+   reuses the JavaScript guide's Deno gate by reference rather than repeating it.
+3. **Go: annotate-every-binding wins over Go's inference default, as it does in Rust.**
+   A single-value binding is `var name Type = expr`. `:=` stays only where Go's grammar
+   needs a short declaration (`if`, `for`, `switch` and `range` headers) and for a
+   multi-value result, whose types the callee's signature states. A linter rule that
+   flags a redundant type (revive's `var-declaration`) is turned off with the reason
+   beside it.
+4. **Inline tests: each guide names the first-party mechanism where the toolchain runs
+   one, and says plainly where none exists.** Go `Example` functions with `// Output:`;
+   Zig `test` blocks in the file they test; Racket `(module+ test …)` with rackunit;
+   OCaml inline expect tests under dune (`ppx_expect`); TypeScript `deno test --doc`.
+   Scala, Kotlin, Java, C#, Swift and Ruby have no first-party doctest, so their guides
+   name the standard test framework and keep tests beside the code where the build
+   allows. Each guide confirms its choice against the current toolchain docs while it is
+   written.
+5. **The conventions files list the new guides in one bullet**, in
+   `entrypoint/dotfiles/.claude/CLAUDE.md` here and in runCrushInContainer's
+   `client/entrypoint/dotfiles/.config/crush/CLAUDE.md`: "read
+   `<language>-coding-standard.md` before writing or reviewing that language", with the
+   language list. Thirteen bullets would cost every session's context for guides most
+   sessions never open.
+6. **The guides name tier-(a) tools; installing them is not this task's job.** The
+   billsEmacsConfigs task puts each tool into its example's image when it applies the
+   guide. No sandbox package list changes here.
+7. **The personal overlay and template in dotfiles do not change**, unless writing a
+   guide turns up a rule that is personal rather than shared (as the trailing-comma rule
+   for Python is). The guides are shared conventions, so they belong in the shared
+   layer.
+
+## Plan
+
+1. Write the 13 guides in this repository's `tasks/reference/`, each in the existing
+   guides' shape: the three-copy banner, tier (a), tier (b) with the house rules, the
+   inline-test choice, cross-links and sources. The work is split across a few fresh
+   agents, each given three or four languages and the guides to read; every guide is
+   then read and corrected before it is committed.
+2. Copy each guide to runCrushInContainer's two reference directories and check all
+   three copies with `cmp`.
+3. Add the one-bullet listing to both conventions files.
+4. Run the format gate in this repository and runCrushInContainer.
