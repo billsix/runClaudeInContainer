@@ -1191,6 +1191,14 @@ single-CLAUDE.md rationale into the per-topic docs below):
   lifecycle scripts off, zero supply-chain surface); npm + `tsc` + `eslint-plugin-jsdoc`
   (installed `npm ci --ignore-scripts`) is the documented fallback for already-npm
   repos.
+- **Thirteen more languages each have a guide in the same shape:**
+  `~/.claude/reference/<language>-coding-standard.md` for `csharp`, `go`, `java`,
+  `kotlin`, `nushell`, `ocaml`, `racket`, `ruby`, `scala`, `shell` (bash, with ksh and
+  zsh as deltas), `swift`, `typescript` and `zig`. Each carries the house rules into
+  that language (an explicit type on every binding the language allows, total dispatch,
+  inline tests where the language has them), names its format, lint and type gate, and
+  says where the language bends a rule. Read the language's guide **before** writing or
+  reviewing it.
 - **`~/.claude/reference/doctests-by-default.md`** — read **before** migrating tests to
   doctests, or wiring doctests into a project's test gate (Python `--doctest-modules`,
   Rust `cargo test`). A unit test is a **doctest by default** unless a listed reason

@@ -110,15 +110,21 @@ byte-identically into each project (compare with `cmp` after editing the canonic
   bind-mounted (`tasks/reference/build-time-bind-mounts-for-install-scripts.md`); it
   installs `python3` and `git-core` first when the image lacks them.
 - `entrypoint/format-markdown.sh`: `git ls-files '*.md' | xargs mdformat`, with
-  `safe.directory='*'` because the mounted repo's owner differs inside the container.
-  Without mdformat it fails inside a container and only warns on a host. A project's
-  `format.sh` calls it as one more step
+  `safe.directory='*'` because the mounted repo's owner differs inside the container,
+  and with each line of the root `.mdformat-exclude` (below) as an `:(exclude,glob)`
+  pathspec. Without mdformat it fails inside a container and only warns on a host. A
+  project's `format.sh` calls it as one more step
   (`bash entrypoint/format-markdown.sh || status=1`), so `check-format` CI covers
   Markdown with no CI change.
 - `.mdformat.toml` at the root: `wrap = 88`, `number = true`, `end_of_line = "lf"`,
-  `[plugin.tables] compact_tables = true`, and `exclude` (glob patterns that mdformat
-  applies even to files named on its command line): always `tasks/review/**` and
-  `**/elpa/**`, plus each project's vendored, generated and upstream-owned Markdown.
+  `[plugin.tables] compact_tables = true`.
+
+Each project adds a root `.mdformat-exclude`: one git glob per line, always
+`tasks/review/**` and `**/elpa/**`, plus its vendored, generated and upstream-owned
+Markdown. It is not `.mdformat.toml`'s `exclude` key because mdformat refuses that key
+below Python 3.13 (`'exclude' patterns are only available on Python 3.13+`), and an EL9
+image runs mdformat on 3.11. A hand run of `mdformat FILE` therefore does format an
+excluded file; `format-markdown.sh` is the way to format a tree.
 
 **Things the rollout found that the measurement did not:**
 
@@ -155,6 +161,19 @@ byte-identically into each project (compare with `cmp` after editing the canonic
 - **Where it is rolled out**, wired which way, and what each repo excludes:
   `tasks/archive/2026/12/03/soft-line-length-rollout.md`; imps followed on 2026-12-12
   (files in `tools/`, no excludes: `tasks/archive/2026/12/12/soft-line-length-imps.md`).
+
+**Why the mirrored network's sweep formatted differently (2026-12-16):** two faults,
+both in the EL9 (UBI 9) image, where the Python is 3.11 rather than Fedora's 3.15. The
+venv was made through a temporary `python3` symlink the Dockerfile then deleted, so
+`mdformat` died with `bad interpreter`; and once that was fixed, mdformat refused
+`.mdformat.toml`'s `exclude` key on Python 3.11. Either way the pinned formatter could
+not run, and the agent's sweep fell back to something else. `install-mdformat.sh` now
+makes the venv from `$PYTHON` (the EL9 build passes `python3.11`), the excludes live in
+`.mdformat-exclude`, and `format-markdown.sh` stops with a "rebuild the image" message
+when mdformat cannot start. With both fixed, the UBI 9 and Fedora images rewrite the
+same files of runCrushInContainer's tree, byte for byte. Record:
+github.com/billsix/runCrushInContainer
+`tasks/archive/2026/12/16/markdown-format-drift-on-the-mirrored-network.md`.
 
 Each repo's rewrap is its own commit, listed with the header-split commit in its
 `.git-blame-ignore-revs`. Not done: a Claude Code `PostToolUse` hook (`make format` runs
