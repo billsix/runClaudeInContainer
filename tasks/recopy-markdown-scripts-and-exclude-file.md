@@ -1,6 +1,6 @@
 # Re-copy the shared Markdown scripts and move each repo's excludes to `.mdformat-exclude`
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead 2026-12-16)
 
 **Priority:** 5
 
@@ -48,3 +48,29 @@ canonical and every repository's excludes are in `.mdformat-exclude`.
 2. Run the repository's format gate; it must change no Markdown file (the same files
    excluded as before).
 3. billsEmacsConfigs, dotfiles and imps: move their excludes the same way.
+
+## Decisions
+
+Go-ahead from William Emerison Six <billsix@gmail.com>, 2026-12-16; the choices below
+were made by the agent at his direction, for him to review here.
+
+1. **One branch per repository, `mdformat-exclude-file`, made in a separate git
+   worktree.** apue and texExpToPng have an unresolved conflict in the maintainer's
+   checkout and smalltalk an uncommitted edit; a worktree leaves all three checkouts
+   untouched, and every repository gets the same handling. OpenGL branches from
+   `python`, the branch it is on; the rest from `master`.
+2. **The excludes move unchanged, in order, comments kept.** git's `:(exclude,glob)`
+   pathspec and mdformat's `full_match` both anchor a pattern at the repository root,
+   and `**` crosses directories in both, so the same strings exclude the same files.
+   Checked per repository by comparing the two file lists, not assumed.
+3. **The `.mdformat.toml` comment gains the canonical sentence about
+   `.mdformat-exclude`**, and its first line names the script where the repository keeps
+   it (`tools/` in billsEmacsConfigs, dotfiles, imps and mathnotebooks;
+   `openstax/tooling/entrypoint/` in impo).
+4. **dotfiles' personal template is updated in the same branch:** its file tree and its
+   Markdown rule name `.mdformat-exclude` as the place for upstream-authored Markdown.
+5. **No Dockerfile changes in the other repositories.** Their images are Fedora;
+   `PYTHON` matters only on an EL9 base, which only runCrushInContainer has.
+6. **The conversion is a script** under
+   `tasks/adhoc/recopy-markdown-scripts-and-exclude-file/`, idempotent, removed at
+   archive.
