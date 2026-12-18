@@ -1,77 +1,68 @@
 # Turn on which-key in every project's vendored Emacs config
 
-**Status:** proposed — needs go-ahead
+**Completed:** 2026-12-18, by the agent, at the request of William Emerison Six
+<billsix@gmail.com>. Branch `turn-on-which-key-mode` in each repository below, commits
+unsigned, for the maintainer to merge.
 
-**Priority:** 5
+## What was done
 
-**Difficulty:** 3
+Every project config installed `which-key` (it is in all 34 `install-melpa-packages.el`
+lists, and Emacs 31 ships it) but none turned it on. The task `turn-on-which-key-mode`
+in github.com/billsix/billsEmacsConfigs (archived there 2026-12-18) added, after the
+company block of its shared `preferences.el`:
 
-**Created:** 2026-12-18, by the agent, at the request of William Emerison Six
-<billsix@gmail.com>.
+```elisp
+;; After a prefix key (C-x, C-c @, ...), pause to see the keys that can follow.
+(which-key-mode)
+```
 
-**Depends on:** the task `turn-on-which-key-mode` in
-github.com/billsix/billsEmacsConfigs (done 2026-12-18 in the working tree; the source of
-the new shared `preferences.el`).
+The same two lines went into every project config mounted at `/mnt/sda1`, found by
+`git ls-files` for `.emacs.d/preferences.el` in each repository (13 configs in 11
+repositories, all the maintainer's):
 
-## BLUF
+- **Copied the new shared file** (it was the old shared copy,
+  `a75ff820992b35dabb2f06c76b315e52`, now `7072c93408c8345e60fe9dd62ed48693`): Craft,
+  apue, gltron, smalltalk, texExpToPng, and hanoi's `cpp/`, `python/` and `rust/`.
+- **Inserted the two lines** after `(setq company-minimum-prefix-length 1)` (a
+  documented variant): Programming3DComputerGraphics, geometricalgebra,
+  multivariate-math (the three now share one hash), spimulator, and this repository's
+  `entrypoint/dotfiles/.emacs.d/preferences.el`.
+- `tasks/reference/emacs-container-contract.md` lists `which-key-mode` under what
+  `preferences.el` sets; runCrushInContainer's copy got the same line and is still
+  byte-identical.
+- No config vendors MELPA's which-key under `elpa/`, so the built-in package loads.
+- Not reached: modelviewprojection and the other configs the contract counts that were
+  not mounted. The maintainer's host config (github.com/billsix/dotfiles) already turned
+  it on.
 
-Every project config installs `which-key` (it is in all 34 `install-melpa-packages.el`
-lists, and Emacs 31 ships it) but none turns it on. billsEmacsConfigs added
-`(which-key-mode)` to its shared `preferences.el`; carry the same two lines into every
-other project's vendored `.emacs.d`, and record it in the contract. Done = every
-project's config turns on `which-key-mode`, each shared `preferences.el` is
-byte-identical to billsEmacsConfigs' `c/entrypoint/dotfiles/.emacs.d/preferences.el`,
-`tasks/reference/emacs-container-contract.md` lists which-key under what
-`preferences.el` sets, and each changed image still builds.
+## Verification
 
-## Context
+`tasks/adhoc/turn-on-which-key-mode-in-every-project/verify.sh` (removed at archive) ran
+`make image` for each project, one build at a time, then
+`make shell-exec CMD='emacs --batch -l /root/.emacs.d/init.el --eval "(print which-key-mode)"'`.
 
-- Read first: `tasks/reference/emacs-container-contract.md` ("`preferences.el` — common,
-  byte-identical", "Checking a config"). An edit to `preferences.el` reaches a container
-  only through the Dockerfile's dotfiles `COPY`, so each project needs `make image` to
-  check it.
+- **`t` after a rebuild:** spimulator, geometricalgebra, Programming3DComputerGraphics,
+  hanoi `python/`, `rust/`, `cpp/`, Craft. multivariate-math's Makefile defaults
+  `USE_EMACS ?= 0`, so its image has no Emacs: rebuilt with `USE_EMACS=1`, then `t`.
+  smalltalk has no `shell-exec` target on `master`; checked with a direct `podman run`
+  of the rebuilt image, `t`.
+- **`t` without a rebuild:** apue, gltron and texExpToPng mount the whole `.emacs.d`
+  instead of baking it.
+- **This repository: not runnable.** The rebuilt sandbox image holds the new file (same
+  md5), but its `elpa/` is empty, so `init.el` stops at `void-function (helm-mode)`
+  before `preferences.el` loads, and `preferences.el` also needs company. That failure
+  predates this task: `tasks/emacs-config-elpa.md`.
+- Each repository's format gate (`make format`; hanoi also `cpp/` and `rust/`;
+  runCrushInContainer `make -C client format`) left nothing but the change to commit.
 
-- **The two lines**, after the company block of `preferences.el`:
+## Problems met
 
-  ```elisp
-  ;; After a prefix key (C-x, C-c @, ...), pause to see the keys that can follow.
-  (which-key-mode)
-  ```
-
-- **Survey, 2026-12-18, of the repositories mounted at `/mnt/sda1`** (md5 of
-  `preferences.el` against billsEmacsConfigs' old shared copy
-  `a75ff820992b35dabb2f06c76b315e52` and its new one
-  `7072c93408c8345e60fe9dd62ed48693`):
-
-  - The old shared copy, so copy the new file over: Craft, apue, gltron, hanoi (`cpp/`,
-    `python/`, `rust/`), smalltalk, texExpToPng.
-  - A variant, so insert the two lines by hand: Programming3DComputerGraphics,
-    geometricalgebra, multivariate-math, spimulator, and this repo's own
-    `entrypoint/dotfiles/.emacs.d/preferences.el`.
-  - The contract counts 34 configs; the rest were not mounted (modelviewprojection and
-    others named in the contract). Re-run the survey over whatever is mounted when the
-    task runs, and list the configs it could not reach.
-  - The maintainer's host config (github.com/billsix/dotfiles, `.emacs.d/c++-mode.el`)
-    already turns it on; it is not a container config.
-
-- **Which repos to touch:** only the maintainer's (a `billsix` or private-network
-  remote), and not the upstream projects listed in the personal overlay's "Whose code it
-  is, for formatting" (McNopperOpenGL, openglredbook4.5, sb7code) without asking.
-
-- Related: `tasks/emacs-contract-conformance.md` (other drift in the same files).
-
-## Plan
-
-1. Re-run the survey (the loop that produced the list above: each repo's `git ls-files`
-   for `.emacs.d/preferences.el`, md5 against the two hashes, and a grep for
-   `which-key-mode`).
-2. Per project, on a branch: copy the new shared file or insert the two lines, run
-   `make image`, and check in the container that `which-key-mode` is on
-   (`make shell-exec CMD='emacs --batch -l ~/.emacs.d/init.el --eval "(princ which-key-mode)"'`
-   or the project's equivalent); stage.
-3. Update the contract doc: which-key in the list of what `preferences.el` sets, and
-   move this change out of any drift notes.
-
-## Open questions
-
-None.
+- A `make -o image format` run meant to reuse the built images did not: gltron's and
+  texExpToPng's `format` end with `$(MAKE) format-markdown`, whose `image` prerequisite
+  the recursive make rebuilt, so two image builds ran beside the queue's gacalc build
+  for about five minutes. Both were stopped; the later builds' `dnf` steps passed, and
+  both repos' `make format` was then re-run alone.
+- texExpToPng's `image` target passes `$(TMUX_MOUNT)` to `podman build`, which mounts
+  the host tmux config into build `RUN` steps that use nothing from it. smalltalk did
+  the same until its `makefile-dockerfile-contract` task; texExpToPng is not changed
+  here.
