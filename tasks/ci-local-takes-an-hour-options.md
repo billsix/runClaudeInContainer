@@ -186,11 +186,18 @@ needs the same.
   a fast stand-in for one slow job"), the always-read conventions of this repo and of
   github.com/billsix/runCrushInContainer, and the personal overlay in
   github.com/billsix/dotfiles.
-- **Not chosen:** A to K. The agent read "just change something in geometricalgebra" as
-  leaving the shared tool alone, so A, B, C and D (all changes to `ci_local.py`) were
-  not started; that reading is the agent's.
+- **Not chosen then:** A to K (F was chosen later the same day, below). The agent read
+  "just change something in geometricalgebra" as leaving the shared tool alone, so A, B,
+  C and D (all changes to `ci_local.py`) were not started; that reading is the agent's.
 
-## Open questions
+## Second decision (William Emerison Six <billsix@gmail.com>, 2026-12-19)
 
-1. Should geometricalgebra's `ci-local` also leave the Lean job out when nothing under
-   `proofs/` or the image changed (option F, about 15 of the remaining 45 minutes)?
+"yes, skip the Lean job when proofs and the image are unchanged": option F, done in the
+same geometricalgebra branch (`CI_LOCAL_LEAN_PATHS`). An ordinary branch there should
+now take about 30 minutes against 75; the first real run will give the number.
+
+## What is left
+
+Nothing is open. A, B, C, D (changes to `ci_local.py`), E (parallel tests), G, H, I, J
+and K were not chosen. Take one up as its own task if 30 minutes is still too long; E is
+the next largest saving and is also local to geometricalgebra.
