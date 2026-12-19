@@ -124,6 +124,7 @@ dnf install -y \
     gh \
     git-filter-repo \
     ghc \
+    ghc-doctest-devel \
     ghdl \
     giflib-devel \
     git \
