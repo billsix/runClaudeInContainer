@@ -194,7 +194,10 @@ needs the same.
 
 "yes, skip the Lean job when proofs and the image are unchanged": option F, done in the
 same geometricalgebra branch (`CI_LOCAL_LEAN_PATHS`). An ordinary branch there should
-now take about 30 minutes against 75; the first real run will give the number.
+now take about 30 minutes against 75. Measured the same day: 26 minutes, against 97 for
+a full run (the Lean job took 27.9 minutes in that run, not the 15 of 2026-12-01, and
+`test-full` 38.0). About 20 of the 26 are five builds of the same image, which option A
+or `tasks/prebuilt-project-images-from-a-registry.md` would remove.
 
 ## What is left
 

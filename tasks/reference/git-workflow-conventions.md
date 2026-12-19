@@ -284,8 +284,8 @@ request. The target is local only; no workflow calls it.
   cannot read. The summary and the merge request say what ran and what was left out.
   First use, 2026-12-19: github.com/billsix/geometricalgebra runs `make test` (about 2
   min) for `make test-full` (about 32) unless the code the slow tests exercise changed,
-  and leaves its Lean job out (about 15 min) unless `proofs/` or an image input changed:
-  about 30 min against 75. Record: its
+  and leaves its Lean job out (15 to 28 min) unless `proofs/` or an image input changed:
+  26 min measured, against 97 for a full run the same day. Record: its
   `tasks/archive/2026/12/19/ci-local-runs-the-fast-suite.md`. The other options weighed:
   `tasks/ci-local-takes-an-hour-options.md`.
 
