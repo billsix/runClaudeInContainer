@@ -266,6 +266,20 @@ request. The target is local only; no workflow calls it.
   suite alone runs ~35 min on a runner). Run it once per batch, before the merge
   request; the per-commit gate stays `make format`.
 
+- **A project may run a fast stand-in for one slow job, in its own Makefile.** The gate
+  exists so a change meets a freshly built image and every job's own command (the
+  incident above was a type checker's version, not a test). Where one job is long
+  because of tests the change usually cannot affect, the project's `ci-local` target
+  passes that job to the tool as `--skip FILE:JOB=REASON` and runs the faster target
+  itself, built the same way, with its own PASS or FAIL line. It runs the real job when
+  asked (`FULL=1`) or when the branch changes the code those tests exercise, and CI
+  keeps running the real job on every push. The tool is not changed. The merge request
+  says which ran. First use, 2026-12-19: github.com/billsix/geometricalgebra runs
+  `make test` (about 2 min) for `make test-full` (about 32), selected by its Makefile's
+  `CI_LOCAL_SLOW_PATHS`; record: its
+  `tasks/archive/2026/12/19/ci-local-runs-the-fast-suite.md`. The other ways to shorten
+  a run that were weighed: `tasks/ci-local-takes-an-hour-options.md`.
+
 - **The target**, after the project's other gates in its `Makefile`:
 
   ```make
