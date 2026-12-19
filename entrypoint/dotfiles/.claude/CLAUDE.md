@@ -1176,8 +1176,9 @@ single-CLAUDE.md rationale into the per-topic docs below):
   tool), for the `-Wall -Werror`/`hlint`/`ormolu` tier and the judgment calls: a type on
   every do-bind and `let`/`where` binding (pattern variables exempt), `forall` for outer
   type variables, concrete types for single-use locals, totality, ADTs over strings,
-  records built by field name (`RecordWildCards` for construction only), and how to
-  enforce the typing with a `.hie`-file checker.
+  records built by field name (`RecordWildCards` for construction only), how to enforce
+  the typing with a `.hie`-file checker, and runnable examples (`>>>` in Haddock
+  comments, run by `doctest` as a gate).
 - **`~/.claude/reference/emacs-lisp-coding-standard.md`** — read **before** writing,
   reviewing or converting Emacs Lisp (a `.emacs.d` config file, a project's mode, a
   `tools/*.el` check): line 1 of every first-party `.el` file turns on lexical binding
@@ -1201,10 +1202,11 @@ single-CLAUDE.md rationale into the per-topic docs below):
   reviewing it.
 - **`~/.claude/reference/doctests-by-default.md`** — read **before** migrating tests to
   doctests, or wiring doctests into a project's test gate (Python `--doctest-modules`,
-  Rust `cargo test`). A unit test is a **doctest by default** unless a listed reason
-  keeps it a plain test; covers the consolidation hazards (dangling `pinned by tests/…`
-  refs, book doc-region sources, generator-authored doctests for codegen) and the
-  authoring/lint traps. Language-agnostic core + `## Python` / `## Rust` sections.
+  Rust `cargo test`, Haskell `doctest`). A unit test is a **doctest by default** unless
+  a listed reason keeps it a plain test; covers the consolidation hazards (dangling
+  `pinned by tests/…` refs, book doc-region sources, generator-authored doctests for
+  codegen) and the authoring/lint traps. Language-agnostic core + `## Python` /
+  `## Rust` / `## Haskell` sections.
 - **`~/.claude/reference/reimplementing-third-party-libraries.md`** — read **before**
   writing your own in-tree version of a third-party library (tailored, trimmed, under
   the upstream licence with upstream links) instead of depending on it — the deliberate
