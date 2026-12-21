@@ -246,6 +246,11 @@ What did change:
   Unicode math, so Sphinx PDFs use LuaLaTeX
   (`tasks/reference/sandbox-capability-map.md`;
   `tasks/reference/sphinx-book-conventions.md`).
+- **`array.sty` is newer than the LaTeX kernel:** every LaTeX run that loads `array`
+  (Sphinx's `sphinxlatextables.sty` does) warns "You have requested release
+  `2026/06/01' of LaTeX, but only release `2025-11-01' is available". The PDF still
+  builds; it is a packaging mismatch, not the project's (seen in
+  github.com/billsix/programmingFromTheGroundUp's book, 2026-12-21).
 - **Emacs:** `emacs-pgtk` (Wayland) and `emacs-gtk+x11`. Emacs 31's byte compiler
   rejects the vendored `compat` package's `compat-26.el` to `compat-30.el`.
 - **vim plugins packaged:** `vim-fugitive`, `vim-commentary`, `vim-nerdtree`, `vim-ale`,
