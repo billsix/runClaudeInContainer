@@ -590,7 +590,10 @@ and put its summary in the request** (William Emerison Six <billsix@gmail.com>,
 built without the layer cache as CI builds it, and reports each job as PASS, FAIL, NOT
 RUN or SKIPPED; name the not-run steps as unverified. It reads the CI files each time
 (the shared `ci_local.py`, vendored into the project's `tools/`), so it cannot fall
-behind them. A project with CI but no `ci-local` target: run each CI `make` line
+behind them. A project's target may shorten the run by what the branch changes, and says
+so in its summary (geometricalgebra runs `make test` for `make test-full` and leaves its
+Lean job out, unless the code behind either changed; `FULL=1` runs all); repeat that in
+the request. A project with CI but no `ci-local` target: run each CI `make` line
 yourself, fresh, and say so. An older image hides drift in any gate tool it does not pin
 (geometricalgebra's CI format job failed on three pushes because Fedora's unpinned `ty`
 renamed a rule, while the older local image passed; record:
@@ -1176,8 +1179,9 @@ single-CLAUDE.md rationale into the per-topic docs below):
   tool), for the `-Wall -Werror`/`hlint`/`ormolu` tier and the judgment calls: a type on
   every do-bind and `let`/`where` binding (pattern variables exempt), `forall` for outer
   type variables, concrete types for single-use locals, totality, ADTs over strings,
-  records built by field name (`RecordWildCards` for construction only), and how to
-  enforce the typing with a `.hie`-file checker.
+  records built by field name (`RecordWildCards` for construction only), how to enforce
+  the typing with a `.hie`-file checker, and runnable examples (`>>>` in Haddock
+  comments, run by `doctest` as a gate).
 - **`~/.claude/reference/emacs-lisp-coding-standard.md`** — read **before** writing,
   reviewing or converting Emacs Lisp (a `.emacs.d` config file, a project's mode, a
   `tools/*.el` check): line 1 of every first-party `.el` file turns on lexical binding
@@ -1201,10 +1205,11 @@ single-CLAUDE.md rationale into the per-topic docs below):
   reviewing it.
 - **`~/.claude/reference/doctests-by-default.md`** — read **before** migrating tests to
   doctests, or wiring doctests into a project's test gate (Python `--doctest-modules`,
-  Rust `cargo test`). A unit test is a **doctest by default** unless a listed reason
-  keeps it a plain test; covers the consolidation hazards (dangling `pinned by tests/…`
-  refs, book doc-region sources, generator-authored doctests for codegen) and the
-  authoring/lint traps. Language-agnostic core + `## Python` / `## Rust` sections.
+  Rust `cargo test`, Haskell `doctest`). A unit test is a **doctest by default** unless
+  a listed reason keeps it a plain test; covers the consolidation hazards (dangling
+  `pinned by tests/…` refs, book doc-region sources, generator-authored doctests for
+  codegen) and the authoring/lint traps. Language-agnostic core + `## Python` /
+  `## Rust` / `## Haskell` sections.
 - **`~/.claude/reference/reimplementing-third-party-libraries.md`** — read **before**
   writing your own in-tree version of a third-party library (tailored, trimmed, under
   the upstream licence with upstream links) instead of depending on it — the deliberate
