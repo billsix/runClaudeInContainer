@@ -1,39 +1,38 @@
-# A comment above every regular expression, saying what it matches
+# A comment above every regular expression
 
-**Status:** in progress (William Emerison Six <billsix@gmail.com>, 2026-12-21: "it's
-always helpful to have a comment above a regular expression explaining its usage. While
-I remember the gist of how they work, a reminder in the form of an explanation is
-invaluable. Mirror this task in runCrush. Once it's done in both, make a follow-up task
-in runClaude to fan this out to all projects of mine in /mnt/sda1". Away batch.)
+**Completed:** 2026-12-21, on branch `cgroups-and-regex-comments` (William Emerison Six
+<billsix@gmail.com>: "it's always helpful to have a comment above a regular expression
+explaining its usage … Mirror this task in runCrush. Once it's done in both, make a
+follow-up task in runClaude to fan this out").
 
-**Priority:** 4
+## What was done
 
-**Difficulty:** 3
+- **The rule:** `tasks/reference/code-style-conventions.md`, "A regular expression gets
+  a comment above it" (what to say, where it goes, what is out of scope, a bad and a
+  good example), and a short section in the shared
+  `entrypoint/dotfiles/.claude/CLAUDE.md` plus the doc's read-on-demand trigger.
+- **This repository's code:** `tasks/adhoc/comment-above-every-regex/discover.sh` lists
+  42 regular-expression sites (`data/regex-sites.txt`); 38 comments were added across 12
+  files (several sites share one comment, e.g. a count and a show of the same pattern).
+  The shared tools `ci_local.py`, `nest_one_caller.py`, `review_status.py`,
+  `source_coverage.py`, `survey_names_and_scope.py` are among them.
+- **Not commented:** `Dockerfile:29` (a false positive: `=~` inside `~/.local`) and
+  `tasks/reference/update_dep_common.sh`'s `show_version` (its pattern is a parameter,
+  already described in the comment above the function).
 
-## BLUF
+## Decisions
 
-Make it a convention: every regular expression in code the maintainer owns has a comment
-directly above it, in plain words, saying what it matches and why (with an example of a
-matching string when that helps). Done means the rule is in the shared conventions and
-the code-style reference doc, and every regular expression in this repository's own code
-has such a comment. The sibling repository carries the same task; once both are done, a
-follow-up task here fans the rule out to the maintainer's other projects.
+1. The comment says what the pattern matches (an example string, what each group holds);
+   a long pattern also gets a breakdown.
+2. A comment goes above the whole statement when the pattern sits on a continuation
+   line: the first insertion put a `#` line between a trailing `\` and `| xargs` in
+   `tasks/adhoc/emacs-no-build-time-compile/discover.sh`, which `bash -n` and shellcheck
+   caught; it was moved above the `find`. The rule now says so.
+3. `discover.sh` is kept: the fan-out task runs it in each project.
 
-## Plan
+## Verification
 
-1. Add the rule to `tasks/reference/code-style-conventions.md` (with a good and a bad
-   example) and one line in the shared `CLAUDE.md`.
-2. Find every regular expression in this repository's own code (`git grep` for
-   `re.compile`, `re.search`/`match`/`sub`/`findall`, `grep -E`, `sed -E`, `=~`,
-   `[[ … =~ … ]]`, `regex` in Rust and C++), and comment the ones that lack it.
-3. Mirror in the sibling repository; then the fan-out task.
-
-## Decisions (agent, 2026-12-21, away)
-
-1. The comment explains the pattern's intent, not each token; a long pattern also gets a
-   token-by-token breakdown. Vendored code is left alone (never edit third-party code).
-2. Regular expressions in Markdown examples and in frozen records are out of scope.
-
-## Open questions
-
-None.
+Re-running `discover.sh` and checking the lines above each site: every site but the
+false positive has a comment. `python3 -m py_compile` on every changed Python file;
+`bash -n` and shellcheck on every changed shell script (clean); ruff reports the same
+two findings and two unformatted files as on the unchanged tree (they predate this).

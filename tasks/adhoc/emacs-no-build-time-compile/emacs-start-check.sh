@@ -15,6 +15,8 @@ podman run --rm --cgroups=disabled --network=none --entrypoint /bin/bash "$@" "$
   emacs --batch -l /root/.emacs.d/init.el -f kill-emacs >/tmp/e.log 2>&1
   echo "emacs-exit=$?"
   echo "elc=$(find /root/.emacs.d/elpa -name "*.elc" | wc -l)"
+  # Count, then show, the log lines that report an error: a line starting
+  # "error", any "error:", or "cannot open load file" (in any case).
   echo "error-lines=$(grep -c -i -E "^error|error:|cannot open load file" /tmp/e.log)"
   grep -i -E "^error|error:|cannot open load file" /tmp/e.log | head -5
 '

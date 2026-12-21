@@ -350,6 +350,15 @@ function directly above its caller, not a lambda; C a `static` function directly
 its caller; bash never (functions are global; `shell-and-gate-scripts.md`, "Names and
 scope in bash").
 
+## A regular expression gets a comment above it
+
+**Every regular expression in code I own has a comment directly above it saying, in
+plain words, what it matches** (an example string, what each group holds), in every
+language: `re.compile`, `grep -E`/`sed -E`, `=~`, `string-match`, `Regex::new`. Put it
+above the whole statement, never between a trailing `\` and its continuation.
+Third-party code is left alone. Examples:
+`~/.claude/reference/code-style-conventions.md`.
+
 ## Prefer total dispatch over an open-ended conditional chain
 
 **An `if`/`else if` chain with no final `else` can fall through silently, and the hole
@@ -1268,8 +1277,8 @@ single-CLAUDE.md rationale into the per-topic docs below):
   changing a line-length limit, running a formatter over a tree that holds third-party
   code, handling an externally-defined name, naming a loop/iteration variable,
   extracting a function, deciding whether a local earns its name or a helper should be
-  nested, or choosing total dispatch (the "use your discretion" 80-column worked example
-  lives here too).
+  nested, choosing total dispatch, or writing a regular expression (the "use your
+  discretion" 80-column worked example lives here too).
 - **`~/.claude/reference/recursive-design.md`** — read **before** writing or reviewing a
   non-trivial recursion, or choosing a recursion scheme (map/filter/fold as named
   schemes, nil/cons structural recursion, mapping over the tail vs. an accumulator, fold
