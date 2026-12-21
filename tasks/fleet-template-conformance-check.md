@@ -1,6 +1,7 @@
 # Check every project in the fleet against the container template
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead William Emerison Six <billsix@gmail.com>, 2026-12-21:
+"go ahead with the fleet conformance check")
 
 **Priority:** 4
 
