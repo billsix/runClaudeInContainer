@@ -73,16 +73,20 @@ deliberate.
 
 ## Plan
 
-1. Read-only pass: the drift table, written to
-   `tasks/reference/fleet-template-conformance-2026-12.md` (or a frozen record under
-   `tasks/review/`; decide at go-ahead), with each repo's deliberate variations from its
-   own `CLAUDE.md`.
+1. Read-only pass: the drift table, written as a frozen review record at
+   `tasks/review/<YYYY>/<MM>/<DD>/fleet-template-conformance.md` (decision 1), with each
+   repo's deliberate variations from its own `CLAUDE.md`. Never edited afterwards; the
+   per-repository tasks cite its rows.
 2. Per repository, a task in that repository naming its drifts; the fixes on a branch
    each, unsigned, one image build per repository (never two builds at once).
 3. Mirror any template-text fix into runCrushInContainer.
 
+## Decisions
+
+1. The drift table is a frozen review record under `tasks/review/`, not a reference doc:
+   it is a snapshot of one day's state (William Emerison Six <billsix@gmail.com>,
+   2026-12-21: "yes, frozen review record").
+
 ## Open questions
 
-1. Should the drift table be a reference doc (kept current) or a frozen review record?
-   Recommend a frozen record under `tasks/review/2026/12/<day>/`, since it is a
-   snapshot.
+None.
