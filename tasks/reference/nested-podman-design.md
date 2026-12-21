@@ -72,6 +72,51 @@ override a ro mount:
    `cgroup.subtree_control: Read-only file system` error again, the wall is back and the
    flag is the fix.
 
+### What `--cgroups=disabled` costs, and turning cgroups back on (measured 2026-12-21)
+
+Measured in a `NESTED_PODMAN=1` sandbox (podman 6.2.1, host kernel 7.3.8, Fedora 45):
+`/sys/fs/cgroup` is cgroup2 mounted `rw,nsdelegate`, the sandbox sits at `0::/init` with
+`cpu io memory pids` delegated, and the inner podman reports
+`v2 cgroupfs [cpu io memory pids]`. With those, an inner run **with** cgroups:
+
+- enforces limits: `--memory=32m --memory-swap=32m` OOM-kills a 200 MB allocation (exit
+  137); `--pids-limit=50` and `--cpus=0.5` show up as `pids.max` 50 and `cpu.max`
+  `50000 100000`;
+- supports `podman stats` and `podman top`.
+
+The same run **with** `--cgroups=disabled` (what every converted project Makefile adds
+when `NESTED_PODMAN=1`):
+
+- **silently ignores every resource limit**: the 200 MB allocation under `--memory=32m`
+  completes with exit 0, and podman prints no warning;
+- fails `podman stats` / `podman top` ("did not create a cgroup");
+- puts the inner container's processes in the sandbox's own cgroup (`0::/`), so a
+  runaway inner build is OOM-accounted against the whole sandbox, the agent included,
+  rather than inside its own cgroup;
+- rules out `--systemd` containers.
+
+Nothing in the fleet uses a limit, `podman stats`/`top` or `--systemd` today (a
+`git grep` of every repository's Makefiles, scripts and workflows, 2026-12-21), so the
+flag costs nothing that any project relies on. Its one benefit is the case it was made
+for: a host stack whose sandbox gets `/sys/fs/cgroup` read-only, where every inner run
+without it fails at `cgroup.subtree_control`.
+
+**Why cgroups work now (inferred, not isolated by a test):** podman's default
+`--cgroupns=private` for the outer container plus the cgroup2 `nsdelegate` mount give
+the sandbox a writable subtree of its own; the sandbox's `--cap-add=sys_admin` and
+`unmask=ALL` let crun write it. This is the host stack's behaviour, not a flag this
+repository sets for cgroups, so an older host podman can take it away again (the
+2026-08-29 update above).
+
+**How to turn them back on** without losing the old-stack case: make the flag depend on
+whether the cgroup tree is writable as well as on `NESTED_PODMAN` (on a host a non-root
+`test -w` on the root-owned tree fails, so the nested condition stays), e.g.
+`PODMAN_RUN_FLAGS ?= $(if $(filter 1,$(NESTED_PODMAN)),$(if $(shell test -w /sys/fs/cgroup/cgroup.subtree_control || echo ro),--cgroups=disabled))`.
+That is a change to every converted project's Makefile, the
+`ai-coding-conventions.personal.template.md` spec and the two sandboxes' own Makefiles,
+tracked as `tasks/nested-cgroups-probe-instead-of-flag.md` (proposed). No `[HOST]`
+change is needed on the current stack.
+
 ## Findings that were disproven (don't re-try these)
 
 - **`--cgroupns=private` does NOT make `/sys/fs/cgroup` writable.** It was added on a
