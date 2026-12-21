@@ -1,93 +1,64 @@
 # Check every project in the fleet against the container template
 
-**Status:** in progress (go-ahead William Emerison Six <billsix@gmail.com>, 2026-12-21:
-"go ahead with the fleet conformance check")
+**Completed:** 2026-12-21, on branch `fleet-template-conformance-check` (William
+Emerison Six <billsix@gmail.com>: "make a follow up task in runClaudeInContainer to do
+the same test for all my repos in /mnt/sda1/", then "go ahead with the fleet conformance
+check").
 
-**Priority:** 4
+## What was done
 
-**Difficulty:** 6
+- **The record:** `tasks/review/2026/12/21/fleet-template-conformance.md` (frozen): 65
+  containers in 29 of 35 owned repositories, 60 in scope in 24, one row each against the
+  ten checks of programmingFromTheGroundUp's 2026-12-21 pass, the deliberate variations
+  read from each repository's `CLAUDE.md`, and nine findings.
 
-**Created:** 2026-12-21 (William Emerison Six <billsix@gmail.com>: "make a follow up
-task in runClaudeInContainer to do the same test for all my repos in /mnt/sda1/")
+- **The fixes,** each on a `template-conformance-2026-12-21` branch (spimulator:
+  `pgu-container-conformance`; programmingFromTheGroundUp: `mdformat-toml-comment`),
+  each with its own archived task citing the record:
 
-## BLUF
+  | Repository | Findings fixed |
+  | -- | -- |
+  | billsEmacsConfigs | 1 (`python/format.sh` status), 5 (13 `.dockerignore`s), `CLAUDE.md` Markdown note |
+  | duckgamevst | 1 (`format.sh` status), 2 (mdformat) |
+  | CodeTheClassics, OpenGLSuperBibleV4Code | 2, 3, and a `~/.gnupg` mount (below) |
+  | graphicalcontainer, multivariate-math, essentialsOfProgrammingLanguages2ndEdition | 2 |
+  | Craft, gltron | 3, 8 (Craft also: `CLAUDE.md` said Fedora 44) |
+  | apue | 3, 5 |
+  | spimulator `pgu/` | 4 (and its own image name; the appendix's `examples/` mount) |
+  | texExpToPng, impo `openstax/tooling` | 5 |
+  | smc, epix-mirror | 6 |
+  | programmingFromTheGroundUp | the downstream `.mdformat.toml` comment |
 
-Run, on every project of the maintainer's that has a container, the conformance check
-github.com/billsix/programmingFromTheGroundUp got on 2026-12-21: compare its
-`Dockerfile`, `Makefile` and `entrypoint/` against the container template and list each
-drift. Done means a dated drift table (one row per repository, one column per check),
-and for each repository either a fix on its own branch or a recorded reason the drift is
-deliberate.
+- **Finding 9** (does imps' and impo's wrapper shape follow the template?) is a decision
+  for the maintainer, filed as proposed tasks: imps
+  `tasks/wrapper-containers-run-target-shape.md`, impo
+  `tasks/study-containers-run-target-shape.md`.
 
-## Context
+- **Skipped:** buildLineageOS (the maintainer's staged, uncommitted work) and
+  whitakers-words (a rebase in progress); both appear in the record's findings 2, 3 and
+  6\.
 
-- **The spec:** the "Project template" tiers in github.com/billsix/dotfiles
-  `.ai-coding-conventions.personal.template.md` (the read-on-demand half of the personal
-  overlay), "Quick conformance check for a new project" at its end; `shell-exec` and the
-  shared flag block: `tasks/reference/shell-exec-and-container-template.md`; mdformat:
-  `tasks/reference/soft-line-length.md`.
-- **The worked example:** programmingFromTheGroundUp
-  `tasks/archive/2026/12/21/template-conformance.md` (seven findings, one of them wrong
-  on a second look; seven commits).
-- **Overlaps, not duplicates:** `tasks/standardize-project-container-template.md`
-  decides the standard for mounts, `shell.sh` and flag names where the contract is
-  silent; this task applies the standard that exists. Where a check meets one of that
-  task's "Still open" items, record the drift and leave the decision there.
-  `tasks/emacs-contract-conformance.md` already covers `.emacs.d`; skip it here.
-- **The fleet (2026-12-21):** 37 git checkouts in the maintainer's work disk. Two are
-  upstream-only (no `billsix` or local-IP remote) and are skipped by rule. 25 of the
-  remaining 35 have a top-level `Dockerfile`; several keep it in a subfolder
-  (runCrushInContainer `client/`, billsEmacsConfigs `python/`, impo's per-book folders),
-  so discover with `git ls-files '*Dockerfile*'`, not by a top-level `ls`. The sandboxes
-  themselves (this repo and runCrushInContainer) are runners, not projects, and follow
-  their own `CLAUDE.md`.
+## Findings the record got wrong, or missed
 
-## The checks (from the programmingFromTheGroundUp pass)
-
-01. `FROM registry.fedoraproject.org/fedora:45` and the dnf cache idiom.
-02. No `--skip-unavailable` on a `dnf install` (it hides a renamed package; the build
-    should fail instead). Dropping it needs an image build to prove every name resolves.
-03. `CONTAINER_CMD` detection; `PODMAN_RUN_FLAGS` on every `run`.
-04. The whole repo mounted at a `REPO_MOUNT`, not selected folders.
-05. `shell-exec` present, sharing `SHELL_RUN_FLAGS` with `shell`; `shell.sh` ends in
-    `exec bash "$@"`.
-06. `-it` only on targets that need a terminal.
-07. Markdown formatted by the shared mdformat files, byte-identical to this repo's.
-08. `format.sh` runs every step and fails if any failed; an exit hook `cd`s to the repo
-    root.
-09. Book projects: built files in `output/<proj>/`, `.nojekyll` in the HTML; release
-    files (if the project releases) in `output/release/`.
-10. `.dockerignore` trims `.git`, built output and image tars; a pushed image bakes its
-    source.
-
-## Traps the example hit
-
-- **Mounting the whole repo widens what `format.sh` reaches.**
-  programmingFromTheGroundUp's `find .` would have reached `upstreamSource/`'s upstream
-  C; check each format script's paths against vendored or upstream folders, which are
-  never formatted.
-- **Read a script before quoting its ending.** One finding there ("`html.sh` ends with
-  `exec bash`") came from reading two files' output run together.
-- **The first mdformat pass reflows many files;** commit it apart from the tooling.
-- **A Fedora bump can add warnings that are not the project's:** see
-  `tasks/reference/fedora-45.md` ("Editors and TeX", the `array.sty` note).
-
-## Plan
-
-1. Read-only pass: the drift table, written as a frozen review record at
-   `tasks/review/<YYYY>/<MM>/<DD>/fleet-template-conformance.md` (decision 1), with each
-   repo's deliberate variations from its own `CLAUDE.md`. Never edited afterwards; the
-   per-repository tasks cite its rows.
-2. Per repository, a task in that repository naming its drifts; the fixes on a branch
-   each, unsigned, one image build per repository (never two builds at once).
-3. Mirror any template-text fix into runCrushInContainer.
+- **Finding 7 was a false positive:** essentialsOfProgrammingLanguages2ndEdition's
+  `shell` and `shell-exec` already share one flag variable; it is named `RUN_FLAGS`.
+- **Missed: a `~/.gnupg` mount.** CodeTheClassics and OpenGLSuperBibleV4Code mounted the
+  host's `~/.gnupg` into `make shell`, which the template spec forbids (no signing key
+  in a container). `check.py` has no check for it; the next fleet check should add one
+  (any `.gnupg`, `.ssh` or `SSH_AUTH_SOCK` in a Makefile).
+- **Missed: spimulator `pgu/` could not build its appendix** in its own container: the
+  includes reach the repository's `examples/`, which was not mounted (65 warnings).
 
 ## Decisions
 
-1. The drift table is a frozen review record under `tasks/review/`, not a reference doc:
-   it is a snapshot of one day's state (William Emerison Six <billsix@gmail.com>,
-   2026-12-21: "yes, frozen review record").
-
-## Open questions
-
-None.
+1. The record is frozen; the corrections above live here and in the per-repository
+   done-records, not in it.
+2. The scripts in `tasks/adhoc/fleet-template-conformance-check/` stay (not `git rm`):
+   the record cites `check.py` as its method, and the next fleet check reruns them.
+   `drop_gnupg_and_skip_unavailable.py` and `update_mdformat_copies.py` made the fixes;
+   both are idempotent (a second run changes nothing).
+3. Each image whose install list or build context changed was rebuilt nested, one at a
+   time (CodeTheClassics, OpenGLSuperBibleV4Code, apue, gltron with its sanitizer gate,
+   Craft, billsEmacsConfigs `python`, spimulator `pgu`, texExpToPng, impo tooling); all
+   built. Repositories whose change was only mdformat or a Makefile variable were
+   checked by `make -n` and the pinned mdformat instead.
