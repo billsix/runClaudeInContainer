@@ -26,7 +26,7 @@ costs, and turning cgroups back on (measured 2026-12-21)". In short:
 
 1. The answer went into the existing reference doc, not a new one.
 2. Changing the Makefile line across the fleet is its own task,
-   `tasks/nested-cgroups-probe-instead-of-flag.md` (proposed): it touches every
+   `tasks/archive/2026/12/22/nested-cgroups-probe-instead-of-flag.md`: it touches every
    converted project, and nothing uses limits today, so it waits for a go-ahead.
 
 ## Verification
