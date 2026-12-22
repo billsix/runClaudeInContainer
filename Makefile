@@ -112,7 +112,9 @@ NESTED_PODMAN_IMAGESTORE_MOUNT := $(shell if [ -n "$(NESTED_PODMAN_HOST_IMAGESTO
 # every container, not on NESTED_PODMAN: here NESTED_PODMAN=1 is the HOST launch flag, and a host
 # run must not get --cgroups=disabled. So only a `make` run inside a container (this sandbox
 # launching itself, nested) adds it. Override per invocation: `make shell PODMAN_RUN_FLAGS='...'`.
-PODMAN_RUN_FLAGS ?= $(if $(wildcard /run/.containerenv),--cgroups=disabled)
+# Only where the cgroup tree is read-only (an older host stack); elsewhere a nested run keeps
+# its cgroup, so --memory, --cpus, --pids-limit and podman stats work.
+PODMAN_RUN_FLAGS ?= $(if $(wildcard /run/.containerenv),$(if $(shell test -w /sys/fs/cgroup/cgroup.subtree_control || echo ro),--cgroups=disabled))
 NESTED_PODMAN_FLAGS := --device /dev/fuse \
                        --device /dev/net/tun \
                        --security-opt label=disable \

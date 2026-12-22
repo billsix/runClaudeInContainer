@@ -950,15 +950,15 @@ Most of my projects build/run *themselves* in a container (a `Makefile` target w
 is present and just run the plain nested command**
 (`make image`/`make test`/`make shell`) — the sandbox exports `NESTED_PODMAN=1` into the
 session and each converted Makefile's `PODMAN_RUN_FLAGS` auto-applies
-`--cgroups=disabled`; **never pass `NESTED_PODMAN=1` on a downstream command** (it
-belongs only on the outermost host launch, which is the user's to run). Verify only **if
-a run errors** (`/dev/fuse` absent ⇒ tell me to relaunch with
-`make shell NESTED_PODMAN=1`). Converting an unconverted project's Makefile to
-`PODMAN_RUN_FLAGS` is pre-authorized. **`NESTED_PODMAN` is run capability ONLY; image
-*content* keys off a separate opt-in `MINIMAL_IMAGE`** (renamed from the old overloaded
-`NESTED_PODMAN` 2026-09-27): pass `MINIMAL_IMAGE=1` to `make image` for a lean
-export/airgap image — a nested `make image` builds FULL by default now that the inner
-store is on disk — and it never applies to the sandboxes themselves
+`--cgroups=disabled` where the cgroup tree is read-only; **never pass `NESTED_PODMAN=1`
+on a downstream command** (it belongs only on the outermost host launch, which is the
+user's to run). Verify only **if a run errors** (`/dev/fuse` absent ⇒ tell me to
+relaunch with `make shell NESTED_PODMAN=1`). Converting an unconverted project's
+Makefile to `PODMAN_RUN_FLAGS` is pre-authorized. **`NESTED_PODMAN` is run capability
+ONLY; image *content* keys off a separate opt-in `MINIMAL_IMAGE`** (renamed from the old
+overloaded `NESTED_PODMAN` 2026-09-27): pass `MINIMAL_IMAGE=1` to `make image` for a
+lean export/airgap image — a nested `make image` builds FULL by default now that the
+inner store is on disk — and it never applies to the sandboxes themselves
 (`~/.claude/reference/minimal-nested-images.md`). Standing nested-run authorizations are
 personal (`ai-coding-conventions.personal.md`). Full specifics — the headless
 Xvfb/screenshot recipe, PYTHONPATH escape hatch, `:Z`-poisons-repos, RAM store
