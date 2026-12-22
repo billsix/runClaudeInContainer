@@ -21,8 +21,14 @@ import pathlib
 import re
 import sys
 
+# A Dockerfile COPY of a script from entrypoint/, e.g.
+# "COPY entrypoint/01-install-base.sh /usr/local/bin/".
 COPY_START: re.Pattern[str] = re.compile(r"^COPY\s+entrypoint/[\w.-]+\.sh\b")
+# An install or build script's file name, with an optional order prefix,
+# e.g. "01b-install-binary-tools.sh" or "build-book.sh".
 SCRIPT_NAME: str = r"(?:\d+\w?-)?(?:install|build)-[\w.-]+\.sh"
+# A RUN line's use of such a script by its installed path: group 1 is the
+# name, e.g. "/usr/local/bin/01-install-base.sh".
 SCRIPT_USE: re.Pattern[str] = re.compile(rf"/usr/local/bin/({SCRIPT_NAME})")
 
 
@@ -74,6 +80,7 @@ def is_install_copy(group: list[str]) -> bool:
         )
         and all(
             word.startswith("entrypoint/")
+            # The whole word, minus its folder, is an install or build script name.
             and re.fullmatch(SCRIPT_NAME, word.removeprefix("entrypoint/"))
             for word in words[1:-1]
         )

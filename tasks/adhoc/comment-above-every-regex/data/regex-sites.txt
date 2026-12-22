@@ -1,0 +1,42 @@
+Dockerfile:29:RUN echo 'export PATH=~/.local/bin:$PATH' >> ~/.bashrc
+tasks/adhoc/emacs-no-build-time-compile/discover.sh:11:  | xargs -0 grep -l -E "emacs +(--batch|-batch)|install-melpa-packages\.el|package-install" 2>/dev/null | sed 's|^\./||' | sort
+tasks/adhoc/emacs-no-build-time-compile/emacs-start-check.sh:20:  echo "error-lines=$(grep -c -i -E "^error|error:|cannot open load file" /tmp/e.log)"
+tasks/adhoc/emacs-no-build-time-compile/emacs-start-check.sh:21:  grep -i -E "^error|error:|cannot open load file" /tmp/e.log | head -5
+tasks/adhoc/emacs-no-build-time-compile/verify-configs.sh:26:      echo "exit=$? elc=$(find /root/.emacs.d/elpa -name "*.elc" | wc -l) err=$(grep -c -i -E "^error|error:|cannot open load file" /tmp/e.log)"
+tasks/adhoc/emacs-no-build-time-compile/verify-configs.sh:27:      grep -i -E "^error|error:|cannot open load file" /tmp/e.log | grep -v compat-macs | head -2 | sed "s/^/    /"')
+tasks/reference/ci_local.py:82:OS_CONDITION: re.Pattern[str] = re.compile(
+tasks/reference/ci_local.py:207:    if lines and all(re.match(r"make(\s|$)", line) for line in lines):
+tasks/reference/ci_local.py:538:            re.sub(r"[^\w.-]+", "_", f"{job.source}-{job.name}-{index}") + ".log"
+tasks/reference/nest_one_caller.py:184:            uses: re.Pattern[str] = re.compile(
+tasks/reference/review_status.py:51:SECTION_RE: re.Pattern[str] = re.compile(r"^#{2,3} (\d+(?:\.\d+)*)\.? (.+)$")
+tasks/reference/review_status.py:53:SECTION_REF_RE: re.Pattern[str] = re.compile(r"§(\d+(?:\.\d+)*)")
+tasks/reference/review_status.py:55:SOURCE_RE: re.Pattern[str] = re.compile(r"^\*\*Source:\*\*(.*)$")
+tasks/reference/review_status.py:60:FIELD_START_RE: re.Pattern[str] = re.compile(r"^\*\*[^*\n]+:\*\*")
+tasks/reference/review_status.py:93:FOLLOW_UP_ID_RE: re.Pattern[str] = re.compile(r"\bF\d+\b")
+tasks/reference/review_status.py:96:BULLET_ID_RE: re.Pattern[str] = re.compile(r"^\[(F\d+)\]\s*")
+tasks/reference/review_status.py:204:        tier_match: re.Match[str] | None = re.match(r"^- \*\*([^*:]+):\*\*", line)
+tasks/reference/review_status.py:206:        bullet_match: re.Match[str] | None = re.match(r"^\s{2,}- (.*)$", line)
+tasks/reference/review_status.py:342:        if re.fullmatch(r"\d{4}/\d{2}/\d{2}", "/".join(record.parts[-4:-1]))
+tasks/reference/source_coverage.py:58:TAG_RE: re.Pattern[str] = re.compile(r"covers:\s*(.+)$")
+tasks/reference/source_coverage.py:60:SOURCE_RE: re.Pattern[str] = re.compile(r"^\*\*Source:\*\*(.*)$")
+tasks/reference/source_coverage.py:65:FIELD_START_RE: re.Pattern[str] = re.compile(r"^\*\*[^*\n]+:\*\*")
+tasks/reference/source_coverage.py:99:ENTRY_ID_RE: re.Pattern[str] = re.compile(
+tasks/reference/source_coverage.py:225:            for token in (t.strip("`.;") for t in re.split(r"[,\s]+", match.group(1)))
+tasks/reference/source_coverage.py:290:            for token in (t.strip("`.") for t in re.split(r"[,;\s]+", refs))
+tasks/reference/survey_names_and_scope.py:92:            return re.compile(r"^\s*let (?:mut )?(\w+)\s*[:=]")
+tasks/reference/survey_names_and_scope.py:97:            return re.compile(r"^\s+(?:const )?[\w:<>,\*& ]+?[ \*&](\w+)\s*(?:=|\{).*;\s*$")
+tasks/reference/survey_names_and_scope.py:102:            return re.compile(r"^\s+(?:let\s+)?!?([a-z_]\w*)\s*(?:::[^=<]*)?(?:<-|=)(?!=)")
+tasks/reference/survey_names_and_scope.py:105:            return re.compile(r"^\s*(?:local |declare |readonly )?(?:-\w+ )?(\w+)=")
+tasks/reference/survey_names_and_scope.py:108:            return re.compile(r"^\s*(?:const|let) (\w+)\s*=")
+tasks/reference/survey_names_and_scope.py:211:        word for lines in lines_of.values() for line in lines for word in re.findall(r"\w+", line)
+tasks/reference/survey_names_and_scope.py:228:            signature: re.Pattern[str] = re.compile(rf"^\s*(?:let\s+)?{found.group(1)}\s*::[^=]*$")
+tasks/reference/survey_names_and_scope.py:231:                len(re.findall(rf"\b{found.group(1)}\b", row))
+tasks/reference/survey_names_and_scope.py:260:    exclude: re.Pattern[str] = re.compile(arguments.exclude)
+tasks/reference/update_dep_common.sh:86:#   Print the first line of a vendored header matching <pattern> (a grep -E
+tools/check_build_bind_mount.sh:55:        grep -i -E "denied|error" "$work/log" | head -3 | sed 's/^/        /'
+tools/check_lexical_binding_cookie.sh:31:    done < <(git -C "$repo" ls-files | grep -E '(^|/)\.emacs\.d/[^/]+\.el$')
+tools/convert_install_copy_to_bind_mount.py:26:COPY_START: re.Pattern[str] = re.compile(r"^COPY\s+entrypoint/[\w.-]+\.sh\b")
+tools/convert_install_copy_to_bind_mount.py:32:SCRIPT_USE: re.Pattern[str] = re.compile(rf"/usr/local/bin/({SCRIPT_NAME})")
+tools/convert_install_copy_to_bind_mount.py:84:            and re.fullmatch(SCRIPT_NAME, word.removeprefix("entrypoint/"))
+tools/survey_dockerfile_copies.py:25:DOCKERFILE_NAME: re.Pattern[str] = re.compile(r"(^|/)(Dockerfile|Containerfile)[^/]*$")
+tools/survey_dockerfile_copies.py:35:    return re.sub(r"\\\n", " ", "\n".join(lines)).splitlines()

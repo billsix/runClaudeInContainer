@@ -21,6 +21,7 @@ import re
 import subprocess
 import sys
 
+# A Dockerfile or Containerfile, with any suffix ("Dockerfile.dev"), in any folder.
 DOCKERFILE_NAME: re.Pattern[str] = re.compile(r"(^|/)(Dockerfile|Containerfile)[^/]*$")
 OUTSIDE_USERS: tuple[str, ...] = ("Makefile", "*.sh", "*.yml", "*.yaml", "*.mk")
 
@@ -30,6 +31,7 @@ def joined_instructions(text: str) -> list[str]:
     lines: list[str] = [
         line for line in text.splitlines() if not line.lstrip().startswith("#")
     ]
+    # Join continued lines: a backslash at a line's end and its newline become a space.
     return re.sub(r"\\\n", " ", "\n".join(lines)).splitlines()
 
 

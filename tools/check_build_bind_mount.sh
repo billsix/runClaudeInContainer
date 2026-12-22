@@ -51,6 +51,7 @@ EOF
         echo "PASS  $label"
     else
         echo "FAIL  $label"
+        # Show the log lines that say "denied" or "error", in any case.
         grep -i -E "denied|error" "$work/log" | head -3 | sed 's/^/        /'
     fi
     echo "        label now: $(ls -Z "$work/entrypoint/a.sh")"
