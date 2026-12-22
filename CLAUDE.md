@@ -224,10 +224,10 @@ warns when the mounted host store is not in use. Detail:
 reads").
 
 A `NESTED_PODMAN=1` launch also exports `NESTED_PODMAN=1` into the session, so converted
-project Makefiles auto-apply `--cgroups=disabled` via their `PODMAN_RUN_FLAGS` variable
-— the agent runs plain `make image`/`make test` nested and **never passes
-`NESTED_PODMAN=1` on a downstream command** (it belongs only on the outermost host
-launch).
+project Makefiles auto-apply `--cgroups=disabled` where the cgroup tree is read-only via
+their `PODMAN_RUN_FLAGS` variable — the agent runs plain `make image`/`make test` nested
+and **never passes `NESTED_PODMAN=1` on a downstream command** (it belongs only on the
+outermost host launch).
 
 For the **whole build-and-storage pipeline** — the two podman levels (host `make image`
 vs nested podman inside the sandbox) and where every image layer is written / how to

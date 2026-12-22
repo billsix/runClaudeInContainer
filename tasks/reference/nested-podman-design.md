@@ -65,10 +65,10 @@ override a ro mount:
    wall is GONE on the current host stack** — inside a `NESTED_PODMAN=1` sandbox,
    `/proc/mounts` shows cgroup2 mounted **rw** (`nsdelegate`) and a plain inner
    `podman run` with no flag succeeds (empirically verified: fedora-minimal run + a full
-   37-step image build, both flagless). The flag remains **harmless** when passed, so
-   the `PODMAN_RUN_FLAGS` convention below still applies it as belt-and-braces for
-   older/other stacks. Host podman version at the time of the change was not recorded
-   from inside the sandbox — if inner runs ever fail with the
+   37-step image build, both flagless). Since 2026-12-22 the `PODMAN_RUN_FLAGS`
+   convention below adds the flag only when `/sys/fs/cgroup/cgroup.subtree_control` is
+   not writable, so older stacks still get it. Host podman version at the time of the
+   change was not recorded from inside the sandbox — if inner runs ever fail with the
    `cgroup.subtree_control: Read-only file system` error again, the wall is back and the
    flag is the fix.
 
@@ -108,14 +108,13 @@ the sandbox a writable subtree of its own; the sandbox's `--cap-add=sys_admin` a
 repository sets for cgroups, so an older host podman can take it away again (the
 2026-08-29 update above).
 
-**How to turn them back on** without losing the old-stack case: make the flag depend on
-whether the cgroup tree is writable as well as on `NESTED_PODMAN` (on a host a non-root
-`test -w` on the root-owned tree fails, so the nested condition stays), e.g.
+**Cgroups are back on (2026-12-22)** without losing the old-stack case: the flag depends
+on whether the cgroup tree is writable as well as on `NESTED_PODMAN` (on a host a
+non-root `test -w` on the root-owned tree fails, so the nested condition stays):
 `PODMAN_RUN_FLAGS ?= $(if $(filter 1,$(NESTED_PODMAN)),$(if $(shell test -w /sys/fs/cgroup/cgroup.subtree_control || echo ro),--cgroups=disabled))`.
-That is a change to every converted project's Makefile, the
-`ai-coding-conventions.personal.template.md` spec and the two sandboxes' own Makefiles,
-tracked as `tasks/nested-cgroups-probe-instead-of-flag.md` (proposed). No `[HOST]`
-change is needed on the current stack.
+Every converted project's Makefile, the `ai-coding-conventions.personal.template.md`
+spec and the two sandboxes' own Makefiles carry it
+(`tasks/archive/2026/12/22/nested-cgroups-probe-instead-of-flag.md`).
 
 ## Findings that were disproven (don't re-try these)
 
@@ -194,7 +193,9 @@ Makefile edits reverted per turn) is replaced by a standing two-part convention:
    # runClaudeInContainer/runCrushInContainer sandbox (which exports NESTED_PODMAN=1);
    # empty — and byte-identical behavior — on a normal host. Overridable:
    #   make test PODMAN_RUN_FLAGS='--cgroups=disabled --network=host'
-   PODMAN_RUN_FLAGS ?= $(if $(filter 1,$(NESTED_PODMAN)),--cgroups=disabled)
+   # Only where the cgroup tree is read-only (an older host stack); elsewhere a nested run keeps
+   # its cgroup, so --memory, --cpus, --pids-limit and podman stats work.
+   PODMAN_RUN_FLAGS ?= $(if $(filter 1,$(NESTED_PODMAN)),$(if $(shell test -w /sys/fs/cgroup/cgroup.subtree_control || echo ro),--cgroups=disabled))
    ```
 
    So `make test` inside a nested sandbox Just Works, and on the maintainer's host
