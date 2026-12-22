@@ -1,6 +1,7 @@
 # Fan out "a comment above every regular expression" to every project
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2026-12-22,
+away batch)
 
 **Priority:** 6
 
@@ -59,7 +60,7 @@ tools this repository changed are re-copied.
    rebase is in progress there).
 3. A closing list of repositories done and skipped, in this task's done-record.
 
-## Open questions
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-22)
 
-1. Go ahead with the fan-out across the ~25 owned repositories, one branch each?
-   (Recommended: yes; it is mechanical, and each branch is small.)
+1. Go ahead across the owned repositories, one branch each (yes, with the agent's
+   recommendation).

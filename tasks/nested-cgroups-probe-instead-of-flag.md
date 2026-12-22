@@ -1,6 +1,7 @@
 # Nested runs keep cgroups where the cgroup tree is writable
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2026-12-22,
+away batch)
 
 **Priority:** 7
 
@@ -39,9 +40,7 @@ spec, the two sandboxes and every converted project.
    Makefile, in one fleet pass.
 3. One nested gate per project type (a C build, a Python test) with the new line.
 
-## Open questions
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-22)
 
-1. Is getting resource limits and `podman stats` back in nested runs worth a change to
-   every project's Makefile, given that no project uses them today? (Agent's view: low
-   priority; the main gain is that a runaway inner build is contained in its own
-   cgroup.)
+1. Yes: make the change in the template spec, both sandboxes and every converted
+   project, though no project sets limits today.
