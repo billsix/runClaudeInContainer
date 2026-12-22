@@ -80,8 +80,8 @@ version was copied into Programming3DComputerGraphics, hanoi, impo and spimulato
 geometricalgebra's copy carried three local trailing-comma rewraps, so its copy is the
 canonical plus those three. runCrushInContainer's two copies
 (`tasks/reference/ci_local.py` and
-`client/entrypoint/dotfiles/.config/crush/reference/ci_local.py`) still have the
-89-column line.
+`client/entrypoint/dotfiles/.config/crush/reference/ci_local.py`) were re-copied on its
+branch `regex-comments-2026-12-22`.
 
 ## What discovery covers
 
@@ -89,5 +89,6 @@ canonical plus those three. runCrushInContainer's two copies
 and `--extended-regexp`, `sed -E/-r`, `=~`, the Emacs Lisp matchers, Rust, C++, C
 `regcomp` and JavaScript constructors and literals, plus Smalltalk regex selectors in
 smalltalk. A plain basic-regex `grep` or `sed` is not found, as in the 2026-12-21 pass.
-The `Makefile` help targets of this repository and runCrushInContainer were not
-commented by that pass.
+The `Makefile` help targets of this repository and runCrushInContainer, which that pass
+missed, got the same comment as the fleet's (this branch, and runCrushInContainer's
+`regex-comments-2026-12-22`).
