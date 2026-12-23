@@ -38,8 +38,8 @@ overview.
   payload otherwise).
 - **`entrypoint/dotfiles/`** — copied into `/root/` at build time: `.extrabashrc`
   (prompt, `GPG_TTY`, `ls` alias), `.emacs.d/`, and `.claude/`.
-- **`exampleRunClaude.sh`** — a saved `make shell` invocation with `NESTED_PODMAN=1` and
-  `EXTRA_PODMAN_FLAGS` populated.
+- **`exampleRunClaude.sh`** — the maintainer's main `make shell` command, and the other
+  typical launches commented out beside it.
 - **`tools/`** — repo tools, not copied into the image. Three serve the build-time
   bind-mount rule (`tasks/reference/build-time-bind-mounts-for-install-scripts.md`):
   `survey_dockerfile_copies.py` (classifies every `COPY` in the given repos),
@@ -172,6 +172,12 @@ is the sandbox it launches.
 
 ## Conventions for changing this repo
 
+- **Configured by environment variables, shown as commands to copy.** Everything a user
+  can change is a Makefile variable that the environment or the command line can set.
+  **`exampleRunClaude.sh`** lists the typical combinations as complete commands,
+  commented out, each with a line saying when to use it. A change that adds, renames or
+  drops a variable updates that list in the same change (William Emerison Six
+  <billsix@gmail.com>, 2026-12-23).
 - **The package list is intentionally large.** Don't prune it for "cleanliness" — it's a
   deliberately maximal dev box. Add packages alphabetically to keep the list in
   **`entrypoint/01-install-base.sh`** sorted (the list lives in that host-runnable
