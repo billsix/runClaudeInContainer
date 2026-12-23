@@ -110,6 +110,10 @@ Which other rules of the standards a program could check, ranked:
   github.com/billsix/Programming3DComputerGraphics, github.com/billsix/towersofhanoi
   (the `hanoi` checkout), impo and spimulator `tools/`.
 - `check_sphinx_regions.py` (2026-12-23): spimulator `tools/`.
+- Copies that differ from the canonical (2026-12-23): geometricalgebra's `ci_local.py`,
+  by its trailing commas, and whitakers-words', which is older;
+  `check_local_annotations.py` in Programming3DComputerGraphics, McNopperOpenGL,
+  OpenGLSuperBibleV4Code, openglredbook4.5 and sb7code.
 
 Copies drift silently, since nothing compares them with the canonical. After editing a
 tool here, `git ls-files | grep <tool>` in each mounted repo, then `cmp` each hit

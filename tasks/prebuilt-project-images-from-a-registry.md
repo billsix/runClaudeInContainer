@@ -211,9 +211,9 @@ otherwise. Nothing here has been tried.
 The request says a `Dockerfile` change gets a new last component, "the z in (x.y.z)".
 
 - **3a. The project's own version.** An input change forces a patch release of the
-  project. For a published library (geometricalgebra is `gacalc` on PyPI, 0.1.1) that
-  means PyPI releases whose only change is the development image, or tags that are not
-  PyPI releases.
+  project. For a published library (geometricalgebra is `gacalc` on PyPI) that means
+  PyPI releases whose only change is the development image, or tags that are not PyPI
+  releases.
 - **3b. A separate image version**, e.g. tags `image-v1.0.3`, independent of the
   package's version. A project release tag does not rebuild the image unless the inputs
   changed. Cost: two version lines per project.
