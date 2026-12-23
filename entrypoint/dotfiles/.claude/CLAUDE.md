@@ -830,6 +830,16 @@ moves to a reference doc, **linked** from the README. Trim, don't delete: a cave
 actually matters stays inline as a one-line `>`-note, its explanation in the reference
 doc. Worked example: `~/.claude/reference/communication-conventions.md`.
 
+## A Sphinx page includes code by a named region, never by line number
+
+Mark the code in its source file with `doc-region-begin NAME` / `doc-region-end NAME`
+comments and include it with `:start-after: doc-region-begin NAME` and
+`:end-before: doc-region-end NAME`. Never `:lines:`, `:start-at:` or `:end-at:`: they
+show the wrong lines after the next edit, and Sphinx does not say so. Each name is
+unique in its file and none begins another. `check_sphinx_regions.py` checks it; vendor
+it into the project's `tools/` (William Emerison Six <billsix@gmail.com>, 2026-12-23).
+Detail: `~/.claude/reference/sphinx-book-conventions.md`.
+
 ## The diversion trail — a rabbit-hole depth gauge, read bottom-up
 
 A **global (cross-repo)** breadcrumb trail of diversions at `~/.claude/stack.md`
@@ -1260,9 +1270,10 @@ single-CLAUDE.md rationale into the per-topic docs below):
   task docs and stops): the repo checks that come first (upstream merges, consumers,
   generators, mirrors, unbuilt code, what must not change), the policy questions, and
   the per-language rename and proof mechanics.
-- **`~/.claude/reference/sphinx-book-conventions.md`** — read when setting up or
-  debugging a Sphinx book's autodoc rendering / lualatex PDF (autodoc typehints,
-  `api.rst` coverage, missing-glyph font fallbacks, reading real build warnings).
+- **`~/.claude/reference/sphinx-book-conventions.md`** — read when including code in a
+  Sphinx page (named regions and their checker), or when setting up or debugging a
+  Sphinx book's autodoc rendering / lualatex PDF (autodoc typehints, `api.rst` coverage,
+  missing-glyph font fallbacks, reading real build warnings).
 - **`~/.claude/reference/emacs-container-contract.md`** — read **before** creating or
   changing a project's vendored `.emacs.d` (or conforming a new project): the `init.el`
   order and LSP-root pin, the byte-identical `helm.el`/`preferences.el`, the
