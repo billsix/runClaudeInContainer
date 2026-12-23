@@ -1,100 +1,65 @@
 # Mount only the display and sound sockets, not all of `$XDG_RUNTIME_DIR`
 
-**Status:** proposed; approach approved by William Emerison Six <billsix@gmail.com>
-(2026-12-23), work not started
+**Completed:** 2026-12-23, on branch `mount-only-the-display-and-sound-sockets` in each
+repository
 
-**Priority:** 1
+**Created:** 2026-12-23 (approach approved by William Emerison Six <billsix@gmail.com>)
 
-**Difficulty:** 4
+`make shell` mounted the host's whole `$XDG_RUNTIME_DIR` for Wayland and sound. That
+directory also holds the ssh and gpg agents' sockets, which must never enter a container
+(`tasks/archive/2026/12/14/no-push-credentials-in-containers.md`,
+`tasks/archive/2026/12/14/no-signing-keys-in-containers.md`; the reasons are in
+`tasks/reference/git-workflow-conventions.md`, "Pushing is mine"). The December 14 audit
+searched for agent sockets by name, so it missed a mount of the directory that contains
+them.
 
-**Created:** 2026-12-23
+## What was done
 
-**Spans:** this repo first; then the projects under "Fan-out". The rule's text is
-mirrored in github.com/billsix/runCrushInContainer.
+- **Here:** the sandbox has a runtime directory of its own (`/run/user/0`, a tmpfs), and
+  gets the Wayland, PulseAudio and PipeWire sockets one by one, each only if it exists.
+  The nested podman uses that directory, so `NESTED_PODMAN_RUNTIME_TMPFS` is gone. The
+  `Makefile` refuses extra mounts of the host's directory or of `gcr/ssh`, and
+  `entrypoint/shell.sh` refuses to start if an agent's socket is in the container's
+  directory.
+- **runCrushInContainer:** the same refusals and the same rule; its client never mounted
+  the directory. **dotfiles:** the display item of the project template.
+- **The rule and the block to copy:**
+  `tasks/reference/shell-exec-and-container-template.md`, "Display and sound sockets".
+- **The 18 projects that had the mount** (20 Makefiles), each with its own archived
+  task: apue, CodeTheClassics, Craft, duckgamevst, geometricalgebra, gltron,
+  graphicalcontainer, hanoi, McNopperOpenGL, multivariate-math, OpenGLSuperBibleV4Code,
+  openglredbook4.5, Programming3DComputerGraphics, programmingFromTheGroundUp, sb7code,
+  smalltalk, smc, spimulator (`pgu/Makefile`). hanoi's record is
+  `tasks/egui-does-not-open-on-wsl.md` there, open until it is tried on WSL. Only the
+  programs that play sound get the sound sockets: CodeTheClassics, duckgamevst, gltron
+  and smc. imps' gzdoom and mineclonia already mounted the socket by name.
+- A script, `tasks/adhoc/mount-only-the-display-and-sound-sockets/convert_makefile.py`
+  (in the history), converted all but duckgamevst's.
 
-## BLUF
+## Decisions
 
-`make shell` mounts the host's whole `$XDG_RUNTIME_DIR` into the sandbox, for Wayland
-and sound. That directory also holds the ssh and gpg agents' sockets, which must never
-enter a container. Done means the sandbox gets only the Wayland, PulseAudio and PipeWire
-sockets, a guard refuses to start if an agent socket is visible, graphical programs and
-nested podman still work, and the same change has a task in each project that has the
-mount.
+- **Settings that force Wayland go with the socket.** `XDG_SESSION_TYPE=wayland` and
+  `PYOPENGL_PLATFORM=egl` were always set; without a Wayland socket they break X11, so
+  they are now passed only when the socket exists.
+- **`realpath` on the socket** follows WSL's link into `/mnt/wslg`, and is empty when
+  nothing is there.
+- **`test -S`, not `find -type s`, in the guard:** `find` does not see a socket that is
+  mounted by itself.
+- The session D-Bus no longer comes in. Through it a process could probably have started
+  programs on the host.
 
-## Why
+## Checks
 
-The rule, and where it was decided:
+- `make -n shell` with a socket, without one, with an empty `XDG_RUNTIME_DIR` and with a
+  WSL-style link; the refusals, each tried.
+- A sandbox launched inside this one: the three sockets connect, no agent's socket is
+  there, and the nested podman runs and builds an image on native overlay.
+- In 12 projects, a container connected to each mounted socket and had no agent's
+  socket; in apue the socket was there. GLFW chose Wayland with the socket and X11
+  without it. hanoi's egui opened on X11 with a link that led nowhere.
+- Only `make -n` in graphicalcontainer, McNopperOpenGL, multivariate-math,
+  openglredbook4.5 and sb7code: no image of theirs was at hand.
 
-- `tasks/archive/2026/12/14/no-push-credentials-in-containers.md`: no ssh-agent socket
-  enters a container, gpg-agent's SSH socket included, because the maintainer does the
-  pushing. That audit searched the tracked files for agent sockets by name, so it missed
-  a mount of the directory that contains them.
-- `tasks/archive/2026/12/14/no-signing-keys-in-containers.md`: no gpg-agent socket
-  either, because a signature means that the maintainer made the commit.
-- `tasks/reference/git-workflow-conventions.md`, "Pushing is mine: no push credential
-  ever enters a container": the reasons. A forwarded agent lets every process in the
-  container sign with the maintainer's key.
-
-## Context (read first)
-
-- `Makefile`, `WAYLAND_FLAGS_FOR_CONTAINER`:
-  `-v "${XDG_RUNTIME_DIR}:${XDG_RUNTIME_DIR}"`.
-- **Seen in a running sandbox, 2026-12-23** (listed only; nothing connected to them):
-  `gcr/ssh`, `gnupg/S.gpg-agent.ssh` and `gnupg/S.gpg-agent` under `/run/user/1000`.
-  Whether the agents hold unlocked keys was not tested.
-- **The guards miss it.** `NO_PUSH_CREDENTIALS` and `NO_SIGNING_KEYS` in the `Makefile`
-  look only at `EXTRA_PODMAN_FLAGS` and `EXTRA_MOUNTS`; `entrypoint/shell.sh` looks at
-  `SSH_AUTH_SOCK`, `~/.ssh` and `~/.gnupg`.
-- **Other sockets come in too,** the session D-Bus (`bus`) and systemd's user directory
-  among them. Through those a process can probably start programs on the host. Not
-  tested, but it is a second reason to mount sockets one by one.
-- **runCrushInContainer** does not mount the directory: its client passes no display.
-- **A working example:** github.com/billsix/spimulator `Makefile`, `WAYLAND_SOCKET` and
-  `GUI_DISPLAY_FLAGS`, mounts the Wayland socket alone. `realpath` also follows WSL's
-  link into `/mnt/wslg`, and gives nothing when there is no socket, so programs use X11.
-
-## Plan
-
-1. `Makefile`: give the container a runtime directory of its own (a tmpfs, mode 0700),
-   and mount into it only the sockets that exist: `$WAYLAND_DISPLAY`, `pulse/native` and
-   `pipewire-0`. Set `WAYLAND_DISPLAY` only when its socket is there.
-2. **Nested podman uses that directory.** Remove `NESTED_PODMAN_RUNTIME_TMPFS`, which
-   hides the host's `libpod/` and is not needed once the host's directory is gone, and
-   update its row in `tasks/reference/nested-podman-design.md`.
-3. Guard: `entrypoint/shell.sh` refuses to start when an ssh-agent or gpg-agent socket
-   is visible in the runtime directory, as it does for `SSH_AUTH_SOCK`. Do this after
-   step 1, or the sandbox will not start.
-4. Add "nor the whole of `$XDG_RUNTIME_DIR`" to the rule, in
-   `entrypoint/dotfiles/.claude/CLAUDE.md`,
-   `tasks/reference/git-workflow-conventions.md` and their runCrushInContainer mirrors.
-   Correct `tasks/reference/claude-config-layering.md`, "What is never mounted", which
-   says that no mount carries a push credential.
-5. Update the display-flags item in the personal template (github.com/billsix/dotfiles
-   `.ai-coding-conventions.personal.template.md`).
-6. Add the per-project tasks below.
-
-## Verify
-
-- In a new sandbox, `find "$XDG_RUNTIME_DIR" -type s` lists only the mounted sockets.
-- `make -n shell` with and without `WAYLAND_DISPLAY`, and with a link for the socket.
-- `make shell NESTED_PODMAN=1`, then `podman build` and `podman run` inside it.
-- [HOST], by the maintainer: a Wayland program, an X11 program and a sound from the
-  sandbox. An agent cannot relaunch its own sandbox, so this needs a new session.
-
-## Fan-out
-
-These 18 mount the whole directory in the same way (searched 2026-12-23). An agent that
-runs a project's container from inside the sandbox is covered by step 1; the maintainer
-running one on the host is not.
-
-apue, CodeTheClassics, Craft, duckgamevst, geometricalgebra, gltron, graphicalcontainer,
-hanoi (three Makefiles), McNopperOpenGL, multivariate-math, OpenGLSuperBibleV4Code,
-openglredbook4.5, Programming3DComputerGraphics, programmingFromTheGroundUp, sb7code,
-smalltalk, smc, spimulator (`pgu/Makefile`).
-
-- hanoi has its task already, `tasks/egui-does-not-open-on-wsl.md`: the same change also
-  fixes Wayland on WSL.
-- imps' gzdoom and mineclonia mount only the socket, by name. They need no change for
-  this rule.
-- Create the others once steps 1 to 3 work here, so that each task can point to a tested
-  pattern.
+**Not checked:** a Wayland program, an X11 program and a sound from a relaunched sandbox
+on a real desktop. An agent cannot relaunch its own sandbox, so a sandbox started before
+this change still has the whole directory.
