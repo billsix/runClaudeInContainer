@@ -26,51 +26,6 @@ DOCKERFILE_NAME: re.Pattern[str] = re.compile(r"(^|/)(Dockerfile|Containerfile)[
 OUTSIDE_USERS: tuple[str, ...] = ("Makefile", "*.sh", "*.yml", "*.yaml", "*.mk")
 
 
-def joined_instructions(text: str) -> list[str]:
-    """Return the Dockerfile's instructions with continuations joined and comments dropped."""
-    lines: list[str] = [
-        line for line in text.splitlines() if not line.lstrip().startswith("#")
-    ]
-    # Join continued lines: a backslash at a line's end and its newline become a space.
-    return re.sub(r"\\\n", " ", "\n".join(lines)).splitlines()
-
-
-def tracked(repo: pathlib.Path, *patterns: str) -> list[str]:
-    """List the repo's git-tracked files, optionally limited to pathspecs."""
-    result: subprocess.CompletedProcess[str] = subprocess.run(
-        ["git", "-C", str(repo), "ls-files", "--", *patterns],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    return result.stdout.splitlines()
-
-
-def committed(repo: pathlib.Path, path: str) -> str:
-    """Return a tracked file's content as of HEAD."""
-    result: subprocess.CompletedProcess[str] = subprocess.run(
-        ["git", "-C", str(repo), "show", f"HEAD:{path}"],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    return result.stdout
-
-
-def named_outside(repo: pathlib.Path, dockerfile: str, needle: str) -> bool:
-    """Say whether a tracked build or script file other than the Dockerfile names the path."""
-    result: subprocess.CompletedProcess[str] = subprocess.run(
-        ["git", "-C", str(repo), "grep", "-l", "-F", needle, "--", *OUTSIDE_USERS],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    return any(
-        hit != dockerfile and not hit.startswith("tasks/")
-        for hit in result.stdout.splitlines()
-    )
-
-
 def classify(
     repo: pathlib.Path,
     dockerfile: str,
@@ -79,6 +34,20 @@ def classify(
     runs: str,
 ) -> str:
     """Classify one copied file by where its in-image path is named."""
+
+    def named_outside(repo: pathlib.Path, dockerfile: str, needle: str) -> bool:
+        """Say whether a tracked build or script file other than the Dockerfile names the path."""
+        result: subprocess.CompletedProcess[str] = subprocess.run(
+            ["git", "-C", str(repo), "grep", "-l", "-F", needle, "--", *OUTSIDE_USERS],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        return any(
+            hit != dockerfile and not hit.startswith("tasks/")
+            for hit in result.stdout.splitlines()
+        )
+
     context: pathlib.Path = (repo / dockerfile).parent
     if (context / source).is_dir() or source.endswith("/") or source == ".":
         return "directory"
@@ -88,8 +57,8 @@ def classify(
         "." not in target.rsplit("/", 1)[-1] and not target.endswith("/" + name)
     )
     in_image: str = target.rstrip("/") + "/" + name if into_directory else target
-    in_run: bool = in_image in runs
-    match (in_run, named_outside(repo, dockerfile, in_image)):
+    # Whether a RUN names the in-image path, and whether a file outside the Dockerfile does.
+    match (in_image in runs, named_outside(repo, dockerfile, in_image)):
         case (True, False):
             return "build-only"
         case (True, True):
@@ -100,6 +69,35 @@ def classify(
 
 def survey(repo: pathlib.Path) -> list[str]:
     """Return one tab-separated row per copied file in the repo's Dockerfiles."""
+
+    def committed(repo: pathlib.Path, path: str) -> str:
+        """Return a tracked file's content as of HEAD."""
+        result: subprocess.CompletedProcess[str] = subprocess.run(
+            ["git", "-C", str(repo), "show", f"HEAD:{path}"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        return result.stdout
+
+    def tracked(repo: pathlib.Path, *patterns: str) -> list[str]:
+        """List the repo's git-tracked files, optionally limited to pathspecs."""
+        result: subprocess.CompletedProcess[str] = subprocess.run(
+            ["git", "-C", str(repo), "ls-files", "--", *patterns],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        return result.stdout.splitlines()
+
+    def joined_instructions(text: str) -> list[str]:
+        """Return the Dockerfile's instructions with continuations joined and comments dropped."""
+        lines: list[str] = [
+            line for line in text.splitlines() if not line.lstrip().startswith("#")
+        ]
+        # Join continued lines: a backslash at a line's end and its newline become a space.
+        return re.sub(r"\\\n", " ", "\n".join(lines)).splitlines()
+
     rows: list[str] = []
     for dockerfile in filter(DOCKERFILE_NAME.search, tracked(repo)):
         instructions: list[str] = joined_instructions(committed(repo, dockerfile))

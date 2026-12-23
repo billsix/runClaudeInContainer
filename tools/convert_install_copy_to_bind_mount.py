@@ -66,8 +66,7 @@ def is_install_copy(group: list[str]) -> bool:
     >>> is_install_copy(["COPY entrypoint/03-install-repo.sh /usr/local/bin/other.sh\\n"])
     False
     """
-    text: str = " ".join(line.rstrip("\\\n ") for line in group)
-    words: list[str] = text.split()
+    words: list[str] = " ".join(line.rstrip("\\\n ") for line in group).split()
     return (
         bool(COPY_START.match(group[0]))
         and (
@@ -103,11 +102,11 @@ def with_mounts(group: list[str]) -> list[str]:
         f"--mount=type=bind,source=entrypoint/{name},target=/usr/local/bin/{name} \\\n"
         for name in scripts
     ]
-    rest: str = group[0][len("RUN") :].lstrip()
     return [
         "RUN " + mounts[0],
         *("    " + mount for mount in mounts[1:]),
-        "    " + rest,
+        # What followed RUN on its own line.
+        "    " + group[0][len("RUN") :].lstrip(),
         *group[1:],
     ]
 
