@@ -1,15 +1,17 @@
 # Named Sphinx regions: which projects need converting
 
-**Status:** in progress **Priority:** 2 **Difficulty:** 2
+**Done 2026-12-23.** Every mounted repository was searched for `literalinclude` and for
+LaTeX's line-range equivalents. One project selected code by position; it has its task.
 
-## BLUF
+| Project | Includes | Finding |
+| -- | -- | -- |
+| github.com/billsix/spimulator (`pgu/docs`) | 93 | 68 by position: converted in its task `sphinx-named-regions` |
+| github.com/billsix/Programming3DComputerGraphics | 185 | named already; the source of the pattern; keeps its own checker |
+| github.com/billsix/imps | 43 | named already; the files are upstream code fetched at build time |
+| github.com/billsix/programmingFromTheGroundUp | 28 | whole files only |
+| github.com/billsix/geometricalgebra | 0 | its generator writes the regions the graphics book shows; keeps its own checker |
 
-Find every project whose Sphinx pages include code by position, and give each one a task
-to convert it to named regions (`tasks/reference/sphinx-book-conventions.md`, "Include
-code by a named region, never by line number"). Asked for by William Emerison Six
-<billsix@gmail.com>, 2026-12-23.
-
-## Plan
-
-1. In each repository, list the `literalinclude` directives and how each selects.
-2. Write a task in each that selects by position, and do it.
+No other repository of the maintainer's includes code in a Sphinx page. In imps one name
+begins another (`vk_apply`, `vk_apply_renderpass` in the gzdoom book), which works today
+only because the shorter one comes first in the file; it was left alone, since the
+markers are in a patch to upstream code.
