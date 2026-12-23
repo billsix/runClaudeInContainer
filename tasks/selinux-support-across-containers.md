@@ -4,7 +4,8 @@
 maintainer to run it on the enforcing host
 
 **Blocked on:** `[HOST]` from this repo's root: `bash tools/check_build_bind_mount.sh`,
-then `sudo bash tools/check_build_bind_mount.sh docker`
+then `sudo bash tools/check_build_bind_mount.sh docker`. The maintainer will run them
+later (2026-12-23); the per-project tasks wait until then.
 
 **Priority:** 3
 
