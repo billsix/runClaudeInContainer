@@ -1,6 +1,6 @@
 # Move checkable coding-standard rules from prose into Python checkers
 
-**Status:** proposed — needs go-ahead (and answers to the Open questions)
+**Status:** proposed — needs go-ahead
 
 **Priority:** 3
 
@@ -60,7 +60,7 @@ which would run these tools.
   by a tool we write, or judgment. Keep the table in a reference doc.
 - [ ] **3. Rank** the checkable ones by how often the rule is broken in the maintainer's
   repos and how few false reports a check would give. Prefer turning on an existing
-  linter rule to writing a tool. Bring the ranked list to the maintainer.
+  linter rule to writing a tool. **Stop and bring the ranked list to the maintainer.**
 - [ ] **4. Build** the chosen ones, one per commit: C and C++ on clang's AST, Python on
   `ast`, other languages on their own parser or tree-sitter. Each has doctests, exits 2
   when it matches no file or cannot run, takes an in-code opt-out with a reason, and
@@ -79,7 +79,11 @@ hides an earlier failure; any language, a conditional chain with no final `else`
 Each checker runs on at least two real repos, and its reports are read by hand to count
 the false ones. The counts go in this task.
 
+## Decisions
+
+- Stop once after the inventory, with the ranked list; the maintainer chooses which
+  checkers to build (William Emerison Six <billsix@gmail.com>, 2026-12-22).
+
 ## Open questions
 
-1. After the inventory, should I stop for you to choose which checkers to build, or
-   build the top ones at my discretion? Recommendation: stop once, with the ranked list.
+None.
