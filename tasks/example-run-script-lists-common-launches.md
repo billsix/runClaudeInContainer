@@ -1,6 +1,6 @@
 # exampleRunClaude.sh: a commented-out line for every common way to launch
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2026-12-23)
 
 **Priority:** 3
 
@@ -73,6 +73,6 @@ Checked against the `Makefile` on 2026-12-23. Each becomes one complete line.
 4. Update `README.md` ("Mounting extra directories" and the RAM-store paragraph), which
    describe the script.
 
-## Open questions
+## Answers (William Emerison Six <billsix@gmail.com>, 2026-12-23)
 
-None.
+No questions were open.

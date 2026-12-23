@@ -1,6 +1,6 @@
 # Share hanoi's Dear ImGui and WebAssembly guide with every project
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2026-12-23)
 
 **Priority:** 5
 
@@ -61,9 +61,9 @@ The hanoi document was written before the port and disagrees with the code that 
    OpenGL 3, the SDK behind `USE_WASM`, the target names) and a link to the shared
    document. The always-loaded personal file needs nothing.
 
-## Open questions
+## Answers (William Emerison Six <billsix@gmail.com>, 2026-12-23)
 
-1. Is that the right split: the guide in the two sandbox repositories, and only your
-   choices, in one line, in the dotfiles template? Recommended: yes; the guide is useful
-   to anyone, and the template is read only when a project's container files are being
-   changed.
+1. The guide goes in the two sandbox repositories; the maintainer's choices go in one
+   line of the dotfiles template.
+2. The tracked template in github.com/billsix/dotfiles is the one to update. The
+   maintainer syncs the host's copy.
