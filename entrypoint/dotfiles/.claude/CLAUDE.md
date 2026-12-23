@@ -1346,6 +1346,10 @@ single-CLAUDE.md rationale into the per-topic docs below):
 - **`~/.claude/reference/print-debugging.md`** — read **before** hand-instrumenting a
   bug with print/trace statements in an unfamiliar language (also holds the
   instrumentation-driven method).
+- **`~/.claude/reference/debuggers-in-containers.md`** — read when gdb or lldb does not
+  stop, step or start in a project's container, or when a project ships a debugger: the
+  three faults to rule out before blaming address randomization, and the setting that
+  goes with the run flags.
 - **`~/.claude/reference/claude-config-layering.md`** — read when reasoning about or
   changing how `~/.claude`, auth/login, sessions, or the mounts are assembled.
 - **`~/.claude/reference/bluf-bottom-line-up-front.md`** — read when writing a task's
