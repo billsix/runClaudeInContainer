@@ -291,11 +291,7 @@ podman images --format '{{.Repository}}:{{.Tag}} R/O {{.ReadOnly}}'
 > `tasks/reference/nested-run-and-gates.md` ("Storage speed").
 
 > **Note:** you must launch with `NESTED_PODMAN=1`. A plain `make shell` won't have
-> `/dev/fuse` or the capabilities, and `podman run` will fail. The `NESTED_PODMAN=1`
-> flag set is also what shadows the host's bind-mounted `$XDG_RUNTIME_DIR/libpod`;
-> without that shadow the inner podman fails with
-> `cannot re-exec process to join the existing user namespace` because it finds the host
-> podman's stale `pause.pid`.
+> `/dev/fuse` or the capabilities, and `podman run` will fail.
 
 ## Layout
 

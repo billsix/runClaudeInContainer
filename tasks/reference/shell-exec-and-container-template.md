@@ -144,6 +144,36 @@ beside it; its top-level `Dockerfile`/`Makefile`/`entrypoint/` are the reference
   (`~/.ai-coding-conventions.personal.md`), alongside the `shell-exec` half — update it
   there too.
 
+## Display and sound sockets
+
+A project whose programs open windows or play sound gets the host's sockets **one by
+one**, in a runtime directory of the container's own. **Never mount the host's whole
+`$XDG_RUNTIME_DIR`:** it also holds the ssh and gpg agents' sockets, which must not
+enter a container (`tasks/reference/git-workflow-conventions.md`, "Pushing is mine").
+
+```make
+# The host's Wayland, PulseAudio and PipeWire sockets, one by one, in a runtime directory of
+# the container's own.  Never the host's whole XDG_RUNTIME_DIR: it also holds the ssh and gpg
+# agents' sockets.  realpath follows WSL's links into /mnt/wslg, and is empty for a socket
+# that is not there; without a Wayland socket, programs use X11.
+CONTAINER_RUNTIME_DIR := /run/user/0
+host_socket = $(if $(and $(XDG_RUNTIME_DIR),$(1)),$(realpath $(XDG_RUNTIME_DIR)/$(1)))
+WAYLAND_SOCKET := $(call host_socket,$(WAYLAND_DISPLAY))
+PULSE_SOCKET := $(call host_socket,pulse/native)
+PIPEWIRE_SOCKET := $(call host_socket,pipewire-0)
+WAYLAND_FLAGS_FOR_CONTAINER = -e XDG_RUNTIME_DIR=$(CONTAINER_RUNTIME_DIR) \
+	--tmpfs $(CONTAINER_RUNTIME_DIR):rw,mode=0700 \
+	$(if $(WAYLAND_SOCKET),-e WAYLAND_DISPLAY=wayland-0 -v $(WAYLAND_SOCKET):$(CONTAINER_RUNTIME_DIR)/wayland-0) \
+	$(if $(PULSE_SOCKET),-v $(PULSE_SOCKET):$(CONTAINER_RUNTIME_DIR)/pulse/native) \
+	$(if $(PIPEWIRE_SOCKET),-v $(PIPEWIRE_SOCKET):$(CONTAINER_RUNTIME_DIR)/pipewire-0)
+```
+
+- **No `:Z` or `:z` on a socket:** it would relabel the host's own socket.
+- **`WAYLAND_DISPLAY` is set only when its socket is there.** Some toolkits (winit,
+  under egui) do not try X11 after a failed Wayland connection.
+- **To look for sockets in the container, use `test -S`.** `find -type s` misses one
+  that is mounted by itself: it reports the file underneath.
+
 ## Published ports: loopback only
 
 The rule is the contract's (github.com/billsix/dotfiles

@@ -134,12 +134,12 @@ vendor's. `entrypoint/shell.sh` warns when the store is mounted but unused. Deta
 `tasks/reference/nested-podman-design.md` ("Which storage config the nested podman
 reads").
 
-### (c) A tmpfs over the host runtime dir's `libpod` state
+### (c) The container's own runtime directory
 
-`NESTED_PODMAN_RUNTIME_TMPFS` shadows `$XDG_RUNTIME_DIR/libpod` with an empty tmpfs so
-the inner podman doesn't trip over the *host* podman's leftover runtime state (a host
-PID in `libpod/tmp/pause.pid` would cause "cannot re-exec process to join the existing
-user namespace"). This is runtime state, not image storage.
+`$XDG_RUNTIME_DIR` is a tmpfs, `/run/user/0`, so the inner podman's runtime state is its
+own and is gone at exit. With the host's directory it would find the *host* podman's
+leftover state (a host PID in `libpod/tmp/pause.pid`) and fail with "cannot re-exec
+process to join the existing user namespace". This is runtime state, not image storage.
 
 ## Disk-management cheat-sheet
 
