@@ -1,6 +1,6 @@
 # Make every container build and run on an SELinux-enforcing host
 
-**Status:** proposed — needs go-ahead (and an answer to the Open question)
+**Status:** proposed — needs go-ahead
 
 **Priority:** 3
 
@@ -75,11 +75,15 @@ yet proven**, since the sandbox cannot enforce SELinux.
 | Way out | podman | Docker | Note |
 | -- | -- | -- | -- |
 | `,z` on the `RUN --mount` | builds | **does not parse** | the whole Dockerfile fails under Docker |
+| **`z` passed as a build argument, for podman only (chosen)** | builds | parses; full build untested | one `ARG` per stage and one Makefile variable |
 | `--security-opt label=disable` on the `build` line of the Makefile | builds | builds | the Dockerfile stays as it is |
 | `COPY` instead of the mount | builds | builds | leaves the script in the image |
 | relabel the checkout on the host | expected to build | expected to build | must be repeated for new files |
 
-The first three rows were measured on 2026-11-26, but only on `container_file_t` files.
+The literal, `label=disable` and `COPY` rows were measured on the host on 2026-11-26,
+but only on `container_file_t` files; the chosen row was tested nested on 2026-12-23.
+The full comparison is in
+`tasks/reference/build-time-bind-mounts-for-install-scripts.md`, "SELinux".
 
 ### What the fleet does today (surveyed 2026-12-22)
 
@@ -112,13 +116,22 @@ The first three rows were measured on 2026-11-26, but only on `container_file_t`
 - [ ] Extend `tools/check_build_bind_mount.sh` to run every case on a file of type
   `unlabeled_t` as well (create the test directory on `/mnt/sda1`, or set the type with
   `chcon`), and to record the `ausearch -m avc` denial.
-- [ ] `[HOST]` The maintainer runs it with podman and with Docker. Expected: the plain
-  mount fails on `unlabeled_t`, and `,z` and `label=disable` pass under podman. Then
-  build runCrushInContainer's client image as the real case.
+- [ ] Add the build-argument form to that script, for both engines.
+- [ ] `[HOST]` The maintainer runs it with podman and with Docker. Expected on
+  `unlabeled_t`: the plain mount fails under podman, and the build argument with `,z`
+  passes; under Docker the empty argument builds to the end. **Look at the label after
+  the `z` build:** on 2026-11-26 podman left it as it was, so check that `z` really does
+  relabel an `unlabeled_t` file. If `z` does not cure the denial, stop and use the
+  fallback, `label=disable` on the build.
+- [ ] Do runCrushInContainer first, as the real case.
 - [ ] Read the primary documents: Containerfile(5), podman-build(1), podman-run(1),
   container_selinux(8), and Docker's Dockerfile reference for `RUN --mount`.
-- [ ] Apply the build-mount rule chosen in question 1 to the template, and correct
-  `build-time-bind-mounts-for-install-scripts.md`, which says no option is needed.
+- [ ] Roll out the chosen form: `ARG BIND_OPTS=""` in each stage, `${BIND_OPTS}` at the
+  end of each bind mount's `target=`, and `BUILD_MOUNT_FLAGS` in the Makefile. The exact
+  text and its pitfalls are in the reference doc. Convert with a script, and make
+  `tools/convert_install_copy_to_bind_mount.py` write the new form.
+- [ ] Update the template through the dotfiles task, and the "no relabel option"
+  comments in the Dockerfiles.
 - [ ] Decide the run-mount rule: `:Z`, `:z` or `label=disable`, per kind of mount. Test
   two containers of one project at once (`make shell` open while `make format` runs):
   each `:Z` relabels the repo for itself, which should lock the first one out.
@@ -139,8 +152,9 @@ mounts and wrote the per-project tasks. It never overwrites a task that exists.
 
 ## Verification
 
-The sandbox runs with `label=disable`, so **nothing here can be verified nested**. The
-deciding runs are `[HOST]`, with `getenforce` printing `Enforcing`.
+The sandbox does not enforce SELinux, so **no denial can be shown or cured nested**;
+only the syntax can be tested there. The deciding runs are `[HOST]`, with `getenforce`
+printing `Enforcing`.
 
 ## Decisions
 
@@ -150,10 +164,10 @@ deciding runs are `[HOST]`, with `getenforce` printing `Enforcing`.
   GitHub's runners build with Docker in geometricalgebra, towersofhanoi and spimulator,
   and every Makefile falls back to Docker when podman is missing.
 
-## Open question
+- **Podman gets `z` through a build argument that the Makefile sets; Docker gets
+  nothing** (William Emerison Six <billsix@gmail.com>, 2026-12-23). This was preferred
+  to `label=disable` on the build, which stays as the fallback.
 
-1. Which build-mount rule, once the host check confirms the cause: (a) put
-   `--security-opt label=disable` on the `build` line of each Makefile, or (b) put `,z`
-   in the Dockerfiles that only podman builds and use (a) elsewhere? Recommendation: (a)
-   everywhere. It is one rule, works with both engines, and leaves the Dockerfiles
-   alone. Its cost is that `RUN` steps are not confined by SELinux during the build.
+## Open questions
+
+None.

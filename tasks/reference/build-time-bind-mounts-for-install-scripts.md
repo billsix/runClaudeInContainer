@@ -10,10 +10,12 @@ Emerison Six <billsix@gmail.com>). The research task is
 
 **The `COPY` is not required: build-only scripts are bind-mounted.** A per-script bind
 mount does everything the `COPY` did for a build-only script and leaves nothing behind
-in the image. It works nested in the sandbox and on the SELinux-enforcing host with no
-relabel option. The Dockerfile contract (github.com/billsix/dotfiles
-`.ai-coding-conventions.personal.template.md`, "Dockerfile contract") states the rule;
-this repo's `Dockerfile`, github.com/billsix/runCrushInContainer `client/Dockerfile` and
+in the image. It works nested in the sandbox. On an SELinux-enforcing host it may need
+the `z` option, depending on the files' label: see "SELinux" below, which also holds the
+chosen way to pass it to podman only. The Dockerfile contract
+(github.com/billsix/dotfiles `.ai-coding-conventions.personal.template.md`, "Dockerfile
+contract") states the rule; this repo's `Dockerfile`,
+github.com/billsix/runCrushInContainer `client/Dockerfile` and
 github.com/billsix/geometricalgebra `Dockerfile` are converted; each other project has a
 `tasks/install-scripts-bind-mount-at-build.md`.
 
@@ -21,8 +23,8 @@ github.com/billsix/geometricalgebra `Dockerfile` are converted; each other proje
 GitHub Actions (geometricalgebra's `checks.yml` and `lean.yml`). Measured on the
 maintainer's host with Docker 29.9.3, SELinux enforcing: the plain mount builds, an
 unchanged script reuses its layer, and an edited script re-runs it. Docker **rejects**
-`z` and `Z` on the mount (`invalid field 'z' must be a key=value pair`), which is why
-the contract forbids a relabel option.
+`z` and `Z` on the mount (`invalid field 'z' must be a key=value pair`), so neither may
+be written into a Dockerfile literally.
 
 ## The shape
 
@@ -91,7 +93,76 @@ before the change; mdformat moved to a Fedora image of its own there (that repos
 - **Flag-gated scripts** run only when their flag is on; build with it on once, or the
   mount of a gated script is unverified.
 
-## SELinux — a plain mount passes on an enforcing host
+## SELinux: pass `z` to podman only, through a build argument
+
+**Chosen** (William Emerison Six <billsix@gmail.com>, 2026-12-23): the Makefile gives
+podman the `z` option through a build argument, and gives Docker nothing. Not rolled out
+yet; the work is `tasks/selinux-support-across-containers.md`.
+
+```dockerfile
+# After FROM, once in each build stage that has such a mount. Empty unless the Makefile
+# sets it: podman takes ",z" (the SELinux shared label), Docker rejects it.
+ARG BIND_OPTS=""
+RUN --mount=type=bind,source=entrypoint/a.sh,target=/usr/local/bin/a.sh${BIND_OPTS} \
+    /usr/local/bin/a.sh
+```
+
+```make
+ifneq ($(findstring podman,$(notdir $(CONTAINER_CMD))),)
+BUILD_MOUNT_FLAGS ?= --build-arg BIND_OPTS=,z
+endif
+
+image:
+	$(CONTAINER_CMD) build $(BUILD_MOUNT_FLAGS) -t $(CONTAINER_NAME) .
+```
+
+**Why it works.** podman expands the variable in the whole option string and then splits
+it at the commas, so `,z` becomes an option of its own. BuildKit, Docker's builder,
+splits at the commas first and then expands each value, so an empty variable at the end
+of `target=` leaves the plain path.
+
+**Rules that go with it:**
+
+- **The variable goes at the end of `target=`,** the last option, with no comma before
+  it.
+- **Write the `ARG` after `FROM`.** Placed above `FROM`, podman ignored it without an
+  error.
+- **Use `ifneq`, not `$(if ...)`, in the Makefile.** Make takes the comma in `,z` as an
+  argument separator, so the `$(if)` form passes an empty value to podman and a stray
+  `z` to Docker.
+- **Docker must not be given the value.** It would become part of the target path
+  (`/usr/local/bin/a.sh,z`).
+- The engine is recognised by its command name. Where `docker` is podman under another
+  name, pass `BUILD_MOUNT_FLAGS='--build-arg BIND_OPTS=,z'`.
+
+**Tested 2026-12-23, nested** (podman 6.2.1, BuildKit 0.35.2):
+
+| Form | podman | BuildKit |
+| -- | -- | -- |
+| variable, empty | builds | accepted; the step itself could not run nested |
+| variable, `,z` | builds | accepted, with the wrong target path |
+| literal `,z` | builds (measured 2026-11-26) | rejected: `invalid field 'z'` |
+
+Still to be shown on the enforcing host: that `z` cures the denial, and that Docker
+builds the variable form to the end.
+
+### The alternatives
+
+| Alternative | Why not |
+| -- | -- |
+| Literal `,z` in the Dockerfile | Docker cannot build it, and GitHub's runners use Docker. |
+| `--security-opt label=disable` on the Makefile's `build` line | Works with both engines and leaves the Dockerfile alone, but every `RUN` step loses its SELinux confinement. **The fallback if `z` does not cure the denial.** |
+| `COPY` the script | Both engines read it unconfined, but the script stays in the image and costs a layer. |
+| Relabel the checkout on the host (`chcon`, `restorecon`) | A manual step on every machine, repeated for new files. |
+| No option at all | Enough only when the files already have a type containers may read. |
+| A second Dockerfile for Docker | Two copies to keep the same. |
+
+### What was measured without the option, 2026-11-26
+
+**This covers relabelled files only.** Each test file had been given the type
+`container_file_t` by a `:Z` run. Files on the maintainer's data disk that no container
+has relabelled are `unlabeled_t`, which confined containers are normally refused; that
+is the likely reason runCrushInContainer needed `z`.
 
 The worry: every project Makefile mounts its repo with `:Z`, so after `make shell` or
 `make test` the repo's files carry one container's private MCS categories
@@ -117,15 +188,14 @@ The same script was then run with Docker 29.9.3 on that host (as root; the conte
 | unchanged script reuses the layer | PASS (sandbox) | PASS |
 | edited script re-runs the layer | PASS (sandbox) | PASS |
 
-So no relabel option is needed, and none may be used: `z`/`Z` are podman-only
-(Containerfile(5) lists them; Docker's Dockerfile reference lists only `target`,
-`source`, `from` and `rw` for a bind mount, and Docker refuses the others). Under podman
-the mount options also left the file's on-disk label as the `:Z` run had set it. Why the
-plain mount is readable was not investigated; podman builds through an overlay mounted
-over the build context (visible in its error messages as
-`buildah-context-…/overlay/…/merge`), which is the likely reason. The imps denial was
-not reproduced; its Dockerfile's context is an upstream checkout on a different
-filesystem path, so re-test there before converting it.
+So these files needed no relabel option. `z`/`Z` are podman-only (Containerfile(5) lists
+them; Docker's Dockerfile reference lists only `target`, `source`, `from` and `rw` for a
+bind mount, and Docker refuses the others). Under podman the mount options also left the
+file's on-disk label as the `:Z` run had set it. Why the plain mount is readable was not
+investigated; podman builds through an overlay mounted over the build context (visible
+in its error messages as `buildah-context-…/overlay/…/merge`), which is the likely
+reason. The imps denial was not reproduced; its Dockerfile's context is an upstream
+checkout on a different filesystem path, so re-test there before converting it.
 
 The check is `tools/check_build_bind_mount.sh` (`[HOST] bash check_build_bind_mount.sh`;
 pass `docker` as its argument to test Docker where installed). Its context lives under
