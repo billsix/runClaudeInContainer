@@ -45,8 +45,8 @@ Claude config", says which are vendored into projects):
 
 **Related tasks:** `tasks/tools-layout-commands-and-shared-sources.md` (where such tools
 should live; decide it before adding many), `tasks/nest-one-caller-tool-gaps.md`,
-`tasks/path-scoped-rules-for-coding-standards.md`, and `tasks/check-generated-code.md`,
-which would run these tools.
+`tasks/path-scoped-rules-for-coding-standards.md`, and
+`tasks/archive/2026/12/23/check-generated-code.md`, which would run these tools.
 
 ## Plan
 
