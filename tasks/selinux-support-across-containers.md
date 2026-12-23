@@ -1,6 +1,6 @@
 # Make every container build and run on an SELinux-enforcing host
 
-**Status:** proposed — needs go-ahead (and answers to the Open questions)
+**Status:** proposed — needs go-ahead (and an answer to the Open question)
 
 **Priority:** 3
 
@@ -44,6 +44,43 @@ be executed by following it.
    `tasks/reference/nested-run-and-gates.md`.
 4. `tools/check_build_bind_mount.sh` (`[HOST]`), the existing build-mount check.
 
+### Where `z` was needed, and the likely cause
+
+The maintainer needed it in runCrushInContainer (William Emerison Six
+<billsix@gmail.com>, 2026-12-22), on the `RUN` that mounts
+`entrypoint/00-install-minimal.sh`. That is the first bind mount in `client/Dockerfile`,
+so it is where a build would stop. The flag was never committed: no revision of any
+repo's Dockerfile has it.
+
+**Likely cause: the file's SELinux type, which the 2026-11-26 measurement never
+varied.** `/mnt/sda1` is a data disk whose root is `unlabeled_t`, and new files inherit
+that. A confined container is normally refused such files. Read on 2026-12-22 from each
+repo's Dockerfiles and `entrypoint/*.sh`:
+
+| Label | Repos |
+| -- | -- |
+| `unlabeled_t` | runCrushInContainer, epix-mirror, essentialsOfProgrammingLanguages2ndEdition, gltron, graphicalcontainer, methodfinder, openglredbook4.5, programmingFromTheGroundUp, sb7code, smalltalk, texExpToPng |
+| `container_file_t` | the other 17 surveyed |
+
+A `:z` or `:Z` run mount gives a repo the second type as a side effect.
+runCrushInContainer runs with `label=disable` and never relabels, so its files stay
+`unlabeled_t`. `tools/check_build_bind_mount.sh` relabels its test directory with `:Z`
+before every case, and geometricalgebra, the full build that passed, already had
+`container_file_t`. So "a plain mount passes" was shown only for relabelled files. This
+fits every observation except the imps denial, which was about categories; it is **not
+yet proven**, since the sandbox cannot enforce SELinux.
+
+### What each way out costs
+
+| Way out | podman | Docker | Note |
+| -- | -- | -- | -- |
+| `,z` on the `RUN --mount` | builds | **does not parse** | the whole Dockerfile fails under Docker |
+| `--security-opt label=disable` on the `build` line of the Makefile | builds | builds | the Dockerfile stays as it is |
+| `COPY` instead of the mount | builds | builds | leaves the script in the image |
+| relabel the checkout on the host | expected to build | expected to build | must be repeated for new files |
+
+The first three rows were measured on 2026-11-26, but only on `container_file_t` files.
+
 ### What the fleet does today (surveyed 2026-12-22)
 
 - No Dockerfile in any repo puts `z`, `Z` or `relabel` on a `RUN --mount`.
@@ -72,16 +109,16 @@ be executed by following it.
 
 ## Plan
 
-- [ ] `[HOST]` Reproduce a build-mount denial, starting from the imps case above (and
-  the maintainer's, question 1). Then add `z` and see whether it passes and whether the
-  label on disk changes. Record the podman, buildah and runtime versions, `ls -Z`, and
-  the `ausearch -m avc` denial.
+- [ ] Extend `tools/check_build_bind_mount.sh` to run every case on a file of type
+  `unlabeled_t` as well (create the test directory on `/mnt/sda1`, or set the type with
+  `chcon`), and to record the `ausearch -m avc` denial.
+- [ ] `[HOST]` The maintainer runs it with podman and with Docker. Expected: the plain
+  mount fails on `unlabeled_t`, and `,z` and `label=disable` pass under podman. Then
+  build runCrushInContainer's client image as the real case.
 - [ ] Read the primary documents: Containerfile(5), podman-build(1), podman-run(1),
   container_selinux(8), and Docker's Dockerfile reference for `RUN --mount`.
-- [ ] Decide the build-mount rule. If `z` is needed under podman, a Dockerfile that
-  Docker also builds (in CI) cannot carry it as written, so compare: a plain mount after
-  relabelling the context, a build argument in the mount options,
-  `--security-opt label=disable` on the build, and using podman in CI.
+- [ ] Apply the build-mount rule chosen in question 1 to the template, and correct
+  `build-time-bind-mounts-for-install-scripts.md`, which says no option is needed.
 - [ ] Decide the run-mount rule: `:Z`, `:z` or `label=disable`, per kind of mount. Test
   two containers of one project at once (`make shell` open while `make format` runs):
   each `:Z` relabels the repo for itself, which should lock the first one out.
@@ -92,8 +129,7 @@ be executed by following it.
   rule, the reason for each, and how to read a denial. Point to it from `CLAUDE.md`, the
   shared conventions and `build-time-bind-mounts-for-install-scripts.md`, and correct
   any of them it contradicts.
-- [ ] Extend `tools/check_build_bind_mount.sh` (or add a sibling) to test the run
-  mounts.
+- [ ] Add a check of the run mounts beside `tools/check_build_bind_mount.sh`.
 - [ ] Mirror to runCrushInContainer; update the template through the dotfiles task.
 - [ ] Update the per-project tasks if the rule differs from what they assume, then do
   them.
@@ -106,11 +142,18 @@ mounts and wrote the per-project tasks. It never overwrites a task that exists.
 The sandbox runs with `label=disable`, so **nothing here can be verified nested**. The
 deciding runs are `[HOST]`, with `getenforce` printing `Enforcing`.
 
-## Open questions
+## Decisions
 
-1. Where did you see `z` make a Dockerfile `RUN` mount work: which project, and what was
-   the error without it? Recommendation: name the project if you remember it; otherwise
-   the first step starts from the imps case.
-2. Must each Dockerfile keep building under Docker as well as podman? Recommendation:
-   yes for the repos whose GitHub Actions use Docker, which rules out a literal `,z`
-   there.
+- **Each Dockerfile keeps building under Docker as well as podman** (William Emerison
+  Six <billsix@gmail.com>, 2026-12-22). This does rule out a literal `,z` on a
+  `RUN --mount`: Docker stops with `invalid field 'z' must be a key=value pair`.
+  GitHub's runners build with Docker in geometricalgebra, towersofhanoi and spimulator,
+  and every Makefile falls back to Docker when podman is missing.
+
+## Open question
+
+1. Which build-mount rule, once the host check confirms the cause: (a) put
+   `--security-opt label=disable` on the `build` line of each Makefile, or (b) put `,z`
+   in the Dockerfiles that only podman builds and use (a) elsewhere? Recommendation: (a)
+   everywhere. It is one rule, works with both engines, and leaves the Dockerfiles
+   alone. Its cost is that `RUN` steps are not confined by SELinux during the build.
