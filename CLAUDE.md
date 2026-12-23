@@ -92,12 +92,17 @@ and `survey_names_and_scope.py` (lists leads for the naming and scope rules in R
 C++, C, Haskell, bash and JavaScript; the rules are each language standard's "Locals and
 helpers" section).
 
+Which other rules of the standards a program could check, ranked:
+`tasks/reference/coding-standard-checks/README.md`.
+
 **Where the vendored copies are (2026-11-16):**
 
 - `check_local_annotations.py`: github.com/billsix/modelviewprojection,
   github.com/billsix/methodfinder and github.com/billsix/spimulator `tools/`;
   github.com/billsix/impo `openstax/tooling/tools/`.
-- `c_dispatch_check.py` and `c_designated_init_check.py`: spimulator `tools/`.
+- `c_dispatch_check.py`: spimulator `tools/`.
+- `c_designated_init_check.py`: spimulator and github.com/billsix/gltron-mirror
+  `tools/`.
 - `update_dep_common.sh`: github.com/billsix/Craft `tools/`.
 - `ci_local.py` (2026-12-01): github.com/billsix/geometricalgebra,
   github.com/billsix/Programming3DComputerGraphics, github.com/billsix/towersofhanoi

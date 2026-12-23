@@ -137,7 +137,10 @@ I've given that go-ahead, use this two-phase rhythm:
   verified, collapse the quick-saves into a clean **one-commit-per-task** history, each
   with a good written message, folding the noisy `tasks: log/mark/scope …` tracking
   commits into the work commit they belong to. Leave genuinely single-purpose commits
-  alone; only squash the multi-part runs.
+  alone; only squash the multi-part runs. **Keep a one-shot script's raw output in its
+  own commit**, apart from the corrections that follow it: folded together, the commit
+  no longer shows what the script did (`tasks/reference/codegen-conventions.md`, "After
+  a script writes code").
 
 Mechanics — the container has **no interactive editor, so a literal `git rebase -i`
 won't run**; do the equivalent non-interactively:

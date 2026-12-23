@@ -707,6 +707,14 @@ scripts follow theirs (the docs in "Reference docs" below; shell:
 `shell-and-gate-scripts.md`). (Incident 2026-11-11: two spimulator `tasks/adhoc/` scans
 written without opening the Python standard, so most bindings were unannotated.)
 
+**The code a script WRITES is held to the standard too.** After a codemod, a port or a
+generator writes code, check the result against that language's standard (its checkers
+first, then read a sample of each kind of construct) and apply the corrections; they may
+be later commits. One-shot script: commit its output as it came, then correct it. A
+generator that runs again: correct the generator and regenerate. (William Emerison Six
+<billsix@gmail.com>, 2026-12-22.) Detail: `~/.claude/reference/codegen-conventions.md`,
+"After a script writes code".
+
 **Bulk op (find-many → fix-each)? Discover with a shell tool, don't tree-walk in
 Python** — one `rg -n` / `git grep -n` returns just the matches instead of the model
 reading every file front-to-back. Log them to `tasks/adhoc/<slug>/data/` (a committed
@@ -1112,8 +1120,9 @@ between raw strings and hand-built nodes. Define "same output" as **equivalence*
 (structural `ast.dump` + behavioural test parity), not byte-identity; build a **parity
 harness first**, convert one emitter at a time; guard **run-to-run determinism** as a
 gate. **Never hand-edit a generated file** — change its template/list/generator and
-regenerate; the project `CLAUDE.md` records the output → source mapping. Full lessons +
-the gacalc A/B/C study: `~/.claude/reference/codegen-conventions.md`.
+regenerate; the project `CLAUDE.md` records the output → source mapping. **Check what it
+wrote against the language's standard** (see "Ad-hoc scripts"). Full lessons + the
+gacalc A/B/C study: `~/.claude/reference/codegen-conventions.md`.
 
 ## Token & context economy — spend tokens like they cost money
 
@@ -1337,6 +1346,10 @@ single-CLAUDE.md rationale into the per-topic docs below):
 - **`~/.claude/reference/print-debugging.md`** — read **before** hand-instrumenting a
   bug with print/trace statements in an unfamiliar language (also holds the
   instrumentation-driven method).
+- **`~/.claude/reference/debuggers-in-containers.md`** — read when gdb or lldb does not
+  stop, step or start in a project's container, or when a project ships a debugger: the
+  three faults to rule out before blaming address randomization, and the setting that
+  goes with the run flags.
 - **`~/.claude/reference/claude-config-layering.md`** — read when reasoning about or
   changing how `~/.claude`, auth/login, sessions, or the mounts are assembled.
 - **`~/.claude/reference/bluf-bottom-line-up-front.md`** — read when writing a task's
