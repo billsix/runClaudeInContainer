@@ -1,6 +1,7 @@
 # Move checkable coding-standard rules from prose into Python checkers
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress; steps 1 to 3 done, waiting for the maintainer to choose which
+checkers to build (Open questions)
 
 **Priority:** 3
 
@@ -27,9 +28,8 @@ initializers in github.com/billsix/gltron without field names, and asked for a P
 tool using clang to find them. `tasks/reference/c_designated_init_check.py` does that:
 it reads clang's JSON AST, is mirrored in runCrushInContainer, and backs the rule in
 `tasks/reference/c-coding-standard.md`, "Structs, constants, and the preprocessor".
-gltron had never been checked with it. A run on 2026-12-22 found 447 rows there, which
-gltron's `tasks/use-designated-initializers.md` fixes. So there is no separate task to
-create it; its known gaps are step 1 below.
+gltron's 447 sites were fixed on 2026-12-23 (gltron
+`tasks/archive/2026/12/23/use-designated-initializers.md`).
 
 **The other checkers that exist** (in `tasks/reference/`; `CLAUDE.md`, "The layered
 Claude config", says which are vendored into projects):
@@ -50,17 +50,14 @@ should live; decide it before adding many), `tasks/nest-one-caller-tool-gaps.md`
 
 ## Plan
 
-- [ ] **1. Close the designated-initializer checker's gaps.** It misses positional
-  initializers that come from a macro (`tasks/review/2026/11/15/repo-review.md`, the
-  finding on `#define PINIT {1,2}`). On gltron it also printed two rows for one
-  `{{0, 0, 1}}`: one for the union, one for its anonymous struct. Decide whether that is
-  one site.
-- [ ] **2. Inventory.** For each `tasks/reference/*-coding-standard.md`, list every rule
-  and classify it: already enforced by a compiler or linter setting (name it), checkable
-  by a tool we write, or judgment. Keep the table in a reference doc.
-- [ ] **3. Rank** the checkable ones by how often the rule is broken in the maintainer's
-  repos and how few false reports a check would give. Prefer turning on an existing
-  linter rule to writing a tool. **Stop and bring the ranked list to the maintainer.**
+- [x] **1. Close the designated-initializer checker's gaps** (2026-12-23). An
+  initializer written in a macro is now reported, at its `#define`. `{{0, 0, 1}}` stays
+  two rows, because each of its two braces needs field names; the tool's docstring says
+  so. spimulator's and gltron's copies were updated, and neither repo has a new site.
+- [x] **2. Inventory** (2026-12-23): `tasks/reference/coding-standard-checks/`, one
+  table per standard.
+- [x] **3. Rank** (2026-12-23): the README there, "Ranked: what is worth doing".
+  **Stopped here for the maintainer's choice.**
 - [ ] **4. Build** the chosen ones, one per commit: C and C++ on clang's AST, Python on
   `ast`, other languages on their own parser or tree-sitter. Each has doctests, exits 2
   when it matches no file or cannot run, takes an in-code opt-out with a reason, and
@@ -68,11 +65,6 @@ should live; decide it before adding many), `tasks/nest-one-caller-tool-gaps.md`
 - [ ] **5. Shorten the prose.** Each covered rule keeps its one-line statement and
   reason and names the checker; instructions for spotting violations by eye go.
 - [ ] **6. Mirror** the tools and docs to runCrushInContainer, byte-identical.
-
-Candidates to start the inventory with (first impressions, not yet checked against the
-standards): C, a local declared before it is first used, or a pointer parameter that
-could be `const`; Python, a name used once; shell, a check script whose exit status
-hides an earlier failure; any language, a conditional chain with no final `else`.
 
 ## Verification
 
@@ -86,4 +78,13 @@ the false ones. The counts go in this task.
 
 ## Open questions
 
-None.
+Both refer to the ranked tables in `tasks/reference/coding-standard-checks/README.md`.
+
+1. Which existing linter rules should be turned on, in the standard and the repos?
+   Recommended: ruff's missing-signature-type rules (444 hits), clang-tidy's
+   `modernize-use-nullptr` for C at `-std=c23` (about 1,000 text hits), and ruff
+   `SIM115` for `open` without `with` (13). Not recommended: ruff `PTH` (`pathlib`,
+   907).
+2. Which checkers should be written? Recommended: the Python twin of
+   `c_dispatch_check.py` (182 hits) and a check that a suppression names its rule and
+   gives a reason, for any language.
