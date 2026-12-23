@@ -113,16 +113,19 @@ The full comparison is in
 
 ## Plan
 
-- [ ] Extend `tools/check_build_bind_mount.sh` to run every case on a file of type
-  `unlabeled_t` as well (create the test directory on `/mnt/sda1`, or set the type with
-  `chcon`), and to record the `ausearch -m avc` denial.
-- [ ] Add the build-argument form to that script, for both engines.
-- [ ] `[HOST]` The maintainer runs it with podman and with Docker. Expected on
-  `unlabeled_t`: the plain mount fails under podman, and the build argument with `,z`
-  passes; under Docker the empty argument builds to the end. **Look at the label after
-  the `z` build:** on 2026-11-26 podman left it as it was, so check that `z` really does
-  relabel an `unlabeled_t` file. If `z` does not cure the denial, stop and use the
-  fallback, `label=disable` on the build.
+- [x] Extend `tools/check_build_bind_mount.sh` (2026-12-23): it tries every form of the
+  mount, the build argument included, from both starting labels (a private
+  `container_file_t` and `unlabeled_t`), prints the label before and after each build,
+  and lists the denials that `ausearch` recorded. Run nested, where SELinux is off,
+  every case passes in about a minute, so its syntax is tested and nothing else is.
+- [ ] `[HOST]` The maintainer runs it, from this repo's root, with podman and then with
+  Docker: `bash tools/check_build_bind_mount.sh` and
+  `sudo bash tools/check_build_bind_mount.sh docker`. Expected on `unlabeled_t`: the
+  plain mount fails under podman, and the build argument with `,z` passes; under Docker
+  the empty argument builds to the end. **Look at the label after the `z` build:** on
+  2026-11-26 podman left it as it was, so check that `z` really does relabel an
+  `unlabeled_t` file. If `z` does not cure the denial, stop and use the fallback,
+  `label=disable` on the build.
 - [ ] Do runCrushInContainer first, as the real case.
 - [ ] Read the primary documents: Containerfile(5), podman-build(1), podman-run(1),
   container_selinux(8), and Docker's Dockerfile reference for `RUN --mount`.
