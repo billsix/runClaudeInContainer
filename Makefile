@@ -28,8 +28,10 @@ EXTRA_MOUNTS ?=
 # ssh-agent socket (by name, by the usual socket paths, or by the host's own $SSH_AUTH_SOCK
 # value, since the shell expands $SSH_AUTH_SOCK before make sees it) or anything under ~/.ssh.
 # entrypoint/shell.sh refuses the same inside the container.
-PUSH_CREDENTIAL_PATTERNS := SSH_AUTH_SOCK ssh-agent /agent. S.gpg-agent.ssh keyring/ssh .ssh $(SSH_AUTH_SOCK)
-NO_PUSH_CREDENTIALS = $(if $(strip $(foreach p,$(PUSH_CREDENTIAL_PATTERNS),$(findstring $(p),$(EXTRA_PODMAN_FLAGS) $(EXTRA_MOUNTS)))),$(error refusing: EXTRA_PODMAN_FLAGS/EXTRA_MOUNTS name an ssh-agent socket or ~/.ssh. No push credential enters a container; push from the host (tasks/reference/git-workflow-conventions.md, "Pushing is mine")))
+# The host's whole $XDG_RUNTIME_DIR is refused too: the agents' sockets are in it.
+PUSH_CREDENTIAL_PATTERNS := SSH_AUTH_SOCK ssh-agent /agent. S.gpg-agent.ssh keyring/ssh gcr/ssh .ssh $(SSH_AUTH_SOCK) \
+	$(if $(XDG_RUNTIME_DIR),$(XDG_RUNTIME_DIR): $(XDG_RUNTIME_DIR)/:)
+NO_PUSH_CREDENTIALS = $(if $(strip $(foreach p,$(PUSH_CREDENTIAL_PATTERNS),$(findstring $(p),$(EXTRA_PODMAN_FLAGS) $(EXTRA_MOUNTS)))),$(error refusing: EXTRA_PODMAN_FLAGS/EXTRA_MOUNTS name an ssh-agent socket, ~/.ssh or all of XDG_RUNTIME_DIR. No push credential enters a container; push from the host (tasks/reference/git-workflow-conventions.md, "Pushing is mine")))
 
 # Signing keys never enter the container either: a signature means the maintainer made the
 # commit, and agents commit unsigned. Refuse EXTRA_PODMAN_FLAGS/EXTRA_MOUNTS that name ~/.gnupg
@@ -67,13 +69,6 @@ NESTED_PODMAN_TMPFS_SIZE ?= 8g
 # path does not exist.
 NESTED_PODMAN_HOST_IMAGESTORE ?= $(HOME)/.local/share/containers/storage
 ifeq ($(NESTED_PODMAN),1)
-# The host's $XDG_RUNTIME_DIR is bind-mounted in for Wayland/Pulse passthrough, and it
-# carries the *host* podman's rootless state (libpod/tmp/pause.pid -> a host PID). The
-# inner podman would try to setns-join that nonexistent PID's userns and die with
-# "cannot re-exec process to join the existing user namespace". Shadow just the libpod
-# state dir with an empty tmpfs so the inner podman starts clean; the Wayland/Pulse
-# sockets in the rest of the dir are untouched.
-NESTED_PODMAN_RUNTIME_TMPFS := $(if $(XDG_RUNTIME_DIR),--tmpfs $(XDG_RUNTIME_DIR)/libpod:rw)
 # Inner image store mount. tmpfs mode adds the RAM tmpfs here; dir mode's ephemeral disk
 # bind mount is created + cleaned per-recipe (it needs a fresh dir + a cleanup trap), so
 # nothing is added here for it.
@@ -122,7 +117,6 @@ NESTED_PODMAN_FLAGS := --device /dev/fuse \
                        --cap-add=sys_admin,mknod,net_admin \
                        $(NESTED_PODMAN_STORE_FLAG) \
                        $(NESTED_PODMAN_IMAGESTORE_MOUNT) \
-                       $(NESTED_PODMAN_RUNTIME_TMPFS) \
                        -e NESTED_PODMAN=1
 else
 NESTED_PODMAN_FLAGS :=
@@ -230,9 +224,22 @@ X_FLAGS_FOR_CONTAINER = -e DISPLAY=$(DISPLAY) \
 	-v /tmp/.X11-unix:/tmp/.X11-unix \
 	--security-opt label=type:container_runtime_t
 
-WAYLAND_FLAGS_FOR_CONTAINER = -e "WAYLAND_DISPLAY=${WAYLAND_DISPLAY}" \
-                              -e "XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR}" \
-                              -v "${XDG_RUNTIME_DIR}:${XDG_RUNTIME_DIR}"
+# The container has a runtime directory of its own, and gets the host's Wayland, PulseAudio and
+# PipeWire sockets in it, one by one. NEVER mount the host's whole $XDG_RUNTIME_DIR: it also holds
+# the ssh-agent and gpg-agent sockets (tasks/reference/git-workflow-conventions.md, "Pushing is
+# mine") and the session D-Bus. realpath follows the links WSL makes into /mnt/wslg, and is empty
+# for a socket that is not there; without a Wayland socket WAYLAND_DISPLAY stays unset and
+# programs use X11. The nested podman keeps its state in this directory too.
+CONTAINER_RUNTIME_DIR := /run/user/0
+host_socket = $(if $(and $(XDG_RUNTIME_DIR),$(1)),$(realpath $(XDG_RUNTIME_DIR)/$(1)))
+WAYLAND_SOCKET := $(call host_socket,$(WAYLAND_DISPLAY))
+PULSE_SOCKET := $(call host_socket,pulse/native)
+PIPEWIRE_SOCKET := $(call host_socket,pipewire-0)
+WAYLAND_FLAGS_FOR_CONTAINER = -e XDG_RUNTIME_DIR=$(CONTAINER_RUNTIME_DIR) \
+	--tmpfs $(CONTAINER_RUNTIME_DIR):rw,mode=0700 \
+	$(if $(WAYLAND_SOCKET),-e WAYLAND_DISPLAY=wayland-0 -v $(WAYLAND_SOCKET):$(CONTAINER_RUNTIME_DIR)/wayland-0) \
+	$(if $(PULSE_SOCKET),-v $(PULSE_SOCKET):$(CONTAINER_RUNTIME_DIR)/pulse/native) \
+	$(if $(PIPEWIRE_SOCKET),-v $(PIPEWIRE_SOCKET):$(CONTAINER_RUNTIME_DIR)/pipewire-0)
 
 # Game controllers / joysticks. SDL2 (and most engines) read gamepads from the
 # host's evdev nodes (/dev/input/event*, and the legacy /dev/input/js*), which

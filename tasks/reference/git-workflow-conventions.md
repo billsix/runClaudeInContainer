@@ -67,7 +67,11 @@ project container an agent designs or runs):
 - a forwarded ssh-agent socket (`SSH_AUTH_SOCK`), including gpg-agent's SSH socket
   (`S.gpg-agent.ssh`);
 - an SSH private key, or the whole `~/.ssh`;
-- a deploy key or a push-capable token (a fine-grained GitHub token, `GH_TOKEN`).
+- a deploy key or a push-capable token (a fine-grained GitHub token, `GH_TOKEN`);
+- the host's whole `$XDG_RUNTIME_DIR`. The agents' sockets are in it (`gcr/ssh`,
+  `keyring/ssh`, `gnupg/S.gpg-agent.ssh`), and so is the session D-Bus. A graphical
+  program needs only the Wayland, PulseAudio and PipeWire sockets, mounted one by one:
+  `tasks/reference/shell-exec-and-container-template.md`, "Display and sound sockets".
 
 **Why the narrow versions are refused too.** Each was proposed for impo's first GitHub
 Pages publish (github.com/billsix/impo,
@@ -103,14 +107,15 @@ instead of signing, as it should.
 
 - `make shell` and `make shell-exec` refuse an `EXTRA_PODMAN_FLAGS` or `EXTRA_MOUNTS`
   that names an ssh-agent socket (`SSH_AUTH_SOCK`, `ssh-agent`, `/agent.`,
-  `S.gpg-agent.ssh`, `keyring/ssh`, or the host's own `$SSH_AUTH_SOCK` value, since the
-  shell expands `$SSH_AUTH_SOCK` before make sees it) or anything under `.ssh`. The
-  check is the recipe's first line (`NO_PUSH_CREDENTIALS`), so it stops make before
-  podman runs.
-- `shell.sh` refuses to start (exit 1, before any setup) when `SSH_AUTH_SOCK` is set or
-  a file under `~/.ssh` holds a private key (`PRIVATE KEY` header). The container still
-  ships `openssh-clients`: fetching over SSH and `ssh` to another machine need no push
-  credential, and without a key or agent the client cannot authenticate a push.
+  `S.gpg-agent.ssh`, `keyring/ssh`, `gcr/ssh`, or the host's own `$SSH_AUTH_SOCK` value,
+  since the shell expands `$SSH_AUTH_SOCK` before make sees it), the whole
+  `$XDG_RUNTIME_DIR`, or anything under `.ssh`. The check is the recipe's first line
+  (`NO_PUSH_CREDENTIALS`), so it stops make before podman runs.
+- `shell.sh` refuses to start (exit 1, before any setup) when `SSH_AUTH_SOCK` is set, an
+  ssh or gpg agent's socket is in a runtime directory, or a file under `~/.ssh` holds a
+  private key (`PRIVATE KEY` header). The container still ships `openssh-clients`:
+  fetching over SSH and `ssh` to another machine need no push credential, and without a
+  key or agent the client cannot authenticate a push.
 - The guards catch the common mistakes, not a determined user: the maintainer can still
   type any `podman run` by hand. The rule itself is what binds an agent.
 

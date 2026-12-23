@@ -30,7 +30,8 @@ overview.
   **`SHELL_RUN_FLAGS`** variable so they can't drift. It conditionally mounts host
   `~/.tmux.conf`, `~/.gitconfig` and `~/.vimrc` (each only if it exists; never
   `~/.gnupg` or `~/.ssh`) and always `~/.claude` and `~/.claude.json` (created if
-  missing), mounts the CWD at `/<project-dir>`, and sets up X11 + Wayland passthrough.
+  missing), mounts the CWD at `/<project-dir>`, and sets up X11, Wayland and sound
+  passthrough (single sockets, never the host's whole `$XDG_RUNTIME_DIR`).
 - **`entrypoint/entrypoint.sh`** — image entrypoint; just `exec bash`.
 - **`entrypoint/shell.sh`** — what `make shell` / `make shell-exec` run; `set -e`,
   `cd /`, then **`exec bash "$@"`** (interactive with no args; runs the `shell-exec`
@@ -199,9 +200,9 @@ is the sandbox it launches.
 
 `make shell NESTED_PODMAN=1` (opt-in, default off) lets you run `podman` inside the
 sandbox: it appends the capability/device flags (`--device /dev/fuse`,
-`--security-opt label=disable`/`unmask=ALL`, `--cap-add=sys_admin,mknod,net_admin`, the
-inner image store at `/var/lib/containers`, and a tmpfs over `$XDG_RUNTIME_DIR/libpod`)
-to the `shell` target's `podman run`. The inner podman uses **native kernel overlay**
+`--security-opt label=disable`/`unmask=ALL`, `--cap-add=sys_admin,mknod,net_admin`, and
+the inner image store at `/var/lib/containers`) to the `shell` target's `podman run`.
+The inner podman uses **native kernel overlay**
 (`entrypoint/dotfiles/.config/containers/storage.conf`, no `mount_program`), with
 buildah's temp dir on the store volume
 (`entrypoint/dotfiles/.config/containers/containers.conf`); a layer commit costs what it

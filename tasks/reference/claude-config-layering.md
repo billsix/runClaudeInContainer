@@ -253,17 +253,19 @@ Persistence belongs in *host directories mounted in*, never in the container.
 No push credential reaches the sandbox: no ssh-agent socket (`SSH_AUTH_SOCK`,
 gpg-agent's `S.gpg-agent.ssh` included), no SSH private key, no `~/.ssh`, no deploy key
 or push token. The maintainer pushes from the host; an agent never does (William
-Emerison Six <billsix@gmail.com>, 2026-12-14). None of the mounts above carries one, and
-two guards stop one arriving through the `EXTRA_PODMAN_FLAGS`/`EXTRA_MOUNTS`
-passthrough:
+Emerison Six <billsix@gmail.com>, 2026-12-14). The display and sound mounts are single
+sockets, never the host's whole `$XDG_RUNTIME_DIR`, which holds the agents' sockets (it
+was mounted until 2026-12-23). Two guards stop one arriving through the
+`EXTRA_PODMAN_FLAGS`/`EXTRA_MOUNTS` passthrough:
 
 - the Makefile's `NO_PUSH_CREDENTIALS` check, the first recipe line of `shell` and
   `shell-exec`, refuses flags that names an ssh-agent socket (`SSH_AUTH_SOCK`,
-  `ssh-agent`, `/agent.`, `S.gpg-agent.ssh`, `keyring/ssh`, or the host's own
+  `ssh-agent`, `/agent.`, `S.gpg-agent.ssh`, `keyring/ssh`, `gcr/ssh`, or the host's own
   `$SSH_AUTH_SOCK` value, since the shell expands `$SSH_AUTH_SOCK` before make sees it)
-  or anything under `.ssh`;
-- `entrypoint/shell.sh` exits 1 before any setup when `SSH_AUTH_SOCK` is set or a file
-  under `~/.ssh` holds a private key.
+  or the whole `$XDG_RUNTIME_DIR`, or anything under `.ssh`;
+- `entrypoint/shell.sh` exits 1 before any setup when `SSH_AUTH_SOCK` is set, an ssh or
+  gpg agent's socket is in a runtime directory, or a file under `~/.ssh` holds a private
+  key.
 
 **Nor are signing keys:** the host `~/.gnupg` is not mounted (it was until 2026-12-14),
 and the Makefile's `NO_SIGNING_KEYS` and `shell.sh` refuse `~/.gnupg`, a gpg-agent
