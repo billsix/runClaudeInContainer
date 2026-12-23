@@ -1,6 +1,10 @@
 # Make every container build and run on an SELinux-enforcing host
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress; the check script is ready, and the rollout waits for the
+maintainer to run it on the enforcing host
+
+**Blocked on:** `[HOST]` from this repo's root: `bash tools/check_build_bind_mount.sh`,
+then `sudo bash tools/check_build_bind_mount.sh docker`
 
 **Priority:** 3
 
