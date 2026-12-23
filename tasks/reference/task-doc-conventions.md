@@ -312,6 +312,11 @@ standard's trigger, "before writing/reviewing Python", was not read as covering 
 throwaway scan, so most bindings went unannotated until the maintainer caught it. The
 fix was this paragraph and the matching line in the always-loaded `CLAUDE.md`.
 
+**So is the code the script writes.** Check it against the language's standard and apply
+the corrections. For a one-shot script, commit its output as it came and correct it in a
+later commit, so that the saved script still reproduces its own commit
+(`tasks/reference/codegen-conventions.md`, "After a script writes code").
+
 **Bulk operations — discover with a shell tool, and DO save the discovery command.**
 When a task is *find every instance of X, then fix each*, the first move is a Linux
 discovery command (`rg -n`, `git grep -n`, or `grep -Rn`), **not** a Python walk of the

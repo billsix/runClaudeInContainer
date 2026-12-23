@@ -56,6 +56,37 @@ A/B/C study is archived there at `tasks/archive/2026/06/07/codegen-via-python-as
   named/testable builders, no two-language whitespace fragility. Judge a codegen style
   by whether a maintainer can follow and safely edit it, not by how few lines it is.
 
+## After a script writes code: check it against the standard, then correct it
+
+**Whenever a script writes code (a codemod, a port from another language, a generator),
+compare what it wrote with that language's coding standard and apply the corrections**
+(William Emerison Six <billsix@gmail.com>, 2026-12-22). Working output is not the end of
+the job: nothing else prompts a second look. The generation and the corrections may be
+separate commits.
+
+**How to check, in this order:**
+
+1. Run the language's formatter, linter and shared checkers on the written files. For C
+   those are `c_designated_init_check.py` and `c_dispatch_check.py`; for Python,
+   `check_local_annotations.py` (all in `tasks/reference/`).
+2. Read one example of **each kind** of construct the script writes against the
+   standard's judgment rules. A script repeats itself, so one bad row means they are all
+   bad, and a few reads cover the whole output.
+
+**Where the correction goes depends on whether the script will run again:**
+
+- **One-shot (a codemod, a port):** commit the script and its output exactly as it came,
+  then correct the files in a later commit, by hand or with another script. The first
+  commit still shows what the script did. Or, before anything is committed, fix the
+  script and run it again from the original files.
+- **A generator that runs again:** correct the generator or its template and regenerate.
+  A hand edit to the output is lost on the next run (next section).
+
+*Incident:* github.com/billsix/gltron's levels and settings were ported from Lua to C by
+script, and the C tables came out with positional struct initializers, which
+`c-coding-standard.md` rules out. The port worked, so it was merged; the checker later
+found 447 such initializers in the tree (gltron `use-designated-initializers`).
+
 ## Generated files in a repo: edit the source, never the output
 
 The consumer side of the rule above. Anything a build step produces — an umbrella header
