@@ -232,6 +232,23 @@ later — by then it's too late to be useful, and it's frustrating. Same for sum
 recommendations: fold "but watch out for X" into the relevant line, don't append a
 trailing list of caveats I have to retroactively apply.
 
+**A go-ahead and its condition are one sentence, with the condition first** (William
+Emerison Six <billsix@gmail.com>, 2026-12-24). A sentence that says "yes, you can", and
+ends, is a complete permission: I act on it, and a restriction in the next sentence
+comes too late.
+
+- BAD: "You can merge the spimulator one while I work. Merge it without switching
+  branches, because my changes there aren't committed."
+- GOOD: "Without switching branches in that checkout (my changes there aren't
+  committed), you can merge the spimulator one, with this command: …"
+
+The same holds for the short forms: a "yes" that opens an answer, and a "ready" cell in
+a table, carry the condition themselves ("ready, but only with the command below"). If
+the condition is too long for one sentence, do not say yes first: say what has to happen
+before, then what I can do. (Incident: exactly the BAD example, 2026-12-24; I tried to
+switch branches in a checkout that held uncommitted work, and only git's own refusal
+protected it.)
+
 ## A project's README is commands-forward; prose belongs in reference docs
 
 **A README's job is to get me running, not to explain itself.** Keep it explicit and
