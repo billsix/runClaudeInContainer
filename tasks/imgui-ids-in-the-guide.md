@@ -18,7 +18,8 @@ push an ID of one's own.
 ## Context
 
 - The guide: `tasks/reference/imgui-native-and-webassembly.md`.
-- The same task, with the same text for the guide, is in github.com/billsix/runCrushInContainer.
+- The same task, with the same text for the guide, is in
+  github.com/billsix/runCrushInContainer.
 - Where it came up: github.com/billsix/spimulator `tasks/imgui-ids-guide-and-fix.md`,
   which has the clash and its cause.
 

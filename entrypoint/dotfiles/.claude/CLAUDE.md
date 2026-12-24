@@ -1265,9 +1265,11 @@ single-CLAUDE.md rationale into the per-topic docs below):
   icon/`gen`/`WEBKIT_DISABLE_DMABUF_RENDERER` gotchas, and keeping the Tauri crate out
   of the core workspace.
 - **`~/.claude/reference/imgui-native-and-webassembly.md`** — read **before** building a
-  Dear ImGui program (C++ or C), or compiling anything to WebAssembly with Emscripten:
-  the SDL2 + OpenGL 3 choices, the flags the browser build needs, files in the page, the
-  pinned emsdk and its cache, serving on localhost only, and the headless checks.
+  Dear ImGui program (C++, C or Python) or adding widgets to one, or compiling anything
+  to WebAssembly with Emscripten: widget IDs and when to push one (the same label twice
+  in one scope loses clicks), the SDL2 + OpenGL 3 choices, the flags the browser build
+  needs, files in the page, the pinned emsdk and its cache, serving on localhost only,
+  and the headless checks.
 - **`~/.claude/reference/c-modernization-sweep.md`** — read **before** sweeping those
   modern idioms through an *existing*/legacy C tree, for the preservation hazards (where
   the idioms must NOT be applied — setjmp/longjmp locals, loop-carried accumulators,
