@@ -10,11 +10,10 @@ every bash script. Read on demand when writing/reviewing a gate or format script
 other bash script, editing a committed script, or a Bash tool command fails with
 zsh-flavoured errors.
 
-github.com/billsix/runCrushInContainer bakes a copy of the portable sections (multi-step
+github.com/billsix/runCrushInContainer has a copy of the portable sections (multi-step
 failure, executable bit, run-anywhere format scripts, batch `-it`, fetches without
-credentials, names and scope in bash) at
-`client/entrypoint/dotfiles/.config/crush/reference/shell-and-gate-scripts.md`; edit
-them here and re-copy them there.
+credentials, names and scope in bash) at `tasks/reference/shell-and-gate-scripts.md`;
+edit them here and re-copy them there.
 
 ## The Bash tool runs commands through the user's login shell (here: zsh) — wrap patterns in `bash -c`
 

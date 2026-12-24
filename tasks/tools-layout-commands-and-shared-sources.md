@@ -33,8 +33,9 @@ There are three kinds of script, and they want different homes:
 2. **Commands the sandbox provides to the agent**, run from any project inside the
    container: today only `tasks/reference/review_status.py`, run in place by
    `/review-status` and `/audit-repo deep` as
-   `python3 ~/.claude/reference/review_status.py` (runCrush also bakes a copy into
-   `~/.config/crush/reference/`).
+   `python3 ~/.claude/reference/review_status.py` (in runCrush,
+   `~/.config/crush/reference/review_status.py`; both are the mounted
+   `tasks/reference/`).
 3. **Shared canonical sources** that downstream projects copy byte-identically into
    their own `tools/`: `check_local_annotations.py`, `c_dispatch_check.py`,
    `c_designated_init_check.py` and `update_dep_common.sh`. They are files to copy, not

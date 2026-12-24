@@ -35,7 +35,7 @@ and the section "What earns an extraction" of
    host that had just received one, the tool inserted it between the first helper's
    comment and its `def`, so the comment ended up above the wrong function. `start_line`
    now takes any statement, and the insertion point is above the host's first statement
-   and the comments directly above it. The fix is in the three copies. Found in the
+   and the comments directly above it. The fix is in every copy. Found in the
    `epix-mirror` notebooks (`color_sep.py`, `twisted_cubic.py`, `steiner.py`, among
    others); it has no test.
 2. **A caller waiting on a skipped helper is never reconsidered.** The tool nests a
@@ -88,13 +88,12 @@ drops) a helper it did not nest.
   in a scratch copy of each repository at its pre-batch commit; the output must match
   the committed result (no scratch repository per notebook).
 - [ ] Copy the changed script, byte-identical, to github.com/billsix/runCrushInContainer
-  (`tasks/reference/` and `client/entrypoint/dotfiles/.config/crush/reference/`); check
-  with `cmp`.
+  (`tasks/reference/`); check with `cmp`.
 - [ ] Stage by path and stop.
 
 ## Notes / decisions
 
-- Gap 1 is fixed in the three copies and committed (the `scoping` commit in
+- Gap 1 is fixed in every copy and committed (the `scoping` commit in
   runClaudeInContainer, 2026-11-25); the plan items above leave it only the test.
 
 ## Decisions (answered 2026-11-25, William Emerison Six <billsix@gmail.com>: "yes to all seven recommendations", the seven being these two and the five in `hanoi/tasks/add-scoping-rules-to-per-language-coding-standards.md`)

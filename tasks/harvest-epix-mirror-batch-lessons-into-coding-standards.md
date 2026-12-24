@@ -41,10 +41,9 @@ subject, because the branch may be squashed and a hash would then dangle. Until 
 merge, read the branch.
 
 **The copies.** Each doc edited here has a copy in
-github.com/billsix/runCrushInContainer `tasks/reference/` and, for most, a second in
-that repository's `client/entrypoint/dotfiles/.config/crush/reference/`. All six C++, C
-and Python docs were byte-identical across the three places on 2026-12-01. Edit only
-here; the Crush task copies.
+github.com/billsix/runCrushInContainer `tasks/reference/` (one copy since 2026-12-24).
+All six C++, C and Python docs were byte-identical on 2026-12-01. Edit only here; the
+Crush task copies.
 
 **Which docs** (all in `tasks/reference/`): `cpp-coding-standard.md`,
 `c-coding-standard.md`, `cpp-ownership-migration.md`, `cpp-build-modernization.md`,

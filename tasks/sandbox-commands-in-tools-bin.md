@@ -39,16 +39,15 @@ sandboxes, and every caller and doc uses the new name.
   and keeps docs and tools apart.
 - **The tool now:** `tasks/reference/review_status.py` (SHARED TOOL banner, `+x`,
   shebang `#!/usr/bin/env python3`), mirrored byte-identically in runCrushInContainer
-  `tasks/reference/` and `client/entrypoint/dotfiles/.config/crush/reference/`. Built
-  and archived in `tasks/archive/2026/11/09/review-status-tool.md`.
+  `tasks/reference/`. Built and archived in
+  `tasks/archive/2026/11/09/review-status-tool.md`.
 - **Files that name it today** (`git grep -l review_status`, outside `tasks/archive/`):
   - runClaudeInContainer: `CLAUDE.md`, `entrypoint/dotfiles/.claude/CLAUDE.md`, the
     commands `entrypoint/dotfiles/.claude/commands/audit-repo.md` and
     `review-status.md`, and `tasks/reference/repo-review-conventions.md`;
   - runCrushInContainer: the Crush `CLAUDE.md` and the
     `audit-repo.md`/`review-status.md` commands under
-    `client/entrypoint/dotfiles/.config/crush/`, plus both copies of
-    `container-file-layout.md` (its mapping table) and of `repo-review-conventions.md`.
+    `client/entrypoint/dotfiles/.config/crush/`, plus `repo-review-conventions.md`.
 - **Why `tools/bin/`, not `tools/`:** runClaudeInContainer's `tools/` holds
   repo-maintenance scripts (`check_helm_file_at_point.sh` and its `.el`), and
   runCrushInContainer's holds egress-sweep and probe scripts. Those aren't sandbox

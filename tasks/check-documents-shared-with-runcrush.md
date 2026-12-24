@@ -18,9 +18,8 @@ gives a reason for each entry.
 
 ## Context (read first)
 
-- **The decision** (William Emerison Six
-<billsix@gmail.com>, 2026-12-24): write this task, as its own
-  piece of work. It came from runCrushInContainer
+- **The decision** (William Emerison Six <billsix@gmail.com>, 2026-12-24): write this
+  task, as its own piece of work. It came from runCrushInContainer
   `tasks/archive/2026/12/24/one-copy-of-each-reference-doc.md`, which left one copy per
   repository. It also takes over what was left of that repository's
   `tasks/archive/2026/12/24/audit-baked-reference-doc-drift.md`.
@@ -36,6 +35,9 @@ gives a reason for each entry.
     `fedora-45.md`, `sandbox-capability-map.md` (adapted on purpose),
     `shell-and-gate-scripts.md` (only some sections, on purpose)
   - `bulk-edit-shell-first.md` is only in runCrushInContainer.
+- **`ci_local.py`'s header still says "and its baked client copy"**, which is gone. The
+  same bytes are vendored into every project's `tools/`, so change it the next time the
+  tool itself changes and is copied out.
 
 ## Plan
 
