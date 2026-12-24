@@ -161,9 +161,10 @@ make shell EXTRA_PODMAN_FLAGS="-v /home/me/project:/project:z"
 > you push from the host and sign your own commits, a coding agent never does
 > (`tasks/reference/git-workflow-conventions.md`, "Pushing is mine").
 
-`exampleRunClaude.sh` is a saved example of this (nested Podman enabled, mounting
-several host directories). Its paths are the maintainer's — edit them for your own use;
-see `FORKING.md`.
+`exampleRunClaude.sh` is a saved example of this, with the other typical launches
+commented out below it, ready to copy (RAM store, KVM, one project only, no nested
+podman, and more). Its paths are the maintainer's — edit them for your own use; see
+`FORKING.md`.
 
 ### Building containers inside the sandbox (nested Podman)
 
@@ -226,7 +227,7 @@ make shell NESTED_PODMAN=1 NESTED_PODMAN_STORE=tmpfs NESTED_PODMAN_TMPFS_SIZE=16
 make shell NESTED_PODMAN=1                                                          # disk store (default)
 ```
 
-`exampleRunClaude.sh` carries both lines, the RAM one commented out.
+`exampleRunClaude.sh` has both as complete commands.
 
 **Test it — run Podman inside the container:**
 
@@ -299,7 +300,7 @@ podman images --format '{{.Repository}}:{{.Tag}} R/O {{.ReadOnly}}'
 | -- | -- |
 | `Dockerfile` | Image definition (Fedora base + toolchain + Claude Code) |
 | `Makefile` | `make image` / `make shell` / `make shell-exec` (shared `SHELL_RUN_FLAGS`); host-mount detection; X11/Wayland passthrough |
-| `exampleRunClaude.sh` | Saved `make shell` invocation with extra mounts |
+| `exampleRunClaude.sh` | The typical launches as complete commands, one active |
 | `entrypoint/01-install-base.sh` | The ~460-package `dnf install`, host-runnable; the Dockerfile sources it |
 | `entrypoint/01b-install-binary-tools.sh` | The upstream binary Fedora does not package (shfmt) |
 | `entrypoint/install-lean.sh` | The Lean toolchain (elan) |
