@@ -598,20 +598,21 @@ both (2026-12-14).
 <billsix@gmail.com>, 2026-12-01): `make format`, or the steps its CI format job runs, on
 the tree you are about to commit; commit what it rewrote with the work, and commit only
 on a clean result (if it rewrites files your work did not touch, the baseline was red:
-commit that separately or report it). **Before asking me to merge, run `make ci-local`
-and put its summary in the request** (William Emerison Six <billsix@gmail.com>,
-2026-12-01). The target runs every `make` command the project's CI files run, each image
-built without the layer cache as CI builds it, and reports each job as PASS, FAIL, NOT
-RUN or SKIPPED; name the not-run steps as unverified. It reads the CI files each time
-(the shared `ci_local.py`, vendored into the project's `tools/`), so it cannot fall
-behind them. A project's target may shorten the run by what the branch changes, and says
-so in its summary (geometricalgebra runs `make test` for `make test-full` and leaves its
-Lean job out, unless the code behind either changed; `FULL=1` runs all); repeat that in
-the request. A project with CI but no `ci-local` target: run each CI `make` line
-yourself, fresh, and say so. An older image hides drift in any gate tool it does not pin
-(geometricalgebra's CI format job failed on three pushes because Fedora's unpinned `ty`
-renamed a rule, while the older local image passed; record:
-github.com/billsix/geometricalgebra
+commit that separately or report it). **A gate that lists its files with `git ls-files`
+does not see a new file until you `git add` it**, and passes without a word: add it
+first. **Before asking me to merge, run `make ci-local` and put its summary in the
+request** (William Emerison Six <billsix@gmail.com>, 2026-12-01). The target runs every
+`make` command the project's CI files run, each image built without the layer cache as
+CI builds it, and reports each job as PASS, FAIL, NOT RUN or SKIPPED; name the not-run
+steps as unverified. It reads the CI files each time (the shared `ci_local.py`, vendored
+into the project's `tools/`), so it cannot fall behind them. A project's target may
+shorten the run by what the branch changes, and says so in its summary (geometricalgebra
+runs `make test` for `make test-full` and leaves its Lean job out, unless the code
+behind either changed; `FULL=1` runs all); repeat that in the request. A project with CI
+but no `ci-local` target: run each CI `make` line yourself, fresh, and say so. An older
+image hides drift in any gate tool it does not pin (geometricalgebra's CI format job
+failed on three pushes because Fedora's unpinned `ty` renamed a rule, while the older
+local image passed; record: github.com/billsix/geometricalgebra
 `tasks/archive/2026/12/01/fix-ci-format-ty-rule-renamed.md`). Say so when a gate tool is
 unpinned, and propose pinning it. Detail:
 `~/.claude/reference/git-workflow-conventions.md`.

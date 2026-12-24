@@ -219,6 +219,10 @@ I've authorized it), run the gate the repository's CI format job runs first:
 commit. Commit what it rewrote together with the work it belongs to, and commit only
 when it is clean.
 
+- **A new file must be seen by the gate.** A tool that takes its files from
+  `git ls-files` skips one that is not added yet, and passes. `format-markdown.sh` lists
+  new files too (since 2026-12-24); for any other gate, `git add` the file first, or
+  list with `git ls-files -co --exclude-standard`.
 - **A rewrite outside your work means the baseline was red.** A whole-tree formatter on
   a red baseline rewrites files you never touched; commit those separately with an
   honest message, or report them, never folded into your work commit. Where a full
