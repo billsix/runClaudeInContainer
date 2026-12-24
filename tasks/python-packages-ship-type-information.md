@@ -24,12 +24,9 @@ are byte-identical to it again.
 ## Context
 
 - **Where the rule goes.** `tasks/reference/python-coding-standard.md` is the canonical
-  copy. Its banner names two byte-identical copies in runCrushInContainer
-  (github.com/billsix/runCrushInContainer): its
-  `tasks/reference/python-coding-standard.md`, and the baked Crush client set
-  `client/entrypoint/dotfiles/.config/crush/reference/python-coding-standard.md`. The
-  rule is "edit the canonical, then re-copy it over the other two". On 2026-11-19 all
-  three were byte-identical (`cmp`).
+  copy. Its banner names the one byte-identical copy, in runCrushInContainer
+  (github.com/billsix/runCrushInContainer), `tasks/reference/python-coding-standard.md`.
+  The rule is "edit the canonical, then re-copy it over the other".
 - **Why (found 2026-11-19, in github.com/billsix/geometricalgebra's
   `tasks/archive/2026/11/19/notebooks-one-directory.md`).** Three gaps together kept
   pyright from checking 31 notebooks:

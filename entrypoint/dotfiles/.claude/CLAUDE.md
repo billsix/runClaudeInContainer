@@ -287,7 +287,7 @@ checked by `tools/check_lexical_binding_cookie.sh`, plus what to look for when
 converting a file to lexical binding. The language-agnostic conventions in this file
 apply to all of these languages too; a project keeps only its own repo-specific
 invariants inline in its `CLAUDE.md`. Each doc's canonical source and its mirrors
-(including the Crush client's baked copies) are named in its header.
+(including the Crush client's) are named in its header.
 
 ## Python deps in a container image: the venv copy wins, and lock everything
 
