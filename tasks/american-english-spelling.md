@@ -1,6 +1,6 @@
 # Write American English spelling, with an always-read reference document
 
-**Status:** proposed — needs go-ahead
+**Status:** approved 2026-12-26; in progress
 
 **Priority:** 3
 
@@ -98,14 +98,14 @@ change writes "color".
    Note in the task that every project repository still holds British spellings the
    agent wrote, and propose a fan-out task for them; do not sweep them here.
 
-## Open questions
+## Decisions
 
-1. Should the always-read document hold the full word list (larger, paid every turn), or
-   only the patterns and the irregular words, with the long list in a second document
-   read on demand? Recommendation: patterns and irregular words only.
-2. Should the sweep of existing British spellings reach the project repositories
-   (geometricalgebra and the rest), as a later fan-out task? Recommendation: yes, as its
-   own task, one repository at a time.
-3. Is there a spelling the maintainer keeps on purpose that American usage would change
-   ("dialog" against "dialogue", "catalog", "judgment", "math")? Recommendation: follow
-   the American form for each unless told otherwise.
+The maintainer answered "go with your recommendations" (William Emerison Six
+<billsix@gmail.com>, 2026-12-26), so each question took its recommendation:
+
+1. The always-read document holds the patterns and the irregular words only. The sources
+   and the survey of what models do go in a section the import does not need, kept
+   short.
+2. The project repositories are swept later, as their own task, one repository at a
+   time. This task writes that task as proposed and sweeps only the two sandboxes.
+3. Every word takes its American form: "dialog", "catalog", "judgment", "math".
