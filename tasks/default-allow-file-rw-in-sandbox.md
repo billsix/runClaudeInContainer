@@ -160,4 +160,4 @@ Implementation note from these: a `settings.json` with `permissions.allow` =
 - `Makefile` (~136–177) + `entrypoint/shell.sh` — the `~/.claude` / `~/.claude.json`
   mounts and the `claude` launch path.
 - Sibling: `tasks/suppress-claude-session-trailer.md` (another "configure Claude Code's
-  behaviour in the sandbox by default" task).
+  behavior in the sandbox by default" task).

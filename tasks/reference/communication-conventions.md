@@ -163,7 +163,7 @@ Concretely, every decision question should carry:
 1. **The position currently on the table**, named — mine, yours, or the status quo, and
    say which it is.
 2. **The specific alternative**, named — not "the other option".
-3. **What actually differs** if it changes — a number, a file count, a behaviour.
+3. **What actually differs** if it changes — a number, a file count, a behavior.
 
 The same applies to re-asking a question I did not answer: restate both options rather
 than saying "the question above" or "my earlier question", since by then it may be
@@ -255,7 +255,7 @@ protected it.)
 concise — **commands forward, rationale trimmed.** The happy path should read as a
 short, copy-pasteable sequence: ideally **few invocations** (prefer one wrapper / `make`
 target over five hand-run steps where combining them hides nothing I need to see), each
-labelled with the environment it runs in (`[HOST]` / `[CONTAINER]` / `[MAC]`, per "Host
+labeled with the environment it runs in (`[HOST]` / `[CONTAINER]` / `[MAC]`, per "Host
 shell vs container shell") and a **one-line** "what it does" — not a paragraph.
 
 The prose-heavy material — *why* it works this way, design rationale, declined
@@ -299,5 +299,5 @@ never to a trailing catch-all label.
 **Incident (William Emerison Six <billsix@gmail.com>, 2026-10-12).** A status update
 ended with a "Two bits of housekeeping on your side" section listing two items. The
 maintainer replied that "housekeeping as a phrase doesn't tell me if I need to do
-something or not." Both items were in fact optional — labelling them *optional* up front
+something or not." Both items were in fact optional — labeling them *optional* up front
 (and offering to do them) would have answered the question before it was asked.

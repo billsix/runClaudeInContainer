@@ -132,12 +132,11 @@ I've given that go-ahead, use this two-phase rhythm:
 
 - **During the work — quick-saves.** Commit freely as you go, like video-game
   quick-saves: one commit per meaningful step (a slice compiles, a milestone passes, a
-  binding builds, a bug is fixed, a task doc updated). Small, frequent,
-  honestly-labelled checkpoints. They're restore points — if a later change breaks
-  something, diff/reset to the last good one — and they let me follow the play-by-play.
-  Don't optimize these for a clean final history; optimize for "never lose a working
-  state." Granular commits interleaved with `tasks:`-tracking commits are fine and
-  expected here.
+  binding builds, a bug is fixed, a task doc updated). Small, frequent, honestly-labeled
+  checkpoints. They're restore points — if a later change breaks something, diff/reset
+  to the last good one — and they let me follow the play-by-play. Don't optimize these
+  for a clean final history; optimize for "never lose a working state." Granular commits
+  interleaved with `tasks:`-tracking commits are fine and expected here.
 - **At the end — squash to a per-task history.** Once the work (or a phase) is done and
   verified, collapse the quick-saves into a clean **one-commit-per-task** history, each
   with a good written message, folding the noisy `tasks: log/mark/scope …` tracking

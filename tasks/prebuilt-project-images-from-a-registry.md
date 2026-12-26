@@ -321,7 +321,7 @@ it is the hard case (below).
   changed and that a new image version is owed, the way `CHANGELOG.md` entries are owed.
 - **Redistribution.** Pushing an image publishes binaries of everything in it (Fedora
   packages, TeX, Mathlib, epix, fonts). Check each project's image for anything whose
-  licence restricts redistribution before making a package public.
+  license restricts redistribution before making a package public.
 - **`podman` and `docker`.** Runners use docker (`CONTAINER_CMD` falls back to it);
   pulls and digests must work with both.
 
@@ -329,7 +329,7 @@ it is the hard case (below).
 
 1. **A reference doc**, `tasks/reference/prebuilt-project-images.md`: the definition of
    an image input, the naming and version scheme, the lock file, the resolution order,
-   the CI and `ci-local` behaviour, the offline path, the bootstrap, and the hard cases.
+   the CI and `ci-local` behavior, the offline path, the bootstrap, and the hard cases.
    Mirrored to github.com/billsix/runCrushInContainer.
 2. **A shared tool** (if 2b or 2c): computes the input hash and checks the lock;
    canonical in `tasks/reference/`, vendored into projects' `tools/` like `ci_local.py`.

@@ -247,6 +247,15 @@ The offenders, grouped:
   variation (in technical prose, repeat the exact term — synonym-cycling creates
   ambiguity).
 
+## Write American English spelling
+
+**Write American English spelling in everything you write:** chat, documents, comments,
+docstrings, commit messages and new identifiers (color, behavior, center, organize,
+labeled, license, toward). A name defined elsewhere, a link, a proper name and a
+quotation keep their spelling. The patterns and the word list are imported at the end of
+this file (`~/.claude/reference/american-english-spelling.md`; William Emerison Six
+<billsix@gmail.com>, 2026-12-26).
+
 ## The shared coding standards live in reference docs (Python, C++, C, Rust, Haskell, JavaScript, Emacs Lisp)
 
 For **Python** specifically, the full coding standard — the ruff-enforced tiers plus the
@@ -453,7 +462,7 @@ changed. BAD/GOOD examples: `~/.claude/reference/communication-conventions.md`.
 
 **A decision question must state what the options ARE** — never "does that change your
 mind?". Carry: the position on the table (named, and whose it is), the specific
-alternative (named), and what actually differs (a number/file-count/behaviour). **Never
+alternative (named), and what actually differs (a number/file-count/behavior). **Never
 ask an either/or that yes/no can't answer** — either ask a single yes/no or label the
 alternatives ("(a) … or (b) …") so a one-word reply decodes; when a short reply is
 ambiguous, ask rather than picking the likelier branch. Same when re-asking an
@@ -556,7 +565,7 @@ refuses to start with an agent socket or a private key in `~/.ssh` (William Emer
 **Only when I've said, this session, that you may commit** (typically a long unattended
 task) — the say-so is the trigger and doesn't carry to the next session. Then:
 **quick-saves** as you go (one commit per meaningful step, restore points, honestly
-labelled) → at the end **squash to one-commit-per-task**, folding `tasks:` tracking
+labeled) → at the end **squash to one-commit-per-task**, folding `tasks:` tracking
 commits into the work commit. Mechanics (no interactive editor): back up to a `backup`
 branch, reconstruct on a temp branch with `git cherry-pick -n <parent>..<end>` +
 `git commit --no-gpg-sign -F msg` (note: `cherry-pick` has no `-q`), and verify
@@ -659,7 +668,7 @@ automatic**. Detail: `~/.claude/reference/task-doc-conventions.md`.
 
 ### Step tasks — an umbrella task with sequenced children
 
-For a **multi-step initiative too big for one doc** (3+ sizeable sequential chunks, or
+For a **multi-step initiative too big for one doc** (3+ sizable sequential chunks, or
 steps with their own commit boundaries): an **umbrella** (`tasks/<initiative>.md` —
 vision, rationale, the ordered step list = the index, cross-step decisions) plus one
 **step-task** each (`tasks/<initiative>-step-N-<slug>.md`, header links `Part of:` /
@@ -829,7 +838,7 @@ and fix what it reports before I commit. Full checklist:
 ## A project's README is commands-forward; prose belongs in reference docs
 
 A README gets me running: **commands forward, rationale trimmed, few invocations**
-(prefer one wrapper/`make` target over many hand-run steps), each step labelled with
+(prefer one wrapper/`make` target over many hand-run steps), each step labeled with
 where it runs (`[HOST]`/`[CONTAINER]`/`[MAC]`) + a one-line gloss. Prose-heavy *why*
 (design rationale, declined alternatives, deep mechanics, the reasoning behind a flag)
 moves to a reference doc, **linked** from the README. Trim, don't delete: a caveat that
@@ -1133,7 +1142,7 @@ pretty-printer, a builder API — Python `ast` + `ast.unparse`) over concatenati
 strings: correct-by-construction, a whole bug class gone. The ergonomic sweet spot is
 **template-splice / quasiquote** (parse a snippet with holes, fill programmatically),
 between raw strings and hand-built nodes. Define "same output" as **equivalence**
-(structural `ast.dump` + behavioural test parity), not byte-identity; build a **parity
+(structural `ast.dump` + behavioral test parity), not byte-identity; build a **parity
 harness first**, convert one emitter at a time; guard **run-to-run determinism** as a
 gate. **Never hand-edit a generated file** — change its template/list/generator and
 regenerate; the project `CLAUDE.md` records the output → source mapping. **Check what it
@@ -1163,22 +1172,25 @@ what changed on a branch is `git log --oneline master..HEAD`. The table of them,
 topic (files, search, git, processes, podman, JSON, text, network):
 `~/.claude/reference/command-line-cookbook.md`.
 
-## Reference docs — read-on-demand at a trigger, plus the two that are auto-imported
+## Reference docs — read-on-demand at a trigger, plus the three that are auto-imported
 
 Claude Code inlines `@`-path references from this file at load, putting the target's
 *content* in context every session. That is the right default only for things that must
-be **present and current every session regardless of the task** — so only **two** are
-`@`-imported: the diversion stack and the personal overlay (below). The **topic**
-reference docs are **not** auto-imported — they would cost many thousands of tokens
-every session for material most sessions never touch. Each is instead **read-on-demand
-at a trigger**, so its cost is paid only when the topic actually comes up. To avoid the
-failure that first motivated auto-importing (2026-07-31: a passively-referenced catalog
-went unread), each trigger below is a **standing instruction — read the doc when the
-trigger fires**, not a passive "see also", and each doc's *everyday* essence is kept
-inline in its own section so the always-relevant part is never gated behind a lookup
-(William Emerison Six <billsix@gmail.com>, 2026-09-14; this revised the 2026-08-13
-"auto-import everything" approach once its cost was measured, then split the long
-single-CLAUDE.md rationale into the per-topic docs below):
+be **present and current every session regardless of the task** — so only **three** are
+`@`-imported: the diversion stack, the personal overlay, and the American English
+spelling list (below). The spelling list is the one topic document imported, because
+spelling comes up in every sentence written and no trigger fires for it; it is kept
+under 50 lines. The other **topic** reference docs are **not** auto-imported — they
+would cost many thousands of tokens every session for material most sessions never
+touch. Each is instead **read-on-demand at a trigger**, so its cost is paid only when
+the topic actually comes up. To avoid the failure that first motivated auto-importing
+(2026-07-31: a passively-referenced catalog went unread), each trigger below is a
+**standing instruction — read the doc when the trigger fires**, not a passive "see
+also", and each doc's *everyday* essence is kept inline in its own section so the
+always-relevant part is never gated behind a lookup (William Emerison Six
+<billsix@gmail.com>, 2026-09-14; this revised the 2026-08-13 "auto-import everything"
+approach once its cost was measured, then split the long single-CLAUDE.md rationale into
+the per-topic docs below):
 
 - **`~/.claude/reference/llm-overused-phrases.md`** — read for the ~15 alternatives /
   the rationale on a specific offender. (The distilled list is inline in "Words and
@@ -1246,10 +1258,10 @@ single-CLAUDE.md rationale into the per-topic docs below):
   `## Rust` / `## Haskell` sections.
 - **`~/.claude/reference/reimplementing-third-party-libraries.md`** — read **before**
   writing your own in-tree version of a third-party library (tailored, trimmed, under
-  the upstream licence with upstream links) instead of depending on it — the deliberate
+  the upstream license with upstream links) instead of depending on it — the deliberate
   exception to "just use the library." Covers when it's worth it, the
-  clean-room-vs-derivative licence distinction (an obligation, not a choice, if you
-  touched upstream source), the `pgzero_gl` header/licence mechanics, and that fetching
+  clean-room-vs-derivative license distinction (an obligation, not a choice, if you
+  touched upstream source), the `pgzero_gl` header/license mechanics, and that fetching
   source to learn from is transient, not a dependency. (Sibling of the import-as-is
   `vendoring-third-party-source-deps.md`.)
 - **`~/.claude/reference/rust-gui-tui-and-ecosystem.md`** — read **before** a Rust
@@ -1293,7 +1305,7 @@ single-CLAUDE.md rationale into the per-topic docs below):
   `lexical-binding` cookie) is `emacs-lisp-coding-standard.md`.
 - **`~/.claude/reference/build-time-bind-mounts-for-install-scripts.md`** — read
   **before** adding or changing how a `Dockerfile` brings in an install or build script
-  (`RUN --mount=type=bind` per script, not `COPY`): the measured cache behaviour, the
+  (`RUN --mount=type=bind` per script, not `COPY`): the measured cache behavior, the
   SELinux result, and which files stay `COPY`.
 - **`~/.claude/reference/makefile-feature-flag-guards.md`** — read **before** adding or
   changing a run target whose tool exists only when a build-time feature flag was on
@@ -1360,7 +1372,7 @@ single-CLAUDE.md rationale into the per-topic docs below):
 - **`~/.claude/reference/shell-and-gate-scripts.md`** — read when writing/reviewing a
   gate or format script, writing a Makefile `podman run` target or a script that fetches
   with git, editing a committed script, doing a bulk find-and-fix across many files, or
-  a Bash tool command fails with zsh-flavoured errors.
+  a Bash tool command fails with zsh-flavored errors.
 - **`~/.claude/reference/script-language-choice.md`** — read when writing a new ad-hoc
   script or `tools/` tool and choosing Bash vs Python, converting a logic-heavy shell
   script to Python, or deciding whether a helper inside a tool earns promotion to a
@@ -1394,7 +1406,7 @@ single-CLAUDE.md rationale into the per-topic docs below):
   files; the rules for not burning tokens (the everyday essence is inline above under
   "Token & context economy").
 
-All these paths, and the two `@`-imports below, resolve in the container, where the
+All these paths, and the three `@`-imports below, resolve in the container, where the
 Makefile mounts `tasks/reference/` to `~/.claude/reference/`.
 
 `@~/.claude/stack.md` imports the **global diversion stack** (see "The diversion trail"
@@ -1415,4 +1427,8 @@ standing authorizations). The tracked default is blank; `make shell` mounts the 
 while personal specifics layer in per-user. See
 `ai-coding-conventions.personal.example.md` and `FORKING.md`.
 
+`@~/.claude/reference/american-english-spelling.md` imports the spelling patterns and
+word list behind "Write American English spelling" above.
+
 @~/.claude/stack.md @~/.claude/ai-coding-conventions.personal.md
+@~/.claude/reference/american-english-spelling.md

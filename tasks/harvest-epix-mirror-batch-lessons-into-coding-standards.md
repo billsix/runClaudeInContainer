@@ -72,7 +72,7 @@ Each item: the rule, the evidence, and where the search found the doc silent.
      false, and `reduce()` turned -2/4 into 2147483647/2).
    - A 1-based index checked only at its upper bound (`data_file`: column 0 wrapped).
 
-   Unsigned wrap is defined behaviour, so UBSan in trap mode and ASan passed all 108
+   Unsigned wrap is defined behavior, so UBSan in trap mode and ASan passed all 108
    figures while these were present; every one was found by reading. **To do while
    writing this entry:** build a scratch file holding the four shapes under
    `-Wsign-compare -Wsign-conversion` with g++ and with clang, record which flag reports
@@ -85,7 +85,7 @@ Each item: the rule, the evidence, and where the search found the doc silent.
    process-wide singletons are owned by one application object, which a library does not
    have (decision 3). Two conditions: no singleton's destructor reaches another
    singleton, and the exit path is checked with a real process exit, including a Python
-   interpreter with the extension loaded. The never-freed `new` is the usual defence
+   interpreter with the extension loaded. The never-freed `new` is the usual defense
    against destruction order and is still right when a destructor does reach another
    global.
 
@@ -160,7 +160,7 @@ Each item: the rule, the evidence, and where the search found the doc silent.
 13. **A hand-written copy operation suppresses the moves, and that can stay.** Classes
     that deep-copy through a `unique_ptr` member keep their copy constructor and
     assignment; a move request then copies, as before the migration. Adding moves is an
-    optimisation, a separate change.
+    optimization, a separate change.
 14. **A sort comparator written for pointers keeps its order when the elements become
     values** only if it compares the same fields; check the output, do not assume
     (`by_distance`, verified by identical figure output).
@@ -224,7 +224,7 @@ Each item: the rule, the evidence, and where the search found the doc silent.
 24. **`ty`, not `pyright`, in an image that builds or runs offline.** The pip `pyright`
     package is a launcher that downloads Node on first run. The doc mentions both
     checkers and does not say this.
-25. **Defer an expensive artefact to first use.** `Animation.gif` is assembled on first
+25. **Defer an expensive artifact to first use.** `Animation.gif` is assembled on first
     display or `save()`, as `Figure.png` already was; the gate went from 10 minutes to
     5.5. A lazy object that fails keeps the reason, warns, and stays usable; the eager
     call raises.

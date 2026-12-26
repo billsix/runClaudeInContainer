@@ -55,7 +55,7 @@ match, and a task per project whose image changes.
   - McNopperOpenGL, openglredbook4.5, openglredbook9examples and sb7code install ty and
     their requirements unpinned (no `constraints.txt`); ty's rule renames turned their
     `type-check` red on 2026-12-01.
-- **What could favour system packages:**
+- **What could favor system packages:**
   - Packages Fedora builds against system libraries: wxPython, PyQt, GTK bindings,
     PyOpenGL, numpy and scipy against Fedora's BLAS.
   - Smaller images and no duplicate copies.
