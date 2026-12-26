@@ -71,7 +71,7 @@ A `:z` or `:Z` run mount gives a repo the second type as a side effect.
 runCrushInContainer runs with `label=disable` and never relabels, so its files stay
 `unlabeled_t`. `tools/check_build_bind_mount.sh` relabels its test directory with `:Z`
 before every case, and geometricalgebra, the full build that passed, already had
-`container_file_t`. So "a plain mount passes" was shown only for relabelled files. This
+`container_file_t`. So "a plain mount passes" was shown only for relabeled files. This
 fits every observation except the imps denial, which was about categories; it is **not
 yet proven**, since the sandbox cannot enforce SELinux.
 
@@ -95,7 +95,7 @@ The full comparison is in
 - No Dockerfile in any repo puts `z`, `Z` or `relabel` on a `RUN --mount`.
 - Most Makefiles mount the repo with `:Z`; the vendored `elpa/` with `:U,z`.
 - McNopperOpenGL, openglredbook4.5, sb7code and buildLineageOS use
-  `--security-opt label=disable` and leave the mounts unlabelled on purpose.
+  `--security-opt label=disable` and leave the mounts unlabeled on purpose.
 - X11 targets use `--security-opt label=type:container_runtime_t`.
 - Mounts with neither a label nor `label=disable`, so likely to be denied: the X
   authority file in CodeTheClassics, OpenGLSuperBibleV4Code and smc, and the WAD file in
@@ -105,7 +105,7 @@ The full comparison is in
 
 - `:z` gives content a label every container shares; `:Z` gives it one container's
   private label. Red Hat's guidance is never to relabel system directories such as
-  `/home` or `/etc`, and that relabelling a large tree is slow
+  `/home` or `/etc`, and that relabeling a large tree is slow
   (<https://developers.redhat.com/articles/2025/04/11/my-advice-selinux-container-labeling>).
 - `RUN --mount=type=bind,...,Z` built with crun and failed with runc ("bind mounts
   cannot have any filesystem-specific options applied"), because buildah passed the flag

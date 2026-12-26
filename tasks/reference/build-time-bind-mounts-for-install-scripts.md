@@ -132,7 +132,7 @@ of `target=` leaves the plain path.
   `z` to Docker.
 - **Docker must not be given the value.** It would become part of the target path
   (`/usr/local/bin/a.sh,z`).
-- The engine is recognised by its command name. Where `docker` is podman under another
+- The engine is recognized by its command name. Where `docker` is podman under another
   name, pass `BUILD_MOUNT_FLAGS='--build-arg BIND_OPTS=,z'`.
 
 **Tested 2026-12-23, nested** (podman 6.2.1, BuildKit 0.35.2):
@@ -159,10 +159,10 @@ builds the variable form to the end.
 
 ### What was measured without the option, 2026-11-26
 
-**This covers relabelled files only.** Each test file had been given the type
+**This covers relabeled files only.** Each test file had been given the type
 `container_file_t` by a `:Z` run. Files on the maintainer's data disk that no container
-has relabelled are `unlabeled_t`, which confined containers are normally refused; that
-is the likely reason runCrushInContainer needed `z`.
+has relabeled are `unlabeled_t`, which confined containers are normally refused; that is
+the likely reason runCrushInContainer needed `z`.
 
 The worry: every project Makefile mounts its repo with `:Z`, so after `make shell` or
 `make test` the repo's files carry one container's private MCS categories
@@ -172,7 +172,7 @@ and a `RUN` step is a confined process with different categories. imps
 using `COPY` (in the comment above `COPY libultraship/requirements.txt`).
 
 **Measured on the maintainer's host, 2026-11-26 (podman 6.2.0, `getenforce` =
-Enforcing):** a context directory was relabelled by a `podman run -v …:Z`, giving its
+Enforcing):** a context directory was relabeled by a `podman run -v …:Z`, giving its
 script `container_file_t:s0:c563,c592`, and then built five ways. All five passed:
 
 The same script was then run with Docker 29.9.3 on that host (as root; the context got

@@ -131,7 +131,7 @@ def task_doc(repo: pathlib.Path) -> str | None:
     }
     private: int = 0
     shared: int = 0
-    unlabelled: list[str] = []
+    unlabeled: list[str] = []
     path: str
     lines: list[str]
     for path, lines in run_files.items():
@@ -145,7 +145,7 @@ def task_doc(repo: pathlib.Path) -> str | None:
                 elif "z" in options:
                     shared += 1
                 else:
-                    unlabelled.append(f"{path}: {match.group(1)}:{match.group(2)}")
+                    unlabeled.append(f"{path}: {match.group(1)}:{match.group(2)}")
     label_flags: list[str] = sorted(
         {
             f"{path}: {flag}"
@@ -190,13 +190,13 @@ where `getenforce` prints `Enforcing`.
 {bullets(build_files)}
 - Bind mounts on a Dockerfile `RUN`: {len(build_mounts)}, of which
   {sum(1 for mount in build_mounts if BUILD_RELABEL.search(mount))} carry a relabel option.
-- Run mounts in Makefiles and scripts: {private} with `:Z`, {shared} with `:z`, {len(unlabelled)} with neither.
-{bullets(unlabelled)}
+- Run mounts in Makefiles and scripts: {private} with `:Z`, {shared} with `:z`, {len(unlabeled)} with neither.
+{bullets(unlabeled)}
 - SELinux flags on container runs: {len(label_flags)}
 {bullets(label_flags)}
 
 A mount with neither label is correct when its container runs with `label=disable`, and for a
-socket, which must not be relabelled.
+socket, which must not be relabeled.
 
 ## Plan
 

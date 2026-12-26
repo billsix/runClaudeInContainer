@@ -8,7 +8,7 @@ host", and "The Bash tool runs commands through the user's login shell (here: zs
 also holds the bash naming and scope rules ("Names and scope in bash"), which apply to
 every bash script. Read on demand when writing/reviewing a gate or format script or any
 other bash script, editing a committed script, or a Bash tool command fails with
-zsh-flavoured errors.
+zsh-flavored errors.
 
 github.com/billsix/runCrushInContainer has a copy of the portable sections (multi-step
 failure, executable bit, run-anywhere format scripts, batch `-it`, fetches without
@@ -19,7 +19,7 @@ edit them here and re-copy them there.
 
 **In this sandbox my Bash tool executes each command through the user's interactive
 login shell, which is `zsh`, not `bash`** — a wrong assumption I keep making, then
-watching commands fail with `zsh`-flavoured errors (`parse error near 'head'`,
+watching commands fail with `zsh`-flavored errors (`parse error near 'head'`,
 `(eval):N: ...`, `zsh: no matches found: *.md`). The symptom set (the maintainer flagged
 it 2026-08-14: "why do you keep running zsh instead of bash?"):
 

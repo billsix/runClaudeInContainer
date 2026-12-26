@@ -136,9 +136,9 @@ holds the shared *why*.
   commit after each step.
 - **Don't over-scaffold.** This is for genuinely multi-phase work. A two-step job is
   usually just one task with two phases in its body; reach for the umbrella+children
-  shape when there are three-plus sizeable, sequential chunks, or when a step has its
-  own commit boundary I'll want to stop at. When in doubt, one task with a phase list is
-  the lighter default.
+  shape when there are three-plus sizable, sequential chunks, or when a step has its own
+  commit boundary I'll want to stop at. When in doubt, one task with a phase list is the
+  lighter default.
 
 ### Archiving a completed task
 

@@ -9,7 +9,7 @@
 #   private    container_file_t with one container's private categories, which is
 #              what `podman run -v …:Z` (a project's `make shell`) leaves
 #   unlabeled  unlabeled_t, which files on a data disk have when nothing has
-#              relabelled them
+#              relabeled them
 #
 # Run it on an SELinux-enforcing host (inside the sandbox SELinux is off, and only
 # the syntax is tested). It touches nothing outside its own two temporary

@@ -104,7 +104,7 @@ without it fails at `cgroup.subtree_control`.
 **Why cgroups work now (inferred, not isolated by a test):** podman's default
 `--cgroupns=private` for the outer container plus the cgroup2 `nsdelegate` mount give
 the sandbox a writable subtree of its own; the sandbox's `--cap-add=sys_admin` and
-`unmask=ALL` let crun write it. This is the host stack's behaviour, not a flag this
+`unmask=ALL` let crun write it. This is the host stack's behavior, not a flag this
 repository sets for cgroups, so an older host podman can take it away again (the
 2026-08-29 update above).
 

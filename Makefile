@@ -274,7 +274,7 @@ ifeq ($(KVM),1)
     $(error KVM=1 needs NESTED_PODMAN=1: the guest runs in a container nested in the sandbox)
   endif
   ifeq ($(wildcard /dev/kvm),)
-    $(error KVM=1 but this host has no /dev/kvm: enable virtualisation in the firmware and load the kvm module)
+    $(error KVM=1 but this host has no /dev/kvm: enable virtualization in the firmware and load the kvm module)
   endif
   KVM_FLAGS := --device /dev/kvm $(if $(findstring keep-groups,$(CONTROLLER_FLAGS_FOR_CONTAINER)),,--group-add keep-groups) -e SANDBOX_KVM=1
 else

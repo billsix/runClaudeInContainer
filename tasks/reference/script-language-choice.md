@@ -7,7 +7,7 @@ earns promotion to a shared module. Companion to
 and total-dispatch rules apply to both languages),
 `~/.claude/reference/task-doc-conventions.md` (the ad-hoc-vs-`tools/` *promotion* rule,
 which is orthogonal to language), and `~/.claude/reference/shell-and-gate-scripts.md`
-(the mechanics a shell gate must honour). Written after a 2026-10-29 cross-repo sweep
+(the mechanics a shell gate must honor). Written after a 2026-10-29 cross-repo sweep
 converted the worst offenders (William Emerison Six <billsix@gmail.com>).
 
 ## The rule
@@ -72,7 +72,7 @@ exec python3 "$(dirname "$0")/foo.py" "$@"
 Callers — Makefiles, Dockerfiles, docs, sibling tools that invoke it by path — change
 nothing. Keep the shim's executable bit (`git add --chmod=+x`; a `Write` rewrite drops
 it). This shim pattern is already idiomatic (imps' per-project `check-comment-only.sh`
-wrappers are themselves `exec`-shims). **Prove the port is behaviour-identical before
+wrappers are themselves `exec`-shims). **Prove the port is behavior-identical before
 relying on it**: capture the old script's output on real inputs, run the new one, `diff`
 — byte-identical is the bar for a gate/tool whose output other scripts parse.
 
