@@ -40,6 +40,15 @@ been swept, one repository and one commit at a time, with its gates passing.
   proves the rename; a published API name is a breaking change and needs the
   maintainer's decision.
 - **Records stay as written:** archived tasks and review records are not swept.
+- **Each project has its own task** (the maintainer's request, 2026-12-26):
+  `tasks/american-english-spelling-sweep.md` in 31 projects. In 29 of them the prose
+  sweep is done and the task archived, on a branch named
+  `american-english-spelling-sweep` (in github.com/billsix/geometricalgebra on
+  `review-2026-12-26-follow-up-tasks`); names, strings and docstrings were left. Not
+  started: `baldwin` and `whitakers-words`, where the task doc is written. Not given a
+  task: the upstream-only checkout of github.com/pygae/galgebra, two mirrors of other
+  people's textbooks with no `tasks/` folder (`osbooks-algebra-1`,
+  `differentialEquationsTrench`), and `mathnotebooks`, where the count found nothing.
 
 ## Plan
 
