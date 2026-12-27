@@ -41,14 +41,23 @@ been swept, one repository and one commit at a time, with its gates passing.
   maintainer's decision.
 - **Records stay as written:** archived tasks and review records are not swept.
 - **Each project has its own task** (the maintainer's request, 2026-12-26):
-  `tasks/american-english-spelling-sweep.md` in 31 projects. In 29 of them the prose
-  sweep is done and the task archived, on a branch named
-  `american-english-spelling-sweep` (in github.com/billsix/geometricalgebra on
-  `review-2026-12-26-follow-up-tasks`); names, strings and docstrings were left. Not
-  started: `baldwin` and `whitakers-words`, where the task doc is written. Not given a
-  task: the upstream-only checkout of github.com/pygae/galgebra, two mirrors of other
-  people's textbooks with no `tasks/` folder (`osbooks-algebra-1`,
-  `differentialEquationsTrench`), and `mathnotebooks`, where the count found nothing.
+  `tasks/american-english-spelling-sweep.md` in 31 projects. In 30 of them the prose
+  sweep is done and the task archived (as of 2026-12-27; in
+  github.com/billsix/billsNotes still on its unmerged branch
+  `american-english-spelling-sweep`); names, strings and docstrings were left. Not
+  started: `baldwin`, where the task doc is written and the maintainer's staged work was
+  in the index. Not given a task: the upstream-only checkout of
+  github.com/pygae/galgebra, two mirrors of other people's textbooks with no `tasks/`
+  folder (`osbooks-algebra-1`, `differentialEquationsTrench`), and `mathnotebooks`,
+  where the count found nothing.
+- **Where the sweep's script is.** Each swept project's commit "Write American English
+  spelling in this project's own prose" holds the rewrite script as
+  `tasks/adhoc/american-english-spelling-sweep/fix.py` (removed by the next commit),
+  with that project's searched paths filled in. The driver that ran it per project was
+  not saved; it did this: branch, commit the task, run `fix.py --files` and then
+  `fix.py` again to prove the second run changes nothing, `mdformat` the changed
+  Markdown, compile the changed Python, check that every other changed file has as many
+  lines added as removed, write the done-record, commit, archive, commit.
 
 ## Plan
 
