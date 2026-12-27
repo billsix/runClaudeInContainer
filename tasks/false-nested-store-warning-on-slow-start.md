@@ -1,6 +1,6 @@
 # The nested-store warning at shell start is false when the first `podman info` is slow
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress
 
 **Priority:** 5
 
@@ -88,9 +88,10 @@ reported.
    prints the "not using it" warning.
 5. Make the same change in github.com/billsix/runCrushInContainer (its sibling task).
 
-## Open questions
+## Decisions
 
-1. Besides the separate message for "no answer", should the check also (a) raise the
-   timeout, (b) run one untimed warm-up `podman info` first, or (c) do neither?
-   Recommended: (c). Both (a) and (b) make every shell start on a slow disk wait for
-   podman, and the separate message already removes the false statement.
+- **The timeout stays at 10 seconds and there is no warm-up call** (William Emerison Six
+  <billsix@gmail.com>, 2026-12-27). The question was whether, besides the separate
+  message for "no answer", the check should also raise the timeout or run one untimed
+  `podman info` first. Either makes every shell start on a slow disk wait for podman,
+  and the separate message already removes the false statement.
