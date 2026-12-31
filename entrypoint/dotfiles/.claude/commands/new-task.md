@@ -51,6 +51,15 @@ Steps:
 
    - [ ] <first step>
 
+   ## Milestones
+
+   <Only when the plan has three or more steps that each change what runs; delete
+   the section otherwise. Each ends in a commit and passes the format gate.>
+
+   1. **<The state, as a sentence about the program.>** Check: `<command>`, and the
+      number or exit status to expect. Commit:
+
+
    ## Notes / decisions
 
    ## Open questions
@@ -72,7 +81,11 @@ Steps:
    each, per the scale in the "Task documents" section of `CLAUDE.md` — 1=highest
    priority / easiest, geometric ~1.5×/step) with a one-line rationale for each, and let
    me adjust before finalizing. Leave Plan/Notes/Open questions for me or for our work
-   to populate.
+   to populate. **Draft the `## Milestones` list with the plan** when the task has three
+   or more steps that each change what runs: each entry a state that can be seen, with
+   its check written now ("Milestones" in
+   `~/.claude/reference/task-doc-conventions.md`); the first milestone of work on new
+   tools is the smallest program that runs with them.
 
    - **If the task can't start until an external condition changes** (an upstream
      feature ships, a release lands, a standard stabilizes, or I run a hands-on
