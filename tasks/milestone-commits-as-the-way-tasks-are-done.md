@@ -106,7 +106,7 @@ Propose a definition tight enough to check, and test it against real work. A can
   it did not show before;
 - with a **check** written down before the work starts: a command and what to expect
   from it (a test, a headless run and its exit status, a screenshot and what is in it;
-  see `tasks/opengl-screenshots-with-readpixels.md`);
+  see `tasks/archive/2026/12/31/opengl-screenshots-with-readpixels.md`);
 - small: an hour or two of an agent's work, not a day's;
 - ending in **one commit** whose tree passes the repository's format gate and whose
   message says what works now and how to see it.
