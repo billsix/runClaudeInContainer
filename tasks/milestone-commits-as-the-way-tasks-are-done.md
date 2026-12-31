@@ -1,8 +1,7 @@
 # Tasks are done as a series of working states, each with its own commit
 
-**Status:** complete
-
-**Completed:** 2026-12-31
+**Status:** in progress — reopened 2026-12-31 for milestones 5 and 6, which the
+maintainer added at review
 
 **Created:** 2026-12-31 (William Emerison Six <billsix@gmail.com>)
 
@@ -106,6 +105,28 @@ has no program to run.
 4. **Documents.** This record. Check: the format gate;
    `python3 tools/check_reference_paths.py` reported nothing new in the changed files
    (its three rows there are example paths that were reported before).
+
+### Added at review (William Emerison Six <billsix@gmail.com>, 2026-12-31)
+
+The maintainer asked whether the rewrite of the task and reference files for one voice
+had been done as the last step. It had been done for the task document and not for the
+reference files; commit `032dd02` did it for them afterwards. He then asked that the
+rule itself say so: "add to that task that that is the last step, in its own commit, of
+the workflow. By the time all of the milestones are done, I expect that work to be done,
+for the consistent voice."
+
+5. **The conventions say that the last milestone of every task is the voice rewrite, in
+   its own commit.** The conventions file, the git-workflow and task-document
+   references, and both commands. Check:
+   `git grep -c 'last milestone of every task' -- entrypoint/dotfiles/.claude/CLAUDE.md tasks/reference/git-workflow-conventions.md tasks/reference/task-doc-conventions.md`
+   prints a count for each of the three files. Commit:
+6. **One voice: this task's own last milestone.** This record, and every reference
+   document the task changed, read through and brought into one voice and tense, in a
+   commit that changes nothing else. Check: in the text this task added to
+   `tasks/reference/`,
+   `git diff master -- tasks/reference | grep '^+' | grep -ci 'the maintainer\|the agent'`
+   prints 0 (those documents speak as the maintainer, in the first person); the format
+   gate.
 
 ## Not done, and why
 
