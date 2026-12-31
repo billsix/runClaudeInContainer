@@ -1,7 +1,7 @@
 # Move the language coding standards into their own folder
 
-**Status:** open — both questions answered 2026-12-31 (Decisions, at the end); ready,
-not started
+**Status:** in progress (2026-12-31), on branch `coding-standards-in-their-own-folder`;
+both questions answered (Decisions, at the end)
 
 **Priority:** 5
 
