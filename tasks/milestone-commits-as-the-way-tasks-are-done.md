@@ -1,7 +1,9 @@
 # Tasks are done as a series of working states, each with its own commit
 
-**Status:** in progress — reopened 2026-12-31 for milestones 5 and 6, which the
-maintainer added at review
+**Status:** complete
+
+**Completed:** 2026-12-31 (archived after milestone 4, reopened the same day for
+milestones 5 and 6, which the maintainer added at review, and archived again)
 
 **Created:** 2026-12-31 (William Emerison Six <billsix@gmail.com>)
 
@@ -14,7 +16,9 @@ created, and that the agent reach them one at a time and commit at each. The
 investigation tested a definition against 14 milestone commits made that way in
 github.com/billsix/geometricalgebra before the rule was written, he answered seven
 questions, and the rule was written into the conventions every session loads, the two
-reference documents behind them, and the `/new-task` and `/archive-task` commands.
+reference documents behind them, and the `/new-task` and `/archive-task` commands. At
+his review the rule gained its last part: a task's final milestone is the rewrite of its
+documents for one voice, in its own commit.
 
 Where the rule is now:
 
@@ -89,7 +93,7 @@ are answered; a recommendation is checked against the source before it is offere
 
 Each was an unsigned commit on branch `milestone-commits-as-the-way-tasks-are-done` and
 passed `bash entrypoint/format.sh` (exit 0). The checks were searches, since a document
-has no program to run.
+has no program to run. The first four were planned; 5 and 6 were added at review.
 
 1. **The always-loaded conventions stated the rule.** Check: no match for
    `squash to one-commit-per-task` or `say-so doesn.t carry` in
@@ -102,7 +106,7 @@ has no program to run.
 3. **A new task was scaffolded with milestones, and the done-record kept them.** Check:
    `git grep -l '## Milestones' -- entrypoint tasks/reference` listed the conventions
    file, both commands and the task-document reference. Commit: `80acd86`.
-4. **Documents.** This record. Check: the format gate;
+4. **Documents.** The first done-record. Commit: `231f791`. Check: the format gate;
    `python3 tools/check_reference_paths.py` reported nothing new in the changed files
    (its three rows there are example paths that were reported before).
 
@@ -110,23 +114,25 @@ has no program to run.
 
 The maintainer asked whether the rewrite of the task and reference files for one voice
 had been done as the last step. It had been done for the task document and not for the
-reference files; commit `032dd02` did it for them afterwards. He then asked that the
-rule itself say so: "add to that task that that is the last step, in its own commit, of
-the workflow. By the time all of the milestones are done, I expect that work to be done,
-for the consistent voice."
+reference files: the two documents speak as the maintainer in the first person, and the
+sections added for this task said "the maintainer" and "the agent". Commit `032dd02`
+rewrote 19 passages, after the archive move. He then asked that the rule itself say so:
+"add to that task that that is the last step, in its own commit, of the workflow. By the
+time all of the milestones are done, I expect that work to be done, for the consistent
+voice."
 
-5. **The conventions say that the last milestone of every task is the voice rewrite, in
-   its own commit.** The conventions file, the git-workflow and task-document
-   references, and both commands. Check:
-   `git grep -c 'last milestone of every task' -- entrypoint/dotfiles/.claude/CLAUDE.md tasks/reference/git-workflow-conventions.md tasks/reference/task-doc-conventions.md`
-   prints a count for each of the three files. Commit:
-6. **One voice: this task's own last milestone.** This record, and every reference
-   document the task changed, read through and brought into one voice and tense, in a
-   commit that changes nothing else. Check: in the text this task added to
-   `tasks/reference/`,
+5. **The conventions said that the last milestone of every task is the voice rewrite, in
+   its own commit.** The conventions file, the git-workflow reference ("The last
+   milestone: one voice"), the task-document reference, and both commands. Check:
+   `git grep -c 'last milestone of every task'` printed 1 for each of the three
+   documents. Commit: `768384f`.
+6. **One voice: this task's own last milestone.** This record was rewritten into the
+   past tense, and the three reference documents the task changed were read through.
+   Check: in the text the task added to `tasks/reference/`,
    `git diff master -- tasks/reference | grep '^+' | grep -ci 'the maintainer\|the agent'`
-   prints 0 (those documents speak as the maintainer, in the first person); the format
-   gate.
+   printed 3, each a line that quotes those words to state the rule; the format gate
+   exited 0. The commit also wrapped one long line in the task-document reference's
+   example.
 
 ## Not done, and why
 
@@ -137,6 +143,11 @@ for the consistent voice."
 - **The personal overlay** (github.com/billsix/dotfiles, "Before you commit for me") was
   read and not changed: it says to run the format gate before a commit the maintainer
   allows, which the new rule also says.
+- **An older section in the other voice was left.** "Pushing is mine: no push credential
+  ever enters a container" in `tasks/reference/git-workflow-conventions.md` speaks of
+  "the maintainer" throughout (13 lines use the words), in a document that otherwise
+  speaks as him. It predates this task and is a whole section, so by the new rule it was
+  reported and not rewritten.
 - **"One existing open task rewritten into the new form"** was met by tasks written that
   way during the same days, not by a rewrite done for this task: the two archived
   geometricalgebra tasks the reference documents cite.

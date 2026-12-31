@@ -60,7 +60,9 @@ Each ends in a commit and passes the format gate.
    `python tools/probe.py diff blank.png surface.png` reports more than 10,000 pixels
    changed, none in the menu bar's rows. Commit: (the next commit fills this in)
 3. **Documents.** The reference document and the changelog entry. Check: the format gate and `make test`.
-4. **One voice.** This document as a done-record, and the reference document read through in its own voice; nothing else changes. Check: no "the agent" in the added text of a first-person document; the format gate.
+4. **One voice.** This document as a done-record, and the reference document read
+   through in its own voice; nothing else changes. Check: no "the agent" in the added
+   text of a first-person document; the format gate.
 ```
 
 - **The check is written before the work**, as a command and the number or exit status
