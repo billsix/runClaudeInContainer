@@ -1293,6 +1293,12 @@ the per-topic docs below):
   windows or without, the `SCREENSHOT_PATH` variables every project uses, the ways a
   read goes wrong, and how to judge a picture by its numbers. Examples to copy are
   beside it.
+- **`~/.claude/reference/opengl-program-structure.md`** — read **before** writing or
+  reviewing an OpenGL or other 3D graphics program that uses shaders: one pipeline
+  object per shader program (its handle and its own uniform and attribute locations),
+  and every call that changes what is current (`glUseProgram`, `glBind*`, `glEnable`)
+  made for a block that puts it back (a context manager in Python, a scope guard in
+  C++), never `glBindVertexArray(0)` in a core-profile program.
 - **`~/.claude/reference/c-modernization-sweep.md`** — read **before** sweeping those
   modern idioms through an *existing*/legacy C tree, for the preservation hazards (where
   the idioms must NOT be applied — setjmp/longjmp locals, loop-carried accumulators,
