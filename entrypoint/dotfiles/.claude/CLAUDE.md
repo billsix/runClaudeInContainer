@@ -1287,6 +1287,12 @@ the per-topic docs below):
   in one scope loses clicks), the SDL2 + OpenGL 3 choices, the flags the browser build
   needs, files in the page, the pinned emsdk and its cache, serving on localhost only,
   and the headless checks.
+- **`~/.claude/reference/opengl-screenshots-with-readpixels.md`** — read **before**
+  building, changing or debugging an OpenGL program, and before saying a graphics change
+  works: how a program photographs itself with `glReadPixels`, with the Dear ImGui
+  windows or without, the `SCREENSHOT_PATH` variables every project uses, the ways a
+  read goes wrong, and how to judge a picture by its numbers. Examples to copy are
+  beside it.
 - **`~/.claude/reference/c-modernization-sweep.md`** — read **before** sweeping those
   modern idioms through an *existing*/legacy C tree, for the preservation hazards (where
   the idioms must NOT be applied — setjmp/longjmp locals, loop-carried accumulators,
