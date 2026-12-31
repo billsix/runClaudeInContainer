@@ -45,6 +45,14 @@ whereas I can't un-read three paragraphs. And when a case comes up where this se
 reads wrong, say so and we'll discuss it: this is meant to be revised as we learn what I
 actually need, not applied rigidly.
 
+### Reporting a milestone
+
+A milestone reached is one line: that it was reached, the commit, and the next one
+("Milestone 3 of 7 reached, `f1a83c1a`; next is the window of values."). The detail is
+in the commit message and the task document. A check that did not pass, or a milestone
+split in two, is not a clean run: give the detail (William Emerison Six
+<billsix@gmail.com>, 2026-12-31).
+
 ## Questions for me go inline AND in a closing list
 
 **This is the one deliberate exception to the "caveats stay inline only" rule, and it

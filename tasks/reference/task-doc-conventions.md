@@ -37,6 +37,68 @@ need neither):
   **decisions already made with their rationale** — enough that a fresh reader can act
   without the originating conversation.
 
+### Milestones — the working states a task passes through
+
+**A task whose plan has three or more steps that each change what runs has a
+`## Milestones` section, written when the task is created** (William Emerison Six
+<billsix@gmail.com>, 2026-12-31; the commit side is in `git-workflow-conventions.md`,
+"Milestone commits"). It comes after the Plan (or Approach), not in place of it: the
+Plan says how the thing is designed, the Milestones say in what order it becomes
+visible.
+
+Each entry is a state, not an action ("a drag orbits the camera", not "add the camera"),
+and carries its check:
+
+```markdown
+## Milestones
+
+Each ends in a commit and passes the format gate.
+
+1. **The window opens.** A blank OpenGL window with one empty ImGui window. Check:
+   `python examples/grapher.py --frames 3` exits 0 under Xvfb. Commit: `1a2b3c4`.
+2. **A surface is drawn.** The plot of `z = x * y`, unlit. Check:
+   `python tools/probe.py diff blank.png surface.png` reports more than 10,000 pixels
+   changed, none in the menu bar's rows. Commit: (the next commit fills this in)
+3. **Documents.** The reference document and the changelog entry. Check: the format gate and `make test`.
+4. **One voice.** This document as a done-record, and the reference document read
+   through in its own voice; nothing else changes. Check: no "the agent" in the added
+   text of a first-person document; the format gate.
+```
+
+- **The check is written before the work**, as a command and the number or exit status
+  to expect. If no such check can be written, the milestone is not yet understood: split
+  it or investigate first.
+- **The last two milestones are the documents, then the voice rewrite.** The documents
+  milestone holds the reference docs, `CLAUDE.md`, the changelog entry, and the SHAs of
+  the milestones before it. **The last milestone of every task is the voice rewrite, in
+  its own commit:** this document rewritten into its done-record, and every reference
+  document the task changed read through and brought into one voice and tense
+  (`git-workflow-conventions.md`, "The last milestone: one voice"). The archive move is
+  the only commit after it.
+- **The list changes only in a commit that says why** (a milestone split after a failed
+  attempt, one added at my review, one dropped). Renumber, and keep the reason in the
+  task's notes.
+- **`Commit:` is filled in by the next commit that touches the task document**, since a
+  commit cannot contain its own SHA.
+- **After a context compaction or in a new session, the list is how you find out where
+  you are:** the entries with a commit are done; the first without one is next.
+- **The done-record keeps the list** (see "Archiving a completed task"): past tense,
+  each with its commit, as the table of contents of the task's history. Check that each
+  SHA resolves when archiving.
+- **A milestone against a step task:** a milestone is hours of work inside one task
+  document; a step with its own decisions for me, its own review, or days of work is a
+  step task under an umbrella ("Step tasks"), and has milestones of its own.
+- **An investigation task's milestones are findings** (an inventory, a spike that built,
+  a measurement), each recorded in the task with its numbers. It ends with a
+  recommendation and numbered questions; when all are answered they are written in as
+  Decisions, the task is archived, and follow-on tasks carry the work.
+- **A task with fewer than three such steps has no milestone list:** a plan and one work
+  commit.
+
+Worked examples: github.com/billsix/geometricalgebra,
+`tasks/archive/2026/12/31/integral-approximation-grapher.md` (seven) and
+`tasks/archive/2026/12/31/double-integral-grapher.md` (eleven, four added at review).
+
 ### Priority & difficulty (rough triage for "what to work on next")
 
 **Each header field is its own paragraph** (a blank line between `**Status:**`,
@@ -180,9 +242,9 @@ the **work paths first, then the archive paths** — not by leaving the move on 
 and not by moving it before the work commit. The archive is an **owed, tracked** action
 I do after the work commit (record it in the task's `Status` or the stack); say so
 plainly (*"done and staged; I'll `git mv` it to archive in its own commit once you've
-committed the work"*), never as a question. **When I've authorized you to commit this
-session** (per-project, per-session — the quick-save mode), you make the commits
-yourself: commit the work (+ adhoc scripts), then commit the archive-move + one-shot
+committed the work"*), never as a question. **When the task is one I gave the go-ahead
+for** (so you commit its milestones yourself; "Milestones", above), you make these
+commits too: commit the work (+ adhoc scripts), then commit the archive-move + one-shot
 `git rm` as a **separate** commit — the same two boundaries, never one combined "work +
 archive" commit. "Pending review" applies to the *work*, not the lifecycle move.
 

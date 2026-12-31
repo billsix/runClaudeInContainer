@@ -1,10 +1,9 @@
-# Git workflow — staging, quick-save commits, squash, and the pre-squash harvest
+# Git workflow — staging, milestone commits, and the squash when asked for
 
 **Reference document** — the full bullets, mechanics, and rationale behind the terse Git
 rules in the cross-project `CLAUDE.md` ("Git: I commit, you don't — but you DO stage",
-"Pushing is mine" and "Quick-save commits, then squash"). Read on demand when staging
-finished work, or when the user has authorized committing for a long unattended task and
-you need the quick-save/squash rhythm.
+"Pushing is mine" and "A task is done as milestones"). Read on demand when staging
+finished work, before the first milestone commit of a task, and when I ask for a squash.
 
 ## Git: I commit, you don't — but you DO stage
 
@@ -119,32 +118,228 @@ instead of signing, as it should.
 - The guards catch the common mistakes, not a determined user: the maintainer can still
   type any `podman run` by hand. The rule itself is what binds an agent.
 
-## Quick-save commits, then squash to a per-task history (only when I authorize committing)
+## Milestone commits: a task is done as working states, each with its own commit
 
-**The default from "Git: I commit, you don't" still holds — don't commit unless I
-explicitly tell you to.** This workflow applies **only** when I've said, in this
-session, that you may commit. That say-so is the trigger — not the mere presence of a
-repo-local `CLAUDE.md`, and it doesn't carry over to the next session. I'll typically
-authorize it for **long-running tasks where I'm away from the computer** and you have to
-make decisions yourself: in that mode, commit as you go (below), keep working, and **log
-the decisions/open questions** (in the task doc) for me to review when I'm back. When
-I've given that go-ahead, use this two-phase rhythm:
+**The rule** (William Emerison Six <billsix@gmail.com>, 2026-12-31): a task names its
+intermediate working states when it is created, and you reach them one at a time and
+make a commit at each, before the whole job is done. As I put it: "If I wanted to teach
+a younger programmer how to program effectively, one way to do such would be to show
+them incremental progress towards a goal, and planning it out. I want your git history
+to reflect this … I'm not concerned about having too many commits. My goal is
+traceability, explainability, and the ability for the large language model to make
+incremental progress." My example: for a 3D grapher, first the investigation of which
+libraries to use, then a blank OpenGL window with a dummy ImGui window, then the plot,
+the lighting and the movable camera, each a small piece of work with a commit after it.
 
-- **During the work — quick-saves.** Commit freely as you go, like video-game
-  quick-saves: one commit per meaningful step (a slice compiles, a milestone passes, a
-  binding builds, a bug is fixed, a task doc updated). Small, frequent, honestly-labeled
-  checkpoints. They're restore points — if a later change breaks something, diff/reset
-  to the last good one — and they let me follow the play-by-play. Don't optimize these
-  for a clean final history; optimize for "never lose a working state." Granular commits
-  interleaved with `tasks:`-tracking commits are fine and expected here.
-- **At the end — squash to a per-task history.** Once the work (or a phase) is done and
-  verified, collapse the quick-saves into a clean **one-commit-per-task** history, each
-  with a good written message, folding the noisy `tasks: log/mark/scope …` tracking
-  commits into the work commit they belong to. Leave genuinely single-purpose commits
-  alone; only squash the multi-part runs. **Keep a one-shot script's raw output in its
-  own commit**, apart from the corrections that follow it: folded together, the commit
-  no longer shows what the script did (`tasks/reference/codegen-conventions.md`, "After
-  a script writes code").
+This replaced the earlier rhythm (quick-saves while working, then a squash to one commit
+per task), under which the steps were gone from the history by the time anyone read it.
+
+### What a milestone is
+
+**A state of the tree in which every program that ran before still runs, and one named
+thing can be seen that could not be seen before, with a check that was written down
+before the work.**
+
+- **The check is a command and a number or an exit status**, never "it looks right":
+  `pytest tests/test_x.py` and its count; a headless run and its exit status; for a
+  picture, a pixel difference ("12625 pixels differ, in columns 959..1095"), which can
+  go in a commit message and which a model that cannot see the screen can read
+  (`tasks/reference/opengl-screenshots-with-readpixels.md`).
+- **The first milestone of new work on new tools is the smallest thing that runs with
+  them.** It proves the libraries, the build and the run command before any feature
+  exists. Before it comes the investigation of which tools to use, which ends in a
+  written decision in the task document and may be a commit with no code in it. Work in
+  tools already in use needs no such milestone.
+- **A milestone need not add a feature.** An extension point, or a refactor that makes
+  the next milestone possible, is one when the old program provably runs unchanged, and
+  that proof is its check (pictures byte-identical before and after, the same test
+  count).
+- **Size:** one to three runs of the check, an hour or two of your work. A milestone
+  that needs its own decisions from me, or days, is a step task
+  (`tasks/reference/task-doc-conventions.md`, "Step tasks").
+- **Proportion:** milestones are for a task whose plan has three or more steps that each
+  change what runs. A task with fewer has a plan and one work commit. A one-line fix is
+  not a task.
+
+### Permission, branch and gate
+
+- **My go-ahead for a task carries the permission to commit its milestones**, in that
+  session and later ones, without being told again. Each commit is unsigned
+  (`git commit --no-gpg-sign`), on a branch named for the task (or for the batch, when
+  several tasks run in order on one branch). Pushing and merging stay mine. Work that is
+  not a task I have started is staged and left, as before.
+- **The task-add commit comes first and holds the milestone list.** It is the plan a
+  reader meets first; later commits that change the list show how the plan changed.
+- **Before each milestone commit:** the milestone's own check, run in the project's
+  container, and the repository's format gate, every time. The full test gate at every
+  milestone when it takes under about five minutes; otherwise lint, types and the nearby
+  tests at each, and the full gate at the last milestone and at any milestone that
+  touched tested code. Say in the message what was not checked.
+- **`make ci-local` runs once, before the merge request.** It takes 26 minutes or more
+  in a large project, and a review that adds milestones makes a run started earlier
+  worthless: stop it.
+
+### The commit message
+
+```
+<area>: <the state, as a sentence about the program>
+
+Milestone N of tasks/<slug>.md.
+
+What works now: …
+How to see it: <command>, and what it prints.
+Not checked: … (only when something was not)
+Next: <milestone N+1 in a few words>.
+```
+
+The subject says what the program does now, not what you did ("gl: rectangles under the
+curve, as a layer on the 2D grapher", not "add layer code"). The second paragraph is
+what `git log --grep 'tasks/<slug>.md'` finds, in order; a trailer (`Task:`,
+`Milestone:`) was considered and dropped, because the plain line did the same job and
+reads as prose. "How to see it" is a command a reader can paste, with the output that
+shows the milestone was reached.
+
+Commits that are not milestones are labeled for what they are:
+
+- `tasks:` for a task document alone: the milestone list, decisions, a change of plan,
+  the done-record, the archive move.
+- `fix:` for a repair to an earlier milestone, which it names ("fix: milestone 3's
+  rectangles were drawn before the grid").
+- `refactor:` for a change in no behavior, with how that was checked.
+
+A quick-save between two milestones (a restore point taken mid-change) is allowed and is
+folded into the milestone that follows it, so the kept history is milestones and the
+labeled commits above.
+
+### When a check does not pass
+
+- **Never start milestone N+1 on a tree where N's check fails,** and never declare a
+  milestone reached without having run its check.
+- **After two repair attempts that do not make it pass, go back.** Discard the attempt
+  to the last milestone commit, by path (`git checkout -- <the attempt's files>`; safe
+  because the tree is a milestone commit plus only that attempt), split the milestone in
+  two in the task document, and commit that change of plan as `tasks:` with what was
+  learned. A smaller step from a working tree beats more changes on a broken one.
+- **Take the "before" evidence from the last milestone commit, not from the working
+  tree.** A baseline picture or output regenerated after the edit shows the edit as its
+  own baseline. Build it from the commit in a temporary `git worktree` (2026-12-31: a
+  baseline picture overwritten after the change would have hidden a regression; rebuilt
+  from the milestone commit, all nine compared identical).
+
+### The list changes, and says why
+
+- The milestone list is a plan. It changes only in a commit that says why: a milestone
+  split, dropped or added.
+- **Work I add at review becomes further milestones of the same task,** not a new task
+  (2026-12-31: a review of seven milestones asked for a shared selection and formulas on
+  the grid; milestones 8 to 11 were added in a `tasks:` commit holding my words).
+- **A commit cannot hold its own SHA.** Each entry's `Commit:` is filled in by the next
+  commit that touches the task document, and at the latest by the documents milestone.
+- **The done-record keeps the list,** as the table of contents of the task's commits. If
+  I later squash, every SHA in it rots at once: repoint or drop each at archive or at
+  the session-end sweep ("Never cite an artifact you have not verified exists").
+
+### Stopping, resuming and handing off
+
+- **A milestone is a safe place to stop.** Nothing is half done, so the hand-off note
+  and the diversion stack entry name the next milestone by number ("milestone 4 of 7 of
+  `tasks/<slug>.md`"). That and the task's list were enough to resume across a context
+  compaction in the middle of a task.
+- **Report a milestone in one line:** reached, the commit, the next one. The detail is
+  in the commit message and the task document.
+- **Handing a task to a subagent:** the brief points at the task document, which is
+  written to be executed cold, and adds only what the document cannot hold: the branch,
+  the commit rules (unsigned, by path, never push), how to run the project's container,
+  and what to report. The subagent commits at each milestone and keeps a "What was done"
+  section in the task document with its measurements and the decisions it took, so that
+  its result can be read from the repository and not only from its summary. Tasks that
+  share a build directory or a branch run one after another.
+- **An investigation task has milestones too,** and they are findings: an inventory, a
+  spike that built, a measurement. It ends in a recommendation and numbered questions.
+  When every question is answered, the answers are written into it as Decisions, it is
+  archived, and follow-on tasks (each with its own milestones) carry the work.
+- **A recommendation offered in such a question is checked against the source first.**
+  (2026-12-31: you recommended keeping a Lean definition's name after counting what a
+  rename would cost; I pointed at the Python source, where the name means a different
+  operation. The cost of a change says nothing about whether the present state is
+  right.)
+
+### The last milestone: one voice
+
+**The last milestone of every task is the voice rewrite, in its own commit** (William
+Emerison Six <billsix@gmail.com>, 2026-12-31: "by the time all of the milestones are
+done, I expect that work to be done, for the consistent voice"). It comes after the
+documents milestone, which settles what the documents say; this one settles how they
+read. The archive move is the only commit after it.
+
+- **The task document** becomes its done-record: one past-tense voice, the
+  forward-looking sections folded away, the milestone list kept with its commits
+  (`tasks/reference/task-doc-conventions.md`, "The done-record rewrite").
+- **Every reference document the task changed** is read through whole, not only the
+  lines the task added, and the added text is brought into the voice that document
+  already has. Most of these documents speak as me to you ("I", "you"); a few sections
+  speak of "the maintainer" and "the agent". Match the document, or the section, you are
+  in. Present tense for what is true of the code now, past tense for what was done or
+  decided, never a mix of plan, progress and result left over from the stages of the
+  work.
+- **Its check is a search:** in the text the task added, no words of the other voice
+  (`git diff <base> -- tasks/reference | grep '^+' | grep -ci 'the maintainer\|the agent'`
+  prints 0 for a first-person document), and the format gate.
+- **The commit changes no rule and no code,** so a reader can skip it and a reviewer can
+  see that only wording moved. Say how many passages changed.
+- **An older inconsistency found on the way** (a section that was already in the other
+  voice) is fixed when it is a few lines, and reported when it is a whole section: a
+  rewrite of text the task did not touch is not this task's to make without my word.
+
+This was added after a task that wrote two reference sections in the third person into
+first-person documents, archived, and only then was asked about it; the fix was a commit
+after the archive move, and the task had to come back out of the archive.
+
+### Two real histories
+
+github.com/billsix/geometricalgebra, `master`:
+
+- **Kept steps.** Commits `d1b4cf34` to `f77c1205` are
+  `tasks/archive/2026/12/31/integral-approximation-grapher.md`, done this way before the
+  rule was written down. `git log --oneline` reads as the plan carried out:
+
+  ```
+  tasks: integral-approximation grapher gets its milestones
+  grapher2d: a caller's layer can draw on top of the plot
+  gl: the rectangle approximation's numbers, with no window
+  gl: rectangles under the curve, as a layer on the 2D grapher
+  gl: the integral layer's window: controls, a row per rectangle, the sum
+  gl: clicking a row of the table picks out its rectangle
+  docs: the layer hook and the integral approximation
+  ```
+
+  Milestone 3's body, shortened: "What works now: `integral_approximation.layer()` is a
+  `grapher2d.Layer` that draws the rectangle approximation … How to see it, under Xvfb
+  in the container:
+  `python $P shot plain.png plain; python $P shot layer.png layer; python $P diff plain.png layer.png`
+  prints '12625 pixels differ, in columns 959..1095 and rows 417..540 of a 1920x1080
+  picture' … Next: the ImGui window with the controls, the table of terms and the sum."
+  The double-integral task that followed
+  (`tasks/archive/2026/12/31/double-integral-grapher.md`) ran to eleven milestones, four
+  of them added at review.
+
+- **Squashed.** The Hestenes and Sobczyk bibliography work is four commits, three of
+  which begin `tasks:`. A reader learns that the work happened and where its record is;
+  nothing says in what order the parts were built or what was checked.
+
+What the first 14 milestone commits of those two tasks showed (seven each, before the
+review added four): the definition held for every one, including four that added no
+feature; each took one to three container runs; lint, types and the nearby tests took
+about a minute per milestone, and the non-slow suite (2 min 13 s) ran at the documents
+milestones.
+
+### When I ask for a squash
+
+Milestone commits are kept, so no squash is part of the normal flow. I may still ask for
+one ("squash the history"); don't rewrite history that is already pushed or shared
+without my saying so. **Keep a one-shot script's raw output in its own commit**, apart
+from the corrections that follow it: folded together, the commit no longer shows what
+the script did (`tasks/reference/codegen-conventions.md`, "After a script writes code").
 
 Mechanics — the container has **no interactive editor, so a literal `git rebase -i`
 won't run**; do the equivalent non-interactively:
@@ -163,9 +358,6 @@ won't run**; do the equivalent non-interactively:
   content* — confirm `git diff <rebuilt> <backup>` is **empty** (byte-identical tree)
   before you `reset --hard` the real branch onto the rebuilt one. If it differs, stop;
   something got dropped.
-
-I'll normally ask for the cleanup explicitly ("squash the history"). Don't rewrite
-history that's already pushed/shared without me saying so.
 
 **Before a squash, harvest the commit history into the task doc.** When I say I'm going
 to squash, first walk **every commit in the unpushed range** (`<upstream>..HEAD` — find
@@ -350,11 +542,12 @@ to fall out of step. Record: github.com/billsix/runClaudeInContainer
 
 ## The authorized-batch workflow, end to end (unsigned commits → branch → per-task loop → merge)
 
-When I hand you a task — or a **list of tasks** — and authorize committing (typically
+When I hand you a task — or a **list of tasks** — and tell you to do it (typically
 because I'm away and you must decide things yourself), run this whole sequence
-unattended, logging the decisions as you go. It wraps the staging, quick-save,
-task-lifecycle, and session-sweep rules into one choreography (William Emerison Six
-<billsix@gmail.com>, 2026-10-29):
+unattended, logging the decisions as you go. The go-ahead is the permission to commit
+("Milestone commits", above). It wraps the staging, milestone-commit, task-lifecycle,
+and session-sweep rules into one choreography (William Emerison Six <billsix@gmail.com>,
+2026-10-29):
 
 1. **Every commit you make is unsigned, by a flag on that command:
    `git commit --no-gpg-sign`.** Never change the configuration: no
@@ -375,8 +568,8 @@ task-lifecycle, and session-sweep rules into one choreography (William Emerison 
 3. **For each task** (in the order you judge best — easy-wins-first, or the order I
    gave), run the task lifecycle with its question and cleanup beats, committing at
    each:
-   - **task-add:** scaffold the task doc (`proposed`) and commit it
-     (`tasks: add <slug>`).
+   - **task-add:** scaffold the task doc (`proposed`), with its milestone list when it
+     has three or more steps, and commit it (`tasks: add <slug>`).
    - **open questions:** raise them inline AND as a closing numbered list, then **wait**
      — an open question blocks implementation. When I answer, **write the decisions into
      the task doc** and commit that. **Answers in bulk get one commit:** when one
@@ -393,8 +586,9 @@ task-lifecycle, and session-sweep rules into one choreography (William Emerison 
      the batch that prompted this recorded the decisions of two
      Programming3DComputerGraphics tasks in two commits, the second only after the first
      task was archived).
-   - **implement:** do the work, committing as you go — quick-saves, one commit per
-     meaningful step, so a multi-step task is several commits.
+   - **implement:** do the work, reaching the task's milestones in order and committing
+     at each ("Milestone commits", above), so a multi-step task is several commits, each
+     a working state.
    - **done-record rewrite:** rewrite the task doc into a lean done-record — harvest the
      commit history and normalize it, and any reference docs you touched, into one
      consistent past-tense voice (the completion rewrite; done whether or not a squash
@@ -424,7 +618,7 @@ done-record and archive commits landed on spimulator's `master` after I had merg
 branch; moved as above.)
 
 **When the gate is slow (an image rebuild, a long Lean build), defer it** (William
-Emerison Six <billsix@gmail.com>, 2026-11-09): quick-save each task's work by path with
+Emerison Six <billsix@gmail.com>, 2026-11-09): commit each task's work by path with
 "gate pending" in the message, keep the tasks' files separate so each commit stays one
 unit, run every gate once, fix what fails, and only then write each task's done-record
 (stating its gate result) and archive it. The per-task commit boundaries survive; only
@@ -440,6 +634,6 @@ build that seems stuck.
 
 Each commit gets a clear, specific message — they are the play-by-play I read. The
 done-record *rewrite* of the docs (step 3) happens every batch, at archive time,
-regardless of whether a squash follows; the squash itself (collapsing the quick-saves to
-one-commit-per-task) stays a step I ask for explicitly. The stage-only default still
-governs — this whole workflow runs only for a batch I've explicitly told you to commit.
+regardless of whether a squash follows; milestone commits are kept, and a squash happens
+only when I ask for one. The stage-only default still governs work I did not start as a
+task.
