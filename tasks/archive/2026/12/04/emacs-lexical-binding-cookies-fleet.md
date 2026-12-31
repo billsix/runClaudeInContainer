@@ -13,7 +13,7 @@ Emacs 31.1 (Fedora 45) warns at load about any Emacs Lisp file whose line 1 has 
 `lexical-binding` cookie (NEWS, "Lexical binding"). Every vendored `.emacs.d` loads
 `init.el`, `helm.el` and `preferences.el` at start, and none had the cookie. The sweep
 prepended `;; -*- lexical-binding: t; -*-` ("Rule 1" of
-`tasks/reference/emacs-lisp-coding-standard.md`, written by
+`tasks/reference/coding-standards/emacs-lisp-coding-standard.md`, written by
 `tasks/archive/2026/12/04/emacs-lisp-reference-doc.md`) to 138 first-party files.
 
 ## What was converted

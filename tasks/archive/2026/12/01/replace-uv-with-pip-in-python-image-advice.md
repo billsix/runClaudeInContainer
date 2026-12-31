@@ -11,8 +11,8 @@ from Fedora, per project)
 The maintainer, William Emerison Six <billsix@gmail.com>, decided on 2026-12-01 that
 Python images use pip, not uv: pip is the standard, and image build time is not a
 priority. The rule, its rationale and the measurements are in
-`tasks/reference/python-coding-standard.md` ("Pin direct dependencies"): every package
-goes into the `--system-site-packages` `/venv` with
+`tasks/reference/coding-standards/python-coding-standard.md` ("Pin direct
+dependencies"): every package goes into the `--system-site-packages` `/venv` with
 `pip install --force-reinstall -c constraints.txt`, editable self-installs are plain
 `pip install --no-deps --no-index --no-build-isolation -e .`, and `make update-pins`
 writes `constraints.txt` as a `pip freeze --all` (minus pip) of a clean venv. The shared

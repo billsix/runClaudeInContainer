@@ -59,7 +59,7 @@ with the full identity.
 
 Each item: the rule, the evidence, and where the search found the doc silent.
 
-### `tasks/reference/cpp-coding-standard.md`
+### `tasks/reference/coding-standards/cpp-coding-standard.md`
 
 1. **Unsigned wrap has four recurring shapes, and the sanitizers do not report them.**
    The section "Enums, casts, integers" says "signed by default" and names none of them.
@@ -128,7 +128,7 @@ Each item: the rule, the evidence, and where the search found the doc silent.
    failed by not compiling or by crashing, which counts. One could not be run before its
    fix because it did not terminate; the record says so instead of claiming it failed.
 
-### `tasks/reference/c-coding-standard.md`
+### `tasks/reference/coding-standards/c-coding-standard.md`
 
 9. **The four unsigned shapes of item 1, in C terms** (decision 1). The doc already says
    unsigned arithmetic wraps and that mixing converts the signed operand; it does not
@@ -213,7 +213,7 @@ Each item: the rule, the evidence, and where the search found the doc silent.
       already lists timestamps under nondeterminism; this is the build-script case of
       it.
 
-### `tasks/reference/python-coding-standard.md`
+### `tasks/reference/coding-standards/python-coding-standard.md`
 
 23. **A public function does not share a name with a sibling submodule.** `epix.render`
     was a function defined in `figure.py`, and the package also has `render.py`. Any
@@ -290,8 +290,9 @@ Each item: the rule, the evidence, and where the search found the doc silent.
 Answered by the maintainer (William Emerison Six <billsix@gmail.com>, 2026-12-01); the
 numbers are the open questions as first asked.
 
-1. **C doc: yes.** Item 9 goes into `tasks/reference/c-coding-standard.md`, the four
-   unsigned shapes only, marked as carried over from C++ evidence.
+1. **C doc: yes.** Item 9 goes into
+   `tasks/reference/coding-standards/c-coding-standard.md`, the four unsigned shapes
+   only, marked as carried over from C++ evidence.
 2. **Negative controls: both places** (the recommendation, accepted). Item 17 is a
    section in `tasks/reference/shell-and-gate-scripts.md` and one sentence in the shared
    `CLAUDE.md` under "Verification gates in nested containers", because the rule applies

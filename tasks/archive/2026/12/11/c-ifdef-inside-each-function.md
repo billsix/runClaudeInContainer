@@ -13,12 +13,12 @@ sequence of functions, I'd prefer the default to be the #ifdef in the function b
 each one. Obviously if context suggested otherwise, fine, but this should be the
 default"):
 
-- `tasks/reference/c-coding-standard.md`, "Structs, constants, and the preprocessor":
-  the rule, a before/after example, and when the block form is still right (whole
-  platform files, a function in one configuration only, differing signatures or types,
-  declarations that depend on one header).
-- `tasks/reference/cpp-coding-standard.md`: one bullet applying the C rule to C++
-  (decision below).
+- `tasks/reference/coding-standards/c-coding-standard.md`, "Structs, constants, and the
+  preprocessor": the rule, a before/after example, and when the block form is still
+  right (whole platform files, a function in one configuration only, differing
+  signatures or types, declarations that depend on one header).
+- `tasks/reference/coding-standards/cpp-coding-standard.md`: one bullet applying the C
+  rule to C++ (decision below).
 - `entrypoint/dotfiles/.claude/CLAUDE.md`: the C standard's trigger line names the rule.
 
 The case behind it: spimulator's `include/alu.h`, which defined fifteen `arithmetic_*`

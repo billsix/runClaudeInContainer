@@ -28,7 +28,7 @@ branch `overnight-2026-12-03` in its repo.
   notebook cell re-annotating a name with the same type, which pyright accepted, so the
   rule went off in the `notebooks` execution environment of `pyrightconfig.json`, beside
   `reportUnusedExpression`. That way of handling it is now in
-  `tasks/reference/python-coding-standard.md` ("Notebook cells…").
+  `tasks/reference/coding-standards/python-coding-standard.md` ("Notebook cells…").
 - **github.com/billsix/Programming3DComputerGraphics:** editor-only, own venv. Its
   `init.el` pinned the LSP root to `/mvp/`, copied from modelviewprojection, so lsp-mode
   started no server at all; it now pins the repo's mount.

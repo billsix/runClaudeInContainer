@@ -25,10 +25,10 @@ match, and a task per project whose image changes.
   patch, wheel gaps, console scripts): `tasks/reference/fedora-45.md`, "Python". First
   project moved to Fedora-first: github.com/billsix/multivariate-math
   `tasks/archive/2026/12/14/fedora-first-python-deps.md` (2026-12-14).
-- **The current rule** (`tasks/reference/python-coding-standard.md`, "Pin direct
-  dependencies"; the shared `CLAUDE.md`, "Python deps in a container image"): everything
-  goes into `/venv` at a version pinned in `constraints.txt`. Only a package with no
-  usable wheel stays distro-only (for example `python3-wxpython4` in
+- **The current rule** (`tasks/reference/coding-standards/python-coding-standard.md`,
+  "Pin direct dependencies"; the shared `CLAUDE.md`, "Python deps in a container
+  image"): everything goes into `/venv` at a version pinned in `constraints.txt`. Only a
+  package with no usable wheel stays distro-only (for example `python3-wxpython4` in
   github.com/billsix/Programming3DComputerGraphics).
 - **Why the rule ignores system packages today:**
   - A distro package's console script runs as `#!/usr/bin/python3` and cannot import

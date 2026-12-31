@@ -9,8 +9,8 @@ personal overlay.
 
 ## Outcome
 
-`tasks/reference/haskell-coding-standard.md` gained a section, "Records — build by field
-name; never `{..}` in a pattern". It has three forms:
+`tasks/reference/coding-standards/haskell-coding-standard.md` gained a section, "Records
+— build by field name; never `{..}` in a pattern". It has three forms:
 
 - **Pure fields:** record syntax.
 - **IO-produced fields:** do-binds named and typed like the fields, then

@@ -27,7 +27,7 @@ jupytext `# %%` cell marker never moves with a helper; and a test run covers eac
 
 **Read first:** `tasks/reference/nest_one_caller.py` (its docstring lists what it skips)
 and the section "What earns an extraction" of
-`tasks/reference/python-coding-standard.md`, which points at it.
+`tasks/reference/coding-standards/python-coding-standard.md`, which points at it.
 
 **The four gaps** (all found 2026-11-25):
 

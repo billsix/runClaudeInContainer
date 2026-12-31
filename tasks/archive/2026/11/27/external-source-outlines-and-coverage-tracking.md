@@ -51,8 +51,9 @@ the right home for the outline.
   task is archived".
 - Nothing in the conventions covered quoting third-party prose or keeping book text out
   of git; the licence rules were about code. No convention existed for data files beside
-  docs. The nearest precedents: `tasks/reference/cpp-coding-standard.md` paraphrases
-  Meyers' items by number, and github.com/billsix/impo generates study material from
+  docs. The nearest precedents:
+  `tasks/reference/coding-standards/cpp-coding-standard.md` paraphrases Meyers' items by
+  number, and github.com/billsix/impo generates study material from
   `study/cliffnotes/*.toml`.
 - Copyright, from primary sources (quoted in the reference doc, "What may be
   committed"): titles, short phrases and bare listings of contents are not protected (37
