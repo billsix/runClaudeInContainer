@@ -1,8 +1,7 @@
 # Tasks are done as a series of working states, each with its own commit
 
-**Status:** open — the investigation is done and its proposal is in this document
-("Proposal"); three questions from it wait for the maintainer; the write-up into the
-conventions is not started
+**Status:** open — the proposal is written and its three questions are answered; the
+write-up into the conventions waits for the maintainer to read "Proposal" and say go
 
 **Priority:** 2
 
@@ -320,17 +319,18 @@ sentence), the message form (the six lines above), "run the check, then commit",
 "never start milestone N+1 on a tree where N's check fails". The reference detail stays
 in the reference documents both sandboxes share.
 
-## Open questions (from the proposal)
+## Decisions on the proposal (William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
-1. Should the commit message name its task with the plain line
-   `Milestone N of tasks/<slug>.md.` (as the 14 commits do), or with trailers
-   (`Task: <slug>`, `Milestone: N`)? Recommended: the plain line.
-2. Should `make ci-local` be required (a) only before the merge request, or (b) also at
-   the last milestone of every task? Recommended: (a); a review can add milestones, and
-   the run takes 26 minutes or more.
-3. Should the write-up change the always-loaded conventions now, on this proposal, or
-   wait until you have read it? Recommended: you read "Proposal" first; it rewrites the
-   quick-save and squash sections every session loads.
+All three were the agent's recommendations, which he took.
+
+1. **A milestone commit names its task with the plain line**
+   `Milestone N of tasks/<slug>.md.`, the second paragraph of its message. No trailers.
+2. **`make ci-local` is required before the merge request only,** not at a task's last
+   milestone.
+3. **The write-up waits for the maintainer to read "Proposal".** It rewrites the
+   quick-save and squash sections every session loads, so nothing in
+   `entrypoint/dotfiles/.claude/CLAUDE.md` or the reference documents changes until he
+   has read it and said so.
 
 ## Decisions
 
