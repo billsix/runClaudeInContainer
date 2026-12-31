@@ -1,7 +1,8 @@
 # Tasks are done as a series of working states, each with its own commit
 
-**Status:** open — investigation and write-up; all four questions answered 2026-12-31
-(Decisions, at the end); ready, not started
+**Status:** open — the investigation is done and its proposal is in this document
+("Proposal"); three questions from it wait for the maintainer; the write-up into the
+conventions is not started
 
 **Priority:** 2
 
@@ -209,6 +210,127 @@ nearby tests per milestone, the full suite twice). Two things it shows that the 
 should say: a milestone that only adds an extension point is still a milestone if the
 old program provably runs unchanged, and the check for a picture is a number (which
 pixels changed), so that it can go in the commit message.
+
+## Proposal (2026-12-31), from two histories written this way
+
+The investigation's five points, answered from github.com/billsix/geometricalgebra's
+branch `double-integral-grapher`: 29 commits, 14 of them milestone commits for two tasks
+(seven each), the rest task documents. It follows the Decisions below and adds nothing
+to them except where a question is listed at the end.
+
+### 1. What a milestone is
+
+**A milestone is a state of the tree in which every program that ran before still runs,
+and one named thing can be seen that could not be seen before, with a check that was
+written down before the work.**
+
+Tested against the 14:
+
+- **It held for all 14**, including four that add no feature: an extension point (the
+  layer hook), and two refactors (a grapher turned into a pane). Those were milestones
+  because the old program provably ran unchanged, and the proof was the check: pictures
+  byte-identical before and after.
+- **The check is a command and a number.** "13,372 pixels differ, in columns 1256..1431"
+  went into the commit message; "it looks right" could not have.
+- **Size:** each took one to three container runs. The largest (both graphers in one
+  window) deleted 1,100 lines and was still one state.
+- **A first milestone that only proves the tools** was not needed in these two tasks
+  (the tools were in use), which fits the maintainer's example: it is the first
+  milestone of new work on new libraries, not of every task.
+- **Commits that are not milestones** appeared and need names: the task document commits
+  (the list itself, decisions, a follow-up asked for at review, the done-record, the
+  archive move). Proposed labels: `tasks:` for those, and for code between milestones
+  `fix:` (repairs an earlier milestone, names it) and `refactor:` (changes no behavior,
+  says how that was checked).
+
+### 2. How it reads in history
+
+- **Squashed** (github.com/billsix/geometricalgebra, `master`, the Hestenes and Sobczyk
+  bibliography work): four commits, of which three begin `tasks:`. A reader learns that
+  the work happened and where its record is. Nothing says in what order the parts were
+  built or what was checked.
+- **Kept** (the branch above): `git log --oneline` reads as the plan carried out: "a
+  caller's layer can draw in the 3D scene", "prisms under the surface, as a layer", "the
+  2D grapher is a pane", "the 3D grapher is a pane too", "the 2D and the 3D grapher in
+  one window", "parts and their sums". Each body says how to see it.
+
+**The message form that those commits settled into:**
+
+```
+<area>: <the state, as a sentence about the program>
+
+Milestone N of tasks/<slug>.md.
+
+What works now: …
+How to see it: <command>, and what it prints or shows.
+Not checked: … (only when something was not)
+Next: <milestone N+1 in a few words>.
+```
+
+The second line is what `git log --grep 'tasks/<slug>.md'` finds, in order. A trailer
+(`Task:`, `Milestone:`) was the candidate in section 2 above; the plain second line did
+the same job in 14 commits and reads as prose, so the trailer is not proposed.
+
+### 3. How a task document carries milestones
+
+- **`## Milestones`, after the plan**, not in place of it: the Plan (or Approach) says
+  how the thing is designed, the Milestones say in what order it becomes visible. Both
+  tasks kept both.
+- **Each entry:** the state in a sentence, the plan step it covers, the check, and after
+  the work `Commit:` with the short SHA.
+- **Filling in the SHA is a commit of its own kind of problem:** a commit cannot contain
+  its own SHA. Both tasks filled the SHAs in at the last milestone (documents), in one
+  edit. Proposed rule: the SHAs are filled in by the next commit that touches the task
+  document, and at the latest by the documents milestone.
+- **A changed plan:** it happened once (a review asked for more: milestones 8 to 11 were
+  added in a `tasks:` commit with the reason and the maintainer's words). Proposed rule:
+  the list changes only in a commit that says why.
+- **The done-record keeps the list**, as the table of contents of the task's commits.
+  The archived one-variable task does.
+- **A squash by the maintainer** breaks every SHA in the list at once. With milestone
+  commits kept (Decision 2) there is no agent squash; if the maintainer squashes, the
+  existing rule applies (repoint or drop each SHA at archive or at the session-end
+  sweep).
+
+### 4. The agent's side
+
+- **Hand-off:** the diversion stack entry and the report name the next milestone by
+  number. It worked across a context compaction mid-task: "milestone 4 of 7" and the
+  task's list were enough to resume.
+- **Failing to reach one:** did not happen in the 14. One attempt half-applied an edit
+  script (an anchor did not match). Recovery was `git checkout -- <the one file>`, safe
+  because the tree was a milestone commit plus only that attempt. Proposed rule: when
+  the check does not pass after two repair attempts, discard the attempt back to the
+  last milestone commit (the files of the attempt, by path) and split the milestone in
+  two in the task document, in a `tasks:` commit that says what was learned.
+- **What a milestone passed:** per Decision 3, lint, types and the nearby tests each
+  time (about one minute), the format gate and the non-slow suite (2 min 13 s) at the
+  documents milestone. `make ci-local` (26 min or more) belongs before the merge
+  request, not at a milestone: one was started after milestone 7 and stopped when the
+  review added milestones.
+- **Proportion:** the task-document commits tonight (new tasks, decisions) had no
+  milestones and needed none. Proposed line: milestones are for a task whose plan has
+  three or more steps that each change what runs; a task with fewer has a plan and one
+  work commit.
+
+### 5. The other agent
+
+For runCrushInContainer's conventions the rule goes inline, short: the definition (one
+sentence), the message form (the six lines above), "run the check, then commit", and
+"never start milestone N+1 on a tree where N's check fails". The reference detail stays
+in the reference documents both sandboxes share.
+
+## Open questions (from the proposal)
+
+1. Should the commit message name its task with the plain line
+   `Milestone N of tasks/<slug>.md.` (as the 14 commits do), or with trailers
+   (`Task: <slug>`, `Milestone: N`)? Recommended: the plain line.
+2. Should `make ci-local` be required (a) only before the merge request, or (b) also at
+   the last milestone of every task? Recommended: (a); a review can add milestones, and
+   the run takes 26 minutes or more.
+3. Should the write-up change the always-loaded conventions now, on this proposal, or
+   wait until you have read it? Recommended: you read "Proposal" first; it rewrites the
+   quick-save and squash sections every session loads.
 
 ## Decisions
 
