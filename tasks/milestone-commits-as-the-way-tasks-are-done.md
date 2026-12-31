@@ -1,7 +1,9 @@
 # Tasks are done as a series of working states, each with its own commit
 
-**Status:** open — the proposal is written and its three questions are answered; the
-write-up into the conventions waits for the maintainer to read "Proposal" and say go
+**Status:** in progress — the maintainer gave the go-ahead for the write-up on
+2026-12-31 (William Emerison Six <billsix@gmail.com>): "I want you to work that into
+your work today … you have probably learned a lot today and yesterday on what that flow
+should be"
 
 **Priority:** 2
 
@@ -355,3 +357,33 @@ reopen them.
 4. **The task-add commit stays a separate first commit,** with the milestone list in it.
    It is the plan a reader meets first, and later commits that change the list show how
    the plan changed.
+
+## Milestones
+
+Each ends in an unsigned commit on branch `milestone-commits-as-the-way-tasks-are-done`
+and passes `bash entrypoint/format.sh` (exit 0). A document has no program to run, so
+each check is a search: the new rule is present and the passage it replaces is gone.
+
+1. **The always-loaded conventions state the rule.**
+   `entrypoint/dotfiles/.claude/CLAUDE.md` has the section "A task is done as
+   milestones", the staging section names the exception, and the batch workflow no
+   longer says the permission ends with the session. Check:
+   `git grep -c 'squash to one-commit-per-task\|say-so doesn.t carry' -- entrypoint/dotfiles/.claude/CLAUDE.md`
+   prints nothing, and
+   `git grep -c 'Milestone N of tasks/' -- entrypoint/dotfiles/.claude/CLAUDE.md` prints
+   1\. Commit:
+2. **The git-workflow reference holds the detail and the worked histories.**
+   `tasks/reference/git-workflow-conventions.md` has "Milestone commits", the squash
+   mechanics kept under "When the maintainer asks for a squash", and the batch
+   workflow's implement step by milestones. Check: the heading "Quick-save commits, then
+   squash" is gone, and every SHA the section cites resolves in
+   github.com/billsix/geometricalgebra. Commit:
+3. **A new task is scaffolded with milestones, and the done-record keeps them.**
+   `tasks/reference/task-doc-conventions.md` ("Milestones"), `commands/new-task.md`,
+   `commands/archive-task.md`, and the one-line report in
+   `tasks/reference/communication-conventions.md`. Check: `git grep -l '## Milestones'`
+   lists the task-doc reference and `new-task.md`. Commit:
+4. **Documents.** This task's done-record, and the runCrushInContainer mirror task told
+   that the wording exists. Check: the format gate, and
+   `python3 tools/check_reference_paths.py` reports no path in a file this task changed
+   (it reports 102 on `master`, none of them this task's).
