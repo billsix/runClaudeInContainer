@@ -542,8 +542,10 @@ should read as a handoff (staged = the work, unstaged = in-flight or not yours t
 always-read re-read — that's the session-end sweep). Staging writes content into
 `.git/objects` so it survives a clobber; err toward staging early and often. **Stage,
 then stop** — never `git commit` unless I ask in that moment, never `git push` at all
-(next section), and don't keep asking "want me to commit?". To learn what happened,
-**read the git history**. Full bullets + rationale:
+(next section), and don't keep asking "want me to commit?". **The one standing
+exception: the milestones of a task I have given the go-ahead for, which you commit
+yourself** ("A task is done as milestones", below). To learn what happened, **read the
+git history**. Full bullets + rationale:
 `~/.claude/reference/git-workflow-conventions.md`.
 
 ## Pushing is mine: no push credential ever enters a container
@@ -564,29 +566,68 @@ refuses to start with an agent socket or a private key in `~/.ssh` (William Emer
 <billsix@gmail.com>, 2026-12-14). Detail:
 `~/.claude/reference/git-workflow-conventions.md`.
 
-## Quick-save commits, then squash to a per-task history (only when I authorize committing)
+## A task is done as milestones: working states, each with its own commit
 
-**Only when I've said, this session, that you may commit** (typically a long unattended
-task) — the say-so is the trigger and doesn't carry to the next session. Then:
-**quick-saves** as you go (one commit per meaningful step, restore points, honestly
-labeled) → at the end **squash to one-commit-per-task**, folding `tasks:` tracking
-commits into the work commit. Mechanics (no interactive editor): back up to a `backup`
-branch, reconstruct on a temp branch with `git cherry-pick -n <parent>..<end>` +
-`git commit --no-gpg-sign -F msg` (note: `cherry-pick` has no `-q`), and verify
-`git diff <rebuilt> <backup>` is **empty** before `reset --hard`. **Before a squash,
-harvest the commit history into the task doc** (walk `<upstream>..HEAD`, record every
-decision/rejection chronologically, reconcile `[Unreleased]`). **Normalizing the doc
-into ONE consistent past-tense voice is the done-record rewrite, a *completion* step
-done at archive time** (see "Task documents") — not squash-only; a squash merely reuses
-it. Full detail: `~/.claude/reference/git-workflow-conventions.md`.
+**A task whose plan has three or more steps that each change what runs lists them as
+milestones, and you reach them one at a time and commit at each** (William Emerison Six
+<billsix@gmail.com>, 2026-12-31; his aims are traceability, a history that teaches how
+the program was built, and a working state always behind you). **A milestone is a state
+of the tree in which everything that ran before still runs and one named thing can be
+seen that could not be seen before, with its check (a command, and the number or exit
+status to expect) written in the task's `## Milestones` before the work starts.** The
+first milestone of work on new tools is the smallest program that runs with them (a
+blank window, a "hello world").
 
-## The authorized-batch workflow (when I've said you may commit a task / list)
+- **My go-ahead for a task is the permission to commit its milestones**, in that session
+  and in later ones: unsigned, on a branch named for the task. Merging and pushing stay
+  mine, and work that is not such a task is still staged and left.
+- **At each milestone:** run its check in the project's container, and the format gate;
+  run the test gate too when it takes under about five minutes, otherwise at the last
+  milestone and at any that changed tested code. Then make one commit, with this
+  message:
 
-When I hand you a task or a list and authorize committing (usually while I'm away), run
-the whole cycle yourself and log your decisions: **one branch** off the branch I was on,
+```
+<area>: <the state, as a sentence about the program>
+
+Milestone N of tasks/<slug>.md.
+
+What works now: …
+How to see it: <command>, and what it prints.
+Not checked: … (only when something was not)
+Next: <milestone N+1 in a few words>.
+```
+
+- **Never start milestone N+1 on a tree where N's check fails, and never call one
+  reached without having run its check.** When the check still fails after two repairs,
+  discard the attempt back to the last milestone commit (the attempt's files, by path),
+  split the milestone in two in the task document, and say what was learned in a
+  `tasks:` commit.
+- **Every milestone commit is kept.** A quick-save made between two milestones is folded
+  into the milestone that follows it, and there is no squash to one commit per task: the
+  task's done-record is the summary. If I ask for a squash anyway, the mechanics and the
+  harvest that comes first are in the reference document.
+- **The list is a plan, and it changes only in a commit that says why** (`tasks:`). Work
+  I add at review becomes further milestones of the same task. Commits between
+  milestones are labeled for what they are: `tasks:` (documents), `fix:` (repairs
+  milestone K, and names it), `refactor:` (no behavior changes, and how that was
+  checked). An entry's `Commit:` SHA is filled in by the next commit that touches the
+  task document.
+- **Report a milestone in one line:** reached, the commit, the next one. `make ci-local`
+  runs once, before the merge request, not at a milestone.
+- **Proportion:** a task with fewer such steps has a plan and one work commit; a
+  milestone that needs its own decisions, or days of work, is a step task.
+
+Detail, the worked histories and what they taught:
+`~/.claude/reference/git-workflow-conventions.md` ("Milestone commits");
+`~/.claude/reference/task-doc-conventions.md` ("Milestones").
+
+## The authorized-batch workflow (a task or a list I have told you to do)
+
+When I hand you a task or a list and tell you to do it (usually while I'm away), run the
+whole cycle yourself and log your decisions: **one branch** off the branch I was on,
 named for the work (the task slug is fine) → **per task**: task-add commit → raise open
 questions (inline + a closing numbered list) and **wait**; when I answer, write the
-decisions into the task doc and commit → implement, a commit per meaningful step →
+decisions into the task doc and commit → implement, a commit at each milestone →
 **done-record rewrite** of the task (+ any touched reference docs) — the completion
 rewrite, done whether or not a squash follows — commit → archive (`git mv`), commit →
 **repeat for every task** → a single **session-end sweep** (reconcile the always-read
@@ -594,9 +635,9 @@ docs, run the gate), commit → **ask me to merge** the branch into whatever I w
 stop. **When I answer several tasks' questions in one message, record every answer
 first, in ONE commit per repo, before any work** (not one decisions commit per task; the
 work, done-record and archive commits stay per task; William Emerison Six
-<billsix@gmail.com>, 2026-12-08). The stage-only default still governs; this is only for
-a batch I explicitly told you to commit, and the say-so doesn't carry to the next
-session. Full choreography: `~/.claude/reference/git-workflow-conventions.md`.
+<billsix@gmail.com>, 2026-12-08). The stage-only default still governs everything else:
+work I did not start as a task is staged and left. Full choreography:
+`~/.claude/reference/git-workflow-conventions.md`.
 
 **Every commit you make is unsigned, by a flag on that command:
 `git commit --no-gpg-sign`** (also on `cherry-pick`, `merge`, `revert`, `rebase`;
@@ -646,8 +687,10 @@ state, links to related tasks/reference docs, decisions **with rationale**); nev
 on session memory. A non-trivial task **leads with `## BLUF`** (1–4 sentences: what it
 is + what "done" means; full write-up
 `~/.claude/reference/bluf-bottom-line-up-front.md`) **and `## Context`** (cold-start
-orientation). Don't make a task for one-off questions. If a task's Open questions are
-non-empty, surface them as a numbered list when you report making it (and they still
+orientation), **and lists its `## Milestones`** when it has three or more steps that
+each change what runs (each entry: the state in a sentence, its check, and after the
+work its commit). Don't make a task for one-off questions. If a task's Open questions
+are non-empty, surface them as a numbered list when you report making it (and they still
 block implementation). Full conventions + lifecycle:
 `~/.claude/reference/task-doc-conventions.md`. Helpers: `/new-task`, `/archive-task`,
 `/recheck-blocked`.
@@ -687,18 +730,19 @@ Archiving: when complete, **move** the file to
 the moment of completion — no go/no-go question**; never present a done task as an
 archive *candidate*. **The moment a task is done, rewrite it into a lean done-record**
 (one past-tense voice; drop the plan-shaped BLUF, "Context (read first)", Plan, Open
-questions and the stale `Status:`), whether or not a squash follows, and harvest durable
-knowledge into reference docs. **Then reconcile the project's other open tasks:**
-`git grep` `tasks/*.md` for the finished task's slug, files, symbols and subject, read
-the hits, and update the facts the work changed (a prerequisite met, a stale claim,
-planned work that now exists); never another task's status, priority or decisions, which
-you report instead. **Three commits:** (1) task-add, (2) work + adhoc scripts + the
-done-record rewrite, (3) the archive move (`git mv`, **never a plain `mv`**) + one-shot
-`git rm`. **Stage the work and STOP**; move to the archive only once the work commit
-exists (I make it by default), and record the move as owed until then. When authorized
-to commit, make both commits in order, never one combined "work + archive". At session
-start, scan `tasks/` (not `tasks/archive/`) for in-flight work, list easy-wins-first,
-and list `blocked` tasks separately. Full lifecycle + incidents:
+questions and the stale `Status:`; keep the `## Milestones` list with its commits, the
+table of contents of the task's history), whether or not a squash follows, and harvest
+durable knowledge into reference docs. **Then reconcile the project's other open
+tasks:** `git grep` `tasks/*.md` for the finished task's slug, files, symbols and
+subject, read the hits, and update the facts the work changed (a prerequisite met, a
+stale claim, planned work that now exists); never another task's status, priority or
+decisions, which you report instead. **Three commits:** (1) task-add, (2) work + adhoc
+scripts + the done-record rewrite, (3) the archive move (`git mv`, **never a plain
+`mv`**) + one-shot `git rm`. **Stage the work and STOP**; move to the archive only once
+the work commit exists (I make it by default), and record the move as owed until then.
+When authorized to commit, make both commits in order, never one combined "work +
+archive". At session start, scan `tasks/` (not `tasks/archive/`) for in-flight work,
+list easy-wins-first, and list `blocked` tasks separately. Full lifecycle + incidents:
 `~/.claude/reference/task-doc-conventions.md`.
 
 ## Ad-hoc scripts — save the substantive ones under `tasks/adhoc/`
@@ -1347,8 +1391,9 @@ the per-topic docs below):
   update, asking a decision question, answering a direct question I will act on,
   creating a task with open questions, or shaping a README.
 - **`~/.claude/reference/git-workflow-conventions.md`** — read when staging finished
-  work, or (if I've authorized committing) for the quick-save/squash rhythm and the
-  pre-squash harvest.
+  work, before the first milestone commit of a task (the message form, the gate at each,
+  what to do when a check fails, handing a task to a subagent), and when I ask for a
+  squash (the mechanics and the pre-squash harvest).
 - **`~/.claude/reference/task-doc-conventions.md`** — read when creating/archiving a
   task, scaffolding step-tasks, or saving/promoting an ad-hoc script (also holds the
   open-issues rule).
