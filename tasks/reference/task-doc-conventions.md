@@ -59,15 +59,20 @@ Each ends in a commit and passes the format gate.
 2. **A surface is drawn.** The plot of `z = x * y`, unlit. Check:
    `python tools/probe.py diff blank.png surface.png` reports more than 10,000 pixels
    changed, none in the menu bar's rows. Commit: (the next commit fills this in)
-3. **Documents.** The reference document and the changelog entry. Check: the format gate
-   and `make test`.
+3. **Documents.** The reference document and the changelog entry. Check: the format gate and `make test`.
+4. **One voice.** This document as a done-record, and the reference document read through in its own voice; nothing else changes. Check: no "the agent" in the added text of a first-person document; the format gate.
 ```
 
 - **The check is written before the work**, as a command and the number or exit status
   to expect. If no such check can be written, the milestone is not yet understood: split
   it or investigate first.
-- **The last milestone is usually the documents:** reference docs, `CLAUDE.md`, the
-  changelog entry, and the SHAs of the milestones before it.
+- **The last two milestones are the documents, then the voice rewrite.** The documents
+  milestone holds the reference docs, `CLAUDE.md`, the changelog entry, and the SHAs of
+  the milestones before it. **The last milestone of every task is the voice rewrite, in
+  its own commit:** this document rewritten into its done-record, and every reference
+  document the task changed read through and brought into one voice and tense
+  (`git-workflow-conventions.md`, "The last milestone: one voice"). The archive move is
+  the only commit after it.
 - **The list changes only in a commit that says why** (a milestone split after a failed
   attempt, one added at my review, one dropped). Renumber, and keep the reason in the
   task's notes.

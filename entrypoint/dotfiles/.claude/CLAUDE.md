@@ -612,6 +612,11 @@ Next: <milestone N+1 in a few words>.
   milestone K, and names it), `refactor:` (no behavior changes, and how that was
   checked). An entry's `Commit:` SHA is filled in by the next commit that touches the
   task document.
+- **The last milestone of every task is the voice rewrite, in its own commit:** the task
+  document rewritten into its done-record, and every reference document the task changed
+  read through and brought into that document's one voice and tense. The commit changes
+  no rule and no code. When the milestones are done this is done; the archive move is
+  the only commit after it (William Emerison Six <billsix@gmail.com>, 2026-12-31).
 - **Report a milestone in one line:** reached, the commit, the next one. `make ci-local`
   runs once, before the merge request, not at a milestone.
 - **Proportion:** a task with fewer such steps has a plan and one work commit; a
@@ -738,11 +743,13 @@ subject, read the hits, and update the facts the work changed (a prerequisite me
 stale claim, planned work that now exists); never another task's status, priority or
 decisions, which you report instead. **Three commits:** (1) task-add, (2) work + adhoc
 scripts + the done-record rewrite, (3) the archive move (`git mv`, **never a plain
-`mv`**) + one-shot `git rm`. **Stage the work and STOP**; move to the archive only once
-the work commit exists (I make it by default), and record the move as owed until then.
-When authorized to commit, make both commits in order, never one combined "work +
-archive". At session start, scan `tasks/` (not `tasks/archive/`) for in-flight work,
-list easy-wins-first, and list `blocked` tasks separately. Full lifecycle + incidents:
+`mv`**) + one-shot `git rm`. A task with milestones has more: task-add, one per
+milestone, the voice rewrite as the last milestone in its own commit, then the archive
+move. **Stage the work and STOP**; move to the archive only once the work commit exists
+(I make it by default), and record the move as owed until then. When authorized to
+commit, make both commits in order, never one combined "work + archive". At session
+start, scan `tasks/` (not `tasks/archive/`) for in-flight work, list easy-wins-first,
+and list `blocked` tasks separately. Full lifecycle + incidents:
 `~/.claude/reference/task-doc-conventions.md`.
 
 ## Ad-hoc scripts — save the substantive ones under `tasks/adhoc/`

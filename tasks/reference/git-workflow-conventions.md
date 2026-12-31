@@ -264,6 +264,37 @@ labeled commits above.
   operation. The cost of a change says nothing about whether the present state is
   right.)
 
+### The last milestone: one voice
+
+**The last milestone of every task is the voice rewrite, in its own commit** (William
+Emerison Six <billsix@gmail.com>, 2026-12-31: "by the time all of the milestones are
+done, I expect that work to be done, for the consistent voice"). It comes after the
+documents milestone, which settles what the documents say; this one settles how they
+read. The archive move is the only commit after it.
+
+- **The task document** becomes its done-record: one past-tense voice, the
+  forward-looking sections folded away, the milestone list kept with its commits
+  (`tasks/reference/task-doc-conventions.md`, "The done-record rewrite").
+- **Every reference document the task changed** is read through whole, not only the
+  lines the task added, and the added text is brought into the voice that document
+  already has. Most of these documents speak as me to you ("I", "you"); a few sections
+  speak of "the maintainer" and "the agent". Match the document, or the section, you are
+  in. Present tense for what is true of the code now, past tense for what was done or
+  decided, never a mix of plan, progress and result left over from the stages of the
+  work.
+- **Its check is a search:** in the text the task added, no words of the other voice
+  (`git diff <base> -- tasks/reference | grep '^+' | grep -ci 'the maintainer\|the agent'`
+  prints 0 for a first-person document), and the format gate.
+- **The commit changes no rule and no code,** so a reader can skip it and a reviewer can
+  see that only wording moved. Say how many passages changed.
+- **An older inconsistency found on the way** (a section that was already in the other
+  voice) is fixed when it is a few lines, and reported when it is a whole section: a
+  rewrite of text the task did not touch is not this task's to make without my word.
+
+This was added after a task that wrote two reference sections in the third person into
+first-person documents, archived, and only then was asked about it; the fix was a commit
+after the archive move, and the task had to come back out of the archive.
+
 ### Two real histories
 
 github.com/billsix/geometricalgebra, `master`:
