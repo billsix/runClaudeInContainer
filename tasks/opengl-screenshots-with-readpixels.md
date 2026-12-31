@@ -1,6 +1,6 @@
 # OpenGL screenshots from inside the program: `glReadPixels`, with or without ImGui
 
-**Status:** open — not started
+**Status:** in progress (2026-12-31), on branch `opengl-screenshots-with-readpixels`
 
 **Priority:** 3
 
