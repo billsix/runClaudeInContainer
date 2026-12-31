@@ -7,8 +7,9 @@
 
 The Python coding standard now puts `__all__` after the module docstring and any
 `from __future__ import`, before the other imports
-(`tasks/reference/python-coding-standard.md`, "`__all__` goes after the module
-docstring, before the imports"). 15 modules in three repos put it after their imports.
+(`tasks/reference/coding-standards/python-coding-standard.md`, "`__all__` goes after the
+module docstring, before the imports"). 15 modules in three repos put it after their
+imports.
 
 ## Context
 

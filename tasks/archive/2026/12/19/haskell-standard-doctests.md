@@ -11,14 +11,14 @@ branch `glimmer-1-5-and-haskell-doctests`), and spimulator (the work the rules r
 
 ## What was done
 
-- `tasks/reference/haskell-coding-standard.md` has a new subsection of part (b),
-  "Runnable examples": the tool (`doctest`, github.com/sol/doctest, from Fedora's
-  `ghc-doctest-devel`), what an example is, typed bindings, `$setup`, the `:{ :}` block
-  and the blank comment line it needs, extensions with `:seti`, what not to write as an
-  example, the commands for a plain-`ghc` project and a Cabal one, and the gate. Part
-  (a) names `doctest` as a tool tier, the Haddock bullet says a type's only constructor
-  is described by the type's comment, and the cross-links point at the doctests doc and
-  at spimulator's tool comparison.
+- `tasks/reference/coding-standards/haskell-coding-standard.md` has a new subsection of
+  part (b), "Runnable examples": the tool (`doctest`, github.com/sol/doctest, from
+  Fedora's `ghc-doctest-devel`), what an example is, typed bindings, `$setup`, the
+  `:{ :}` block and the blank comment line it needs, extensions with `:seti`, what not
+  to write as an example, the commands for a plain-`ghc` project and a Cabal one, and
+  the gate. Part (a) names `doctest` as a tool tier, the Haddock bullet says a type's
+  only constructor is described by the type's comment, and the cross-links point at the
+  doctests doc and at spimulator's tool comparison.
 - `tasks/reference/doctests-by-default.md` has a `## Haskell` section between Rust and
   C++, "Haskell" in its title, and a spimulator entry under "Contributing projects".
 - The copies in runCrushInContainer (`tasks/reference/` and

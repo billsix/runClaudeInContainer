@@ -13,10 +13,10 @@ about lexical binding.
 
 ## What was done
 
-- Wrote `tasks/reference/emacs-lisp-coding-standard.md`. Its Rule 1: line 1 of every
-  first-party `.el` file turns on lexical binding. The doc also covers scope (`elpa/`
-  and other third-party Emacs Lisp are never edited), the three hazards to look for when
-  converting a file, and a short section on new files.
+- Wrote `tasks/reference/coding-standards/emacs-lisp-coding-standard.md`. Its Rule 1:
+  line 1 of every first-party `.el` file turns on lexical binding. The doc also covers
+  scope (`elpa/` and other third-party Emacs Lisp are never edited), the three hazards
+  to look for when converting a file, and a short section on new files.
 - Wrote `tools/check_lexical_binding_cookie.sh`. For each git-tracked `.emacs.d/*.el`
   outside `elpa/`, it loads only line 1 with `emacs -Q --batch` and reads `*Warnings*`,
   so Emacs's own loader decides and none of the config's code runs. It went straight to

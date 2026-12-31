@@ -73,13 +73,14 @@ its repo:
 Split across homes, so the always-read layer stays lean:
 
 - **The coding rule → the language coding-standard reference docs** (read-on-demand):
-  `tasks/reference/python-coding-standard.md` and
-  `tasks/reference/rust-coding-standard.md`. State it plainly: **a unit test should be a
-  doctest BY DEFAULT** — put the `example → output` in the docstring / doc comment —
-  **unless** one of the exception reasons applies (debugger needed to understand,
-  fixtures/parametrization/`raises`/`should_panic`, slow/randomized/symbolic, or an
-  internal invariant not meant for the public docs). The default is doctest; a plain
-  test is the deliberate exception, and the author should be able to name which reason.
+  `tasks/reference/coding-standards/python-coding-standard.md` and
+  `tasks/reference/coding-standards/rust-coding-standard.md`. State it plainly: **a unit
+  test should be a doctest BY DEFAULT** — put the `example → output` in the docstring /
+  doc comment — **unless** one of the exception reasons applies (debugger needed to
+  understand, fixtures/parametrization/`raises`/`should_panic`,
+  slow/randomized/symbolic, or an internal invariant not meant for the public docs). The
+  default is doctest; a plain test is the deliberate exception, and the author should be
+  able to name which reason.
 - **The "`make test` collects doctests" mechanics → the personal dotfiles overlay's
   Makefile contract** (`ai-coding-conventions.personal.md`), beside
   `format`/`type-check`: the `test` target runs the suite *including* doctests (Python

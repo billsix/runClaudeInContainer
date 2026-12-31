@@ -8,17 +8,17 @@
 
 The fleet had shared read-on-demand Python and C++ coding standards but nothing for
 **C**, even though several mounted projects are C or mixed C/C++. This task wrote
-`tasks/reference/c-coding-standard.md` in the same shape as the C++ doc (tier (a): what
-clang-format / clang-tidy / Cppcheck / the warning level + sanitizers enforce; tier (b):
-the judgment calls they can't check), mirrored it byte-identically to the two
-runCrushInContainer copies, and wired the read-on-demand pointers into both sandboxes'
-conventions files plus the Crush file-layout mapping.
+`tasks/reference/coding-standards/c-coding-standard.md` in the same shape as the C++ doc
+(tier (a): what clang-format / clang-tidy / Cppcheck / the warning level + sanitizers
+enforce; tier (b): the judgment calls they can't check), mirrored it byte-identically to
+the two runCrushInContainer copies, and wired the read-on-demand pointers into both
+sandboxes' conventions files plus the Crush file-layout mapping.
 
 ## Inputs and decisions
 
-- Model: `tasks/reference/cpp-coding-standard.md` (the shape, the three-copies banner,
-  the (a)/(b) split) and `tasks/archive/2026/10/15/cpp-coding-standard.md` (that task's
-  record).
+- Model: `tasks/reference/coding-standards/cpp-coding-standard.md` (the shape, the
+  three-copies banner, the (a)/(b) split) and
+  `tasks/archive/2026/10/15/cpp-coding-standard.md` (that task's record).
 - Inputs: the maintainer's own modern-C notes (supplied 2026-10-15 in-session: narrow
   scope, fixed-width + `size_t` types, const correctness, immediate initialization,
   designated initializers, `<stdbool.h>`, safer string/memory handling, static analysis;
@@ -46,10 +46,11 @@ conventions files plus the Crush file-layout mapping.
 
 ## Files touched (2 repos)
 
-- **runClaudeInContainer:** `tasks/reference/c-coding-standard.md` (new, canonical, 316
-  lines); `entrypoint/dotfiles/.claude/CLAUDE.md` (section heading → "Python, C++, and
-  C"; a C pointer in the standards section and a C bullet in the read-on-demand index).
-- **runCrushInContainer:** `tasks/reference/c-coding-standard.md` and
+- **runClaudeInContainer:** `tasks/reference/coding-standards/c-coding-standard.md`
+  (new, canonical, 316 lines); `entrypoint/dotfiles/.claude/CLAUDE.md` (section heading
+  → "Python, C++, and C"; a C pointer in the standards section and a C bullet in the
+  read-on-demand index).
+- **runCrushInContainer:** `tasks/reference/coding-standards/c-coding-standard.md` and
   `client/entrypoint/dotfiles/.config/crush/reference/c-coding-standard.md` (both copies
   of the canonical, byte-identical — `md5sum` equal);
   `client/entrypoint/dotfiles/.config/crush/CLAUDE.md` (a C bullet under Code

@@ -13,13 +13,13 @@ but the two that open question 1 holds back.
 
 The shared Python standard now says a wrapped call, signature or display stacks its
 items one per line, by a trailing comma after the last item
-(`tasks/reference/python-coding-standard.md`, "A wrapped call stacks its arguments one
-per line"). github.com/billsix/geometricalgebra was converted first. This task makes one
-task in every other repository under the maintainer's `/mnt/sda1` checkout that holds
-his own Python, the package code, tests, notebooks, `tools/` and any `tasks/adhoc/`
-scripts still in the tree, and does each of them in the overnight batch of 2026-12-04
-(the maintainer: "You can implement those tonight as part of the overnight work"). Done
-means every listed repository has the commas and the reformat on its
+(`tasks/reference/coding-standards/python-coding-standard.md`, "A wrapped call stacks
+its arguments one per line"). github.com/billsix/geometricalgebra was converted first.
+This task makes one task in every other repository under the maintainer's `/mnt/sda1`
+checkout that holds his own Python, the package code, tests, notebooks, `tools/` and any
+`tasks/adhoc/` scripts still in the tree, and does each of them in the overnight batch
+of 2026-12-04 (the maintainer: "You can implement those tonight as part of the overnight
+work"). Done means every listed repository has the commas and the reformat on its
 `overnight-2026-12-04` branch, with its gates passing, or a recorded reason it waits.
 
 ## Context

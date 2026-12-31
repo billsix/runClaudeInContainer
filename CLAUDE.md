@@ -56,7 +56,13 @@ overview.
   way. `check_lexical_binding_cookie.sh` checks that every tracked `.emacs.d/*.el`
   (outside `elpa/`) in the repositories given has the `lexical-binding` cookie Emacs 31
   wants on line 1 (`bash tools/check_lexical_binding_cookie.sh <repo>...`; the rule:
-  `tasks/reference/emacs-lisp-coding-standard.md`); mirrored the same way.
+  `tasks/reference/coding-standards/emacs-lisp-coding-standard.md`); mirrored the same
+  way. `check_reference_paths.py` lists every reference document that a tracked file
+  names (as `tasks/reference/…`, `~/.claude/reference/…` or
+  `~/.config/crush/reference/…`) and that does not exist
+  (`python tools/check_reference_paths.py [repo]`). It is a report to compare before and
+  after moving a document, not a gate: it cannot tell another repository's
+  `tasks/reference/` path from this one's. Mirrored the same way.
 
 ## The layered Claude config
 

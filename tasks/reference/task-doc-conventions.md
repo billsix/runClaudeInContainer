@@ -300,8 +300,8 @@ change was verified — not just the resulting diff.
 writing it.** "Throwaway" decides where the script lives and when it is deleted, not how
 carefully it is written: it is committed, re-run, and read by the maintainer as the
 record of how a diff was made. A Python script follows
-`~/.claude/reference/python-coding-standard.md` in full (annotate every binding,
-parameterize every generic, Google docstrings, `match` with a `case _`,
+`~/.claude/reference/coding-standards/python-coding-standard.md` in full (annotate every
+binding, parameterize every generic, Google docstrings, `match` with a `case _`,
 `if __name__ == "__main__":`); a C, C++, Rust or JavaScript one follows that language's
 standard doc, and a shell one `shell-and-gate-scripts.md`. Where a project has the
 checkers (`ruff`, `ty`, `tools/check_local_annotations.py`), run them on the script too.

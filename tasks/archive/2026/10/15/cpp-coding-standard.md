@@ -13,17 +13,17 @@ archive is owed after the work commit (commit 3 of the lifecycle).
 
 The fleet had a shared, read-on-demand Python coding standard but no C++ equivalent —
 the C++ advice was spread over four modernization docs and per-project `.clang-format`
-files. This task wrote `tasks/reference/cpp-coding-standard.md` in the same shape as the
-Python doc (tier (a): what clang-format / clang-tidy / the warning level enforce; tier
-(b): the judgment calls they can't check), mirrored it to the two runCrushInContainer
-copies, and wired the read-on-demand pointers into both sandboxes' conventions files.
-Done = the three copies are byte-identical, both `CLAUDE.md`s point at it next to the
-Python pointer, and the Crush file-layout tables list it.
+files. This task wrote `tasks/reference/coding-standards/cpp-coding-standard.md` in the
+same shape as the Python doc (tier (a): what clang-format / clang-tidy / the warning
+level enforce; tier (b): the judgment calls they can't check), mirrored it to the two
+runCrushInContainer copies, and wired the read-on-demand pointers into both sandboxes'
+conventions files. Done = the three copies are byte-identical, both `CLAUDE.md`s point
+at it next to the Python pointer, and the Crush file-layout tables list it.
 
 ## Context
 
-- Model: `tasks/reference/python-coding-standard.md` (the shape, the three-copies
-  banner, the (a)/(b) split) and
+- Model: `tasks/reference/coding-standards/python-coding-standard.md` (the shape, the
+  three-copies banner, the (a)/(b) split) and
   `tasks/archive/2026/10/12/split-python-standard-project-specifics.md` (why the shared
   doc names no project's files).
 - Inputs: the maintainer's own `auto` guidelines (supplied 2026-10-15 in-session: `auto`
@@ -48,12 +48,12 @@ Python pointer, and the Crush file-layout tables list it.
 
 ## Files touched (2 repos)
 
-- `runClaudeInContainer`: new `tasks/reference/cpp-coding-standard.md` (canonical);
-  `entrypoint/dotfiles/.claude/CLAUDE.md` (the "Python: the shared coding standard"
-  section became "Python and C++…" and the read-on-demand index gained a line); this
-  task doc.
+- `runClaudeInContainer`: new `tasks/reference/coding-standards/cpp-coding-standard.md`
+  (canonical); `entrypoint/dotfiles/.claude/CLAUDE.md` (the "Python: the shared coding
+  standard" section became "Python and C++…" and the read-on-demand index gained a
+  line); this task doc.
 - `runCrushInContainer`: the two byte-identical mirrors
-  `tasks/reference/cpp-coding-standard.md` and
+  `tasks/reference/coding-standards/cpp-coding-standard.md` and
   `client/entrypoint/dotfiles/.config/crush/reference/cpp-coding-standard.md`;
   `client/entrypoint/dotfiles/.config/crush/CLAUDE.md` (a C++ bullet under "Code
   conventions"); both copies of `container-file-layout.md` (new row; baked-file count 13

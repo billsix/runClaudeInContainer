@@ -14,12 +14,12 @@
 
 ## What this did
 
-`tasks/reference/c-coding-standard.md` and `cpp-coding-standard.md` listed clang-tidy's
-`readability-else-after-return` among the checks whose clean run is authority, while the
-C "Dispatch" rule (and the shared total-dispatch rule for C++) requires the
-`if`/`else if`/`else` return chains that check flags. Both standards now leave it off
-and say why, pointing at the Python standard's RET505/RET506 precedent (maintainer
-decision, 2026-11-15). The C standard's `make_temp` example also braces its
+`tasks/reference/coding-standards/c-coding-standard.md` and `cpp-coding-standard.md`
+listed clang-tidy's `readability-else-after-return` among the checks whose clean run is
+authority, while the C "Dispatch" rule (and the shared total-dispatch rule for C++)
+requires the `if`/`else if`/`else` return chains that check flags. Both standards now
+leave it off and say why, pointing at the Python standard's RET505/RET506 precedent
+(maintainer decision, 2026-11-15). The C standard's `make_temp` example also braces its
 `if (fd < 0)` body, which `readability-braces-around-statements` (still listed)
 requires.
 

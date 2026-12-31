@@ -18,15 +18,16 @@ ships its type information, so their type checkers can check the code that calls
 That means a `py.typed` marker for a typed pure-Python package, a `.pyi` stub for a
 compiled extension, and an install mode that static checkers can follow wherever one is
 meant to check against the package. Done means the rule is in
-`tasks/reference/python-coding-standard.md` here, and runCrushInContainer's two copies
-are byte-identical to it again.
+`tasks/reference/coding-standards/python-coding-standard.md` here, and
+runCrushInContainer's two copies are byte-identical to it again.
 
 ## Context
 
-- **Where the rule goes.** `tasks/reference/python-coding-standard.md` is the canonical
-  copy. Its banner names the one byte-identical copy, in runCrushInContainer
-  (github.com/billsix/runCrushInContainer), `tasks/reference/python-coding-standard.md`.
-  The rule is "edit the canonical, then re-copy it over the other".
+- **Where the rule goes.** `tasks/reference/coding-standards/python-coding-standard.md`
+  is the canonical copy. Its banner names the one byte-identical copy, in
+  runCrushInContainer (github.com/billsix/runCrushInContainer),
+  `tasks/reference/coding-standards/python-coding-standard.md`. The rule is "edit the
+  canonical, then re-copy it over the other".
 - **Why (found 2026-11-19, in github.com/billsix/geometricalgebra's
   `tasks/archive/2026/11/19/notebooks-one-directory.md`).** Three gaps together kept
   pyright from checking 31 notebooks:

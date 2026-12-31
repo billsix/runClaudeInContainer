@@ -4,11 +4,11 @@
 2026-11-10
 
 Added the judgment-call section "Options are enums, not strings" to
-`tasks/reference/python-coding-standard.md` (right after "Prefer `match` + `case _`"): a
-parameter selecting one of a fixed set of options takes an `enum.Enum`, defaulted to a
-member and dispatched with `match`, whose `case _` raises `TypeError` naming the enum;
-labels, titles, file names and library-dictated values stay `str`; converting a
-published API is a breaking change. The worked example is
+`tasks/reference/coding-standards/python-coding-standard.md` (right after "Prefer
+`match` + `case _`"): a parameter selecting one of a fixed set of options takes an
+`enum.Enum`, defaulted to a member and dispatched with `match`, whose `case _` raises
+`TypeError` naming the enum; labels, titles, file names and library-dictated values stay
+`str`; converting a published API is a breaking change. The worked example is
 github.com/billsix/geometricalgebra (`frame.InverseMethod`, `functions.MatrixBackend`;
 its archived task `tasks/archive/2026/11/10/options-as-enums.md`).
 

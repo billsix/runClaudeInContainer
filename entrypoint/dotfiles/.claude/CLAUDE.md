@@ -262,41 +262,43 @@ For **Python** specifically, the full coding standard — the ruff-enforced tier
 judgment calls ruff can't check (naming grammar, expression / mutate-vs-return,
 reduce-with-`sum`, annotate every binding, the idiom checklist) — is a shared
 cross-project reference doc, **read on demand:
-`~/.claude/reference/python-coding-standard.md`** (not auto-imported, so it costs
-nothing until you open it). For **C++** the same shape exists:
-**`~/.claude/reference/cpp-coding-standard.md`** — what clang-format / clang-tidy / the
-warning level already enforce, then the judgment calls they can't check (`auto` with
-intent and qualifiers, initialize-and-`const`, RAII/`unique_ptr` and non-owning raw
-pointers, the four parameter shapes and return-over-out-params, `enum class` / casts /
-signed integers, one error strategy per project, the modern-C++ reach-for list). For
-**C** there is a sibling, **`~/.claude/reference/c-coding-standard.md`** — the same
-(a)/(b) split across C89→C23: fixed-width types and `size_t`, manual one-owner memory
-with the free-once discipline, the `snprintf`-over-`strncpy` buffer rules (and why Annex
-K `_s` and stack VLAs are out), undefined behavior and strict aliasing,
+`~/.claude/reference/coding-standards/python-coding-standard.md`** (not auto-imported,
+so it costs nothing until you open it). For **C++** the same shape exists:
+**`~/.claude/reference/coding-standards/cpp-coding-standard.md`** — what clang-format /
+clang-tidy / the warning level already enforce, then the judgment calls they can't check
+(`auto` with intent and qualifiers, initialize-and-`const`, RAII/`unique_ptr` and
+non-owning raw pointers, the four parameter shapes and return-over-out-params,
+`enum class` / casts / signed integers, one error strategy per project, the modern-C++
+reach-for list). For **C** there is a sibling,
+**`~/.claude/reference/coding-standards/c-coding-standard.md`** — the same (a)/(b) split
+across C89→C23: fixed-width types and `size_t`, manual one-owner memory with the
+free-once discipline, the `snprintf`-over-`strncpy` buffer rules (and why Annex K `_s`
+and stack VLAs are out), undefined behavior and strict aliasing,
 prefer-the-language-to-the-macro, and the C23 `nullptr` / `[[...]]` attributes /
 `_Generic` niceties. For **Rust** there is
-**`~/.claude/reference/rust-coding-standard.md`** — the same (a)/(b) split, but tier (a)
-is unusually wide (rustfmt, clippy, and the compiler's borrow checker / type system /
-default lints settle at compile time what are style debates elsewhere), so tier (b) is
-mostly API shape and which tool to reach for: the std method/getter vocabulary,
-derive-and-implement-the-standard-trait, `#[non_exhaustive]`/`#[must_use]`,
-borrow-over-clone and the `Option`/`Result`/`panic!` split, `unsafe` isolation with
-`// SAFETY:`, and the `thiserror`(lib) / `anyhow`(app) error strategy (sourced from
-Google's Rust style guide). For **Haskell** there is
-**`~/.claude/reference/haskell-coding-standard.md`** — `-Wall -Werror` (+
-`hlint`/`ormolu`) as tier (a), and as tier (b) the annotate-every-binding rule in
+**`~/.claude/reference/coding-standards/rust-coding-standard.md`** — the same (a)/(b)
+split, but tier (a) is unusually wide (rustfmt, clippy, and the compiler's borrow
+checker / type system / default lints settle at compile time what are style debates
+elsewhere), so tier (b) is mostly API shape and which tool to reach for: the std
+method/getter vocabulary, derive-and-implement-the-standard-trait,
+`#[non_exhaustive]`/`#[must_use]`, borrow-over-clone and the `Option`/`Result`/`panic!`
+split, `unsafe` isolation with `// SAFETY:`, and the `thiserror`(lib) / `anyhow`(app)
+error strategy (sourced from Google's Rust style guide). For **Haskell** there is
+**`~/.claude/reference/coding-standards/haskell-coding-standard.md`** — `-Wall -Werror`
+(+ `hlint`/`ormolu`) as tier (a), and as tier (b) the annotate-every-binding rule in
 Haskell's forms (do-binds, `let`/`where`, the exempt pattern variables, `forall` for
 outer type variables, concrete-over-polymorphic locals), totality, ADTs for options,
 records built by field name (record syntax, or do-binds plus `RecordWildCards`'
 `Foo {..}`; never `{..}` in a pattern), explicit/qualified imports and strictness. For
-**Emacs Lisp** there is **`~/.claude/reference/emacs-lisp-coding-standard.md`**: line 1
-of every `.el` file the user writes (each `.emacs.d` config file included, never
-`elpa/`) is `;; -*- lexical-binding: t; -*-` (Emacs 31 warns at load without it),
-checked by `tools/check_lexical_binding_cookie.sh`, plus what to look for when
-converting a file to lexical binding. The language-agnostic conventions in this file
-apply to all of these languages too; a project keeps only its own repo-specific
-invariants inline in its `CLAUDE.md`. Each doc's canonical source and its mirrors
-(including the Crush client's) are named in its header.
+**Emacs Lisp** there is
+**`~/.claude/reference/coding-standards/emacs-lisp-coding-standard.md`**: line 1 of
+every `.el` file the user writes (each `.emacs.d` config file included, never `elpa/`)
+is `;; -*- lexical-binding: t; -*-` (Emacs 31 warns at load without it), checked by
+`tools/check_lexical_binding_cookie.sh`, plus what to look for when converting a file to
+lexical binding. The language-agnostic conventions in this file apply to all of these
+languages too; a project keeps only its own repo-specific invariants inline in its
+`CLAUDE.md`. Each doc's canonical source and its mirrors (including the Crush client's)
+are named in its header.
 
 ## Python deps in a container image: the venv copy wins, and lock everything
 
@@ -311,7 +313,8 @@ errors until a gate does. Only a package with no usable wheel stays distro-only 
 filtered out of the pip step). Not `--ignore-installed`: it leaves an older venv copy's
 metadata behind. pip, not uv: pip is the standard, and image build time is not a
 priority (William Emerison Six <billsix@gmail.com>, 2026-12-01). Why + incidents:
-`~/.claude/reference/python-coding-standard.md` ("Pin direct dependencies").
+`~/.claude/reference/coding-standards/python-coding-standard.md` ("Pin direct
+dependencies").
 
 **How far to apply my coding standard — keyed on whose repo it is (language-agnostic:
 types, naming, any house rule).** In **a repo I maintain or a file I mainly control**,
@@ -320,8 +323,9 @@ binding) is welcome. In **someone else's repo**, apply my style to **the code I 
 a new function gets my full style — but do **not** sweep the rest of the file/project: a
 whole-file restyle buries what I actually changed and isn't my call; use my style for my
 additions, or the project's documented style where it conflicts. (Per-language detail:
-the coding-standard docs, e.g. `~/.claude/reference/rust-coding-standard.md` "annotate
-every binding".)
+the coding-standard docs, e.g.
+`~/.claude/reference/coding-standards/rust-coding-standard.md` "annotate every
+binding".)
 
 ## An externally-defined name always wins over a naming convention
 
@@ -716,9 +720,9 @@ auto-wire a gate). Put a `.keep` in every convention dir.
 
 **An ad-hoc script is held to its language's coding standard — read that standard BEFORE
 writing it.** "Throwaway" says where the script lives, not how it is written: a Python
-one follows `~/.claude/reference/python-coding-standard.md` (annotate every binding,
-parameterized generics, Google docstrings, `match` + `case _`), and C/C++/Rust/JS/shell
-scripts follow theirs (the docs in "Reference docs" below; shell:
+one follows `~/.claude/reference/coding-standards/python-coding-standard.md` (annotate
+every binding, parameterized generics, Google docstrings, `match` + `case _`), and
+C/C++/Rust/JS/shell scripts follow theirs (the docs in "Reference docs" below; shell:
 `shell-and-gate-scripts.md`). (Incident 2026-11-11: two spimulator `tasks/adhoc/` scans
 written without opening the Python standard, so most bindings were unannotated.)
 
@@ -1195,60 +1199,60 @@ the per-topic docs below):
 - **`~/.claude/reference/llm-overused-phrases.md`** — read for the ~15 alternatives /
   the rationale on a specific offender. (The distilled list is inline in "Words and
   phrases you overuse".)
-- **`~/.claude/reference/python-coding-standard.md`** — read **before**
+- **`~/.claude/reference/coding-standards/python-coding-standard.md`** — read **before**
   writing/reviewing Python (including a throwaway `tasks/adhoc/` script or a `tools/`
   tool), for the ruff tiers (shadowing a builtin is an error: `A001`/`A002`/`A005`) and
   the naming/idiom judgment calls ruff can't check (incl. the Google/napoleon docstring
   standard).
-- **`~/.claude/reference/cpp-coding-standard.md`** — read **before** writing/reviewing
-  C++, for the clang-format/clang-tidy/warning tiers and the judgment calls they can't
-  check (`auto`, `const`, ownership, parameter passing, `enum class`/casts/integers,
-  error strategy, modern-C++ spellings).
-- **`~/.claude/reference/c-coding-standard.md`** — read **before** writing/reviewing C,
-  for the clang-format/clang-tidy/warning+sanitizer tiers and the judgment calls they
-  can't check (fixed-width types, manual ownership / free-once, `snprintf`-not-`strncpy`
-  buffers, undefined behavior / strict aliasing, language-over-macro, the C23
-  `nullptr`/attributes/`_Generic` set, dispatch: a `switch` with a `default` plus
-  `-Wswitch-enum`, one `else if` chain per decision; an `#ifdef` that selects an
-  implementation goes inside each function's body).
-- **`~/.claude/reference/rust-coding-standard.md`** — read **before** writing/reviewing
-  Rust, for the rustfmt/clippy/compiler-lint tiers and the judgment calls they can't
-  check (the std method/getter vocabulary, derives + standard traits,
+- **`~/.claude/reference/coding-standards/cpp-coding-standard.md`** — read **before**
+  writing/reviewing C++, for the clang-format/clang-tidy/warning tiers and the judgment
+  calls they can't check (`auto`, `const`, ownership, parameter passing,
+  `enum class`/casts/integers, error strategy, modern-C++ spellings).
+- **`~/.claude/reference/coding-standards/c-coding-standard.md`** — read **before**
+  writing/reviewing C, for the clang-format/clang-tidy/warning+sanitizer tiers and the
+  judgment calls they can't check (fixed-width types, manual ownership / free-once,
+  `snprintf`-not-`strncpy` buffers, undefined behavior / strict aliasing,
+  language-over-macro, the C23 `nullptr`/attributes/`_Generic` set, dispatch: a `switch`
+  with a `default` plus `-Wswitch-enum`, one `else if` chain per decision; an `#ifdef`
+  that selects an implementation goes inside each function's body).
+- **`~/.claude/reference/coding-standards/rust-coding-standard.md`** — read **before**
+  writing/reviewing Rust, for the rustfmt/clippy/compiler-lint tiers and the judgment
+  calls they can't check (the std method/getter vocabulary, derives + standard traits,
   `#[non_exhaustive]`/`#[must_use]`, generics-over-`dyn` and the borrowed-parameter
   forms, borrow-over-clone, the `Option`/`Result`/`panic!` split, `unsafe` isolation,
   the `thiserror`/`anyhow` error strategy). Primarily from Google's Rust style guide —
   and it records where the **house style deliberately OVERRIDES** that guide (e.g.
   "annotate every binding", stronger than Google's inference default), so a reviewer
   sees the deviations, not just the baseline.
-- **`~/.claude/reference/haskell-coding-standard.md`** — read **before**
-  writing/reviewing Haskell (including a throwaway `tasks/adhoc/` program or a `tools/`
-  tool), for the `-Wall -Werror`/`hlint`/`ormolu` tier and the judgment calls: a type on
-  every do-bind and `let`/`where` binding (pattern variables exempt), `forall` for outer
-  type variables, concrete types for single-use locals, totality, ADTs over strings,
-  records built by field name (`RecordWildCards` for construction only), how to enforce
-  the typing with a `.hie`-file checker, and runnable examples (`>>>` in Haddock
-  comments, run by `doctest` as a gate).
-- **`~/.claude/reference/emacs-lisp-coding-standard.md`** — read **before** writing,
-  reviewing or converting Emacs Lisp (a `.emacs.d` config file, a project's mode, a
-  `tools/*.el` check): line 1 of every first-party `.el` file turns on lexical binding
-  (`;; -*- lexical-binding: t; -*-`; Emacs 31 warns at load without it), the conversion
-  hazards, and `tools/check_lexical_binding_cookie.sh`.
-- **`~/.claude/reference/javascript-coding-standard.md`** — read **before**
-  writing/reviewing vanilla JavaScript, for JSDoc type annotations on **every binding**
-  (the Python-style "annotate everything" rule via JSDoc), the `checkJs` strict
-  type-gate, and the `make type-check` target. **Deno is the default gate**
+- **`~/.claude/reference/coding-standards/haskell-coding-standard.md`** — read
+  **before** writing/reviewing Haskell (including a throwaway `tasks/adhoc/` program or
+  a `tools/` tool), for the `-Wall -Werror`/`hlint`/`ormolu` tier and the judgment
+  calls: a type on every do-bind and `let`/`where` binding (pattern variables exempt),
+  `forall` for outer type variables, concrete types for single-use locals, totality,
+  ADTs over strings, records built by field name (`RecordWildCards` for construction
+  only), how to enforce the typing with a `.hie`-file checker, and runnable examples
+  (`>>>` in Haddock comments, run by `doctest` as a gate).
+- **`~/.claude/reference/coding-standards/emacs-lisp-coding-standard.md`** — read
+  **before** writing, reviewing or converting Emacs Lisp (a `.emacs.d` config file, a
+  project's mode, a `tools/*.el` check): line 1 of every first-party `.el` file turns on
+  lexical binding (`;; -*- lexical-binding: t; -*-`; Emacs 31 warns at load without it),
+  the conversion hazards, and `tools/check_lexical_binding_cookie.sh`.
+- **`~/.claude/reference/coding-standards/javascript-coding-standard.md`** — read
+  **before** writing/reviewing vanilla JavaScript, for JSDoc type annotations on **every
+  binding** (the Python-style "annotate everything" rule via JSDoc), the `checkJs`
+  strict type-gate, and the `make type-check` target. **Deno is the default gate**
   (`deno check --check-js` + `deno lint`/`deno fmt` — one binary, no `node_modules`, npm
   lifecycle scripts off, zero supply-chain surface); npm + `tsc` + `eslint-plugin-jsdoc`
   (installed `npm ci --ignore-scripts`) is the documented fallback for already-npm
   repos.
 - **Thirteen more languages each have a guide in the same shape:**
-  `~/.claude/reference/<language>-coding-standard.md` for `csharp`, `go`, `java`,
-  `kotlin`, `nushell`, `ocaml`, `racket`, `ruby`, `scala`, `shell` (bash, with ksh and
-  zsh as deltas), `swift`, `typescript` and `zig`. Each carries the house rules into
-  that language (an explicit type on every binding the language allows, total dispatch,
-  inline tests where the language has them), names its format, lint and type gate, and
-  says where the language bends a rule. Read the language's guide **before** writing or
-  reviewing it.
+  `~/.claude/reference/coding-standards/<language>-coding-standard.md` for `csharp`,
+  `go`, `java`, `kotlin`, `nushell`, `ocaml`, `racket`, `ruby`, `scala`, `shell` (bash,
+  with ksh and zsh as deltas), `swift`, `typescript` and `zig`. Each carries the house
+  rules into that language (an explicit type on every binding the language allows, total
+  dispatch, inline tests where the language has them), names its format, lint and type
+  gate, and says where the language bends a rule. Read the language's guide **before**
+  writing or reviewing it.
 - **`~/.claude/reference/doctests-by-default.md`** — read **before** migrating tests to
   doctests, or wiring doctests into a project's test gate (Python `--doctest-modules`,
   Rust `cargo test`, Haskell `doctest`). A unit test is a **doctest by default** unless

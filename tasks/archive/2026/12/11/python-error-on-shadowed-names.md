@@ -20,12 +20,12 @@ the existing "When nesting, shadow deliberately" rule, which the maintainer kept
 
 ## What was done
 
-- **`tasks/reference/python-coding-standard.md`** gained "Shadowing a builtin is an
-  error (`A001`, `A002`, `A005`, `PLR1704`, `PLW2901`, `F402`)": the ruff configuration
-  (`select` or `extend-select`), renaming the local as the fix, a narrow `noqa` with the
-  reason only for a public parameter, a name dictated from outside, or an existing
-  public module, and why nested-helper shadowing stays unchecked and `A003`/`A004` stay
-  off. The shared `CLAUDE.md`'s Python trigger line names the rule.
+- **`tasks/reference/coding-standards/python-coding-standard.md`** gained "Shadowing a
+  builtin is an error (`A001`, `A002`, `A005`, `PLR1704`, `PLW2901`, `F402`)": the ruff
+  configuration (`select` or `extend-select`), renaming the local as the fix, a narrow
+  `noqa` with the reason only for a public parameter, a name dictated from outside, or
+  an existing public module, and why nested-helper shadowing stays unchecked and
+  `A003`/`A004` stay off. The shared `CLAUDE.md`'s Python trigger line names the rule.
 - **The sweep**, one task per project, each archived in its own repo on 2026-12-11 with
   its findings and gate result (`tasks/archive/2026/12/11/ruff-shadowing-rules.md`), on
   a branch named `ruff-shadowing-rules` (spimulator: its batch branch
