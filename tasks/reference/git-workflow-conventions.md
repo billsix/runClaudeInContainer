@@ -3,8 +3,7 @@
 **Reference document** — the full bullets, mechanics, and rationale behind the terse Git
 rules in the cross-project `CLAUDE.md` ("Git: I commit, you don't — but you DO stage",
 "Pushing is mine" and "A task is done as milestones"). Read on demand when staging
-finished work, before the first milestone commit of a task, and when the maintainer asks
-for a squash.
+finished work, before the first milestone commit of a task, and when I ask for a squash.
 
 ## Git: I commit, you don't — but you DO stage
 
@@ -121,17 +120,16 @@ instead of signing, as it should.
 
 ## Milestone commits: a task is done as working states, each with its own commit
 
-**The rule** (the maintainer's, William Emerison Six <billsix@gmail.com>, 2026-12-31): a
-task names its intermediate working states when it is created, and the agent reaches
-them one at a time and makes a commit at each, before the whole job is done. His words:
-"If I wanted to teach a younger programmer how to program effectively, one way to do
-such would be to show them incremental progress towards a goal, and planning it out. I
-want your git history to reflect this … I'm not concerned about having too many commits.
-My goal is traceability, explainability, and the ability for the large language model to
-make incremental progress." His example: for a 3D grapher, first the investigation of
-which libraries to use, then a blank OpenGL window with a dummy ImGui window, then the
-plot, the lighting and the movable camera, each a small piece of work with a commit
-after it.
+**The rule** (William Emerison Six <billsix@gmail.com>, 2026-12-31): a task names its
+intermediate working states when it is created, and you reach them one at a time and
+make a commit at each, before the whole job is done. As I put it: "If I wanted to teach
+a younger programmer how to program effectively, one way to do such would be to show
+them incremental progress towards a goal, and planning it out. I want your git history
+to reflect this … I'm not concerned about having too many commits. My goal is
+traceability, explainability, and the ability for the large language model to make
+incremental progress." My example: for a 3D grapher, first the investigation of which
+libraries to use, then a blank OpenGL window with a dummy ImGui window, then the plot,
+the lighting and the movable camera, each a small piece of work with a commit after it.
 
 This replaced the earlier rhythm (quick-saves while working, then a squash to one commit
 per task), under which the steps were gone from the history by the time anyone read it.
@@ -145,7 +143,7 @@ before the work.**
 - **The check is a command and a number or an exit status**, never "it looks right":
   `pytest tests/test_x.py` and its count; a headless run and its exit status; for a
   picture, a pixel difference ("12625 pixels differ, in columns 959..1095"), which can
-  go in a commit message and which a model with no eyes on the screen can read
+  go in a commit message and which a model that cannot see the screen can read
   (`tasks/reference/opengl-screenshots-with-readpixels.md`).
 - **The first milestone of new work on new tools is the smallest thing that runs with
   them.** It proves the libraries, the build and the run command before any feature
@@ -156,8 +154,8 @@ before the work.**
   the next milestone possible, is one when the old program provably runs unchanged, and
   that proof is its check (pictures byte-identical before and after, the same test
   count).
-- **Size:** one to three runs of the check, an hour or two of an agent's work. A
-  milestone that needs its own decisions from the maintainer, or days, is a step task
+- **Size:** one to three runs of the check, an hour or two of your work. A milestone
+  that needs its own decisions from me, or days, is a step task
   (`tasks/reference/task-doc-conventions.md`, "Step tasks").
 - **Proportion:** milestones are for a task whose plan has three or more steps that each
   change what runs. A task with fewer has a plan and one work commit. A one-line fix is
@@ -165,11 +163,11 @@ before the work.**
 
 ### Permission, branch and gate
 
-- **A go-ahead for a task carries the permission to commit its milestones**, in that
+- **My go-ahead for a task carries the permission to commit its milestones**, in that
   session and later ones, without being told again. Each commit is unsigned
   (`git commit --no-gpg-sign`), on a branch named for the task (or for the batch, when
-  several tasks run in order on one branch). Pushing and merging stay the maintainer's.
-  Work that is not a task he has started is staged and left, as before.
+  several tasks run in order on one branch). Pushing and merging stay mine. Work that is
+  not a task I have started is staged and left, as before.
 - **The task-add commit comes first and holds the milestone list.** It is the plan a
   reader meets first; later commits that change the list show how the plan changed.
 - **Before each milestone commit:** the milestone's own check, run in the project's
@@ -194,12 +192,12 @@ Not checked: … (only when something was not)
 Next: <milestone N+1 in a few words>.
 ```
 
-The subject says what the program does now, not what the agent did ("gl: rectangles
-under the curve, as a layer on the 2D grapher", not "add layer code"). The second
-paragraph is what `git log --grep 'tasks/<slug>.md'` finds, in order; a trailer
-(`Task:`, `Milestone:`) was considered and dropped, because the plain line did the same
-job and reads as prose. "How to see it" is a command a reader can paste, with the output
-that shows the milestone was reached.
+The subject says what the program does now, not what you did ("gl: rectangles under the
+curve, as a layer on the 2D grapher", not "add layer code"). The second paragraph is
+what `git log --grep 'tasks/<slug>.md'` finds, in order; a trailer (`Task:`,
+`Milestone:`) was considered and dropped, because the plain line did the same job and
+reads as prose. "How to see it" is a command a reader can paste, with the output that
+shows the milestone was reached.
 
 Commits that are not milestones are labeled for what they are:
 
@@ -232,16 +230,14 @@ labeled commits above.
 
 - The milestone list is a plan. It changes only in a commit that says why: a milestone
   split, dropped or added.
-- **Work the maintainer adds at review becomes further milestones of the same task,**
-  not a new task (2026-12-31: a review of seven milestones asked for a shared selection
-  and formulas on the grid; milestones 8 to 11 were added in a `tasks:` commit holding
-  his words).
+- **Work I add at review becomes further milestones of the same task,** not a new task
+  (2026-12-31: a review of seven milestones asked for a shared selection and formulas on
+  the grid; milestones 8 to 11 were added in a `tasks:` commit holding my words).
 - **A commit cannot hold its own SHA.** Each entry's `Commit:` is filled in by the next
   commit that touches the task document, and at the latest by the documents milestone.
 - **The done-record keeps the list,** as the table of contents of the task's commits. If
-  the maintainer later squashes, every SHA in it rots at once: repoint or drop each at
-  archive or at the session-end sweep ("Never cite an artifact you have not verified
-  exists").
+  I later squash, every SHA in it rots at once: repoint or drop each at archive or at
+  the session-end sweep ("Never cite an artifact you have not verified exists").
 
 ### Stopping, resuming and handing off
 
@@ -263,10 +259,10 @@ labeled commits above.
   When every question is answered, the answers are written into it as Decisions, it is
   archived, and follow-on tasks (each with its own milestones) carry the work.
 - **A recommendation offered in such a question is checked against the source first.**
-  (2026-12-31: the agent recommended keeping a Lean definition's name after counting
-  what a rename would cost; the maintainer pointed at the Python source, where the name
-  means a different operation. The cost of a change says nothing about whether the
-  present state is right.)
+  (2026-12-31: you recommended keeping a Lean definition's name after counting what a
+  rename would cost; I pointed at the Python source, where the name means a different
+  operation. The cost of a change says nothing about whether the present state is
+  right.)
 
 ### Two real histories
 
@@ -306,14 +302,13 @@ feature; each took one to three container runs; lint, types and the nearby tests
 about a minute per milestone, and the non-slow suite (2 min 13 s) ran at the documents
 milestones.
 
-### When the maintainer asks for a squash
+### When I ask for a squash
 
-Milestone commits are kept, so no squash is part of the normal flow. The maintainer may
-still ask for one ("squash the history"); don't rewrite history that is already pushed
-or shared without his saying so. **Keep a one-shot script's raw output in its own
-commit**, apart from the corrections that follow it: folded together, the commit no
-longer shows what the script did (`tasks/reference/codegen-conventions.md`, "After a
-script writes code").
+Milestone commits are kept, so no squash is part of the normal flow. I may still ask for
+one ("squash the history"); don't rewrite history that is already pushed or shared
+without my saying so. **Keep a one-shot script's raw output in its own commit**, apart
+from the corrections that follow it: folded together, the commit no longer shows what
+the script did (`tasks/reference/codegen-conventions.md`, "After a script writes code").
 
 Mechanics — the container has **no interactive editor, so a literal `git rebase -i`
 won't run**; do the equivalent non-interactively:

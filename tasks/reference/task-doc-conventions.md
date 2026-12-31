@@ -40,11 +40,11 @@ need neither):
 ### Milestones — the working states a task passes through
 
 **A task whose plan has three or more steps that each change what runs has a
-`## Milestones` section, written when the task is created** (the maintainer's rule,
-William Emerison Six <billsix@gmail.com>, 2026-12-31; the commit side is in
-`git-workflow-conventions.md`, "Milestone commits"). It comes after the Plan (or
-Approach), not in place of it: the Plan says how the thing is designed, the Milestones
-say in what order it becomes visible.
+`## Milestones` section, written when the task is created** (William Emerison Six
+<billsix@gmail.com>, 2026-12-31; the commit side is in `git-workflow-conventions.md`,
+"Milestone commits"). It comes after the Plan (or Approach), not in place of it: the
+Plan says how the thing is designed, the Milestones say in what order it becomes
+visible.
 
 Each entry is a state, not an action ("a drag orbits the camera", not "add the camera"),
 and carries its check:
@@ -69,18 +69,18 @@ Each ends in a commit and passes the format gate.
 - **The last milestone is usually the documents:** reference docs, `CLAUDE.md`, the
   changelog entry, and the SHAs of the milestones before it.
 - **The list changes only in a commit that says why** (a milestone split after a failed
-  attempt, one added at the maintainer's review, one dropped). Renumber, and keep the
-  reason in the task's notes.
+  attempt, one added at my review, one dropped). Renumber, and keep the reason in the
+  task's notes.
 - **`Commit:` is filled in by the next commit that touches the task document**, since a
   commit cannot contain its own SHA.
-- **After a context compaction or in a new session, the list is how the agent finds out
-  where it is:** the entries with a commit are done; the first without one is next.
+- **After a context compaction or in a new session, the list is how you find out where
+  you are:** the entries with a commit are done; the first without one is next.
 - **The done-record keeps the list** (see "Archiving a completed task"): past tense,
   each with its commit, as the table of contents of the task's history. Check that each
   SHA resolves when archiving.
 - **A milestone against a step task:** a milestone is hours of work inside one task
-  document; a step with its own decisions for the maintainer, its own review, or days of
-  work is a step task under an umbrella ("Step tasks"), and has milestones of its own.
+  document; a step with its own decisions for me, its own review, or days of work is a
+  step task under an umbrella ("Step tasks"), and has milestones of its own.
 - **An investigation task's milestones are findings** (an inventory, a spike that built,
   a measurement), each recorded in the task with its numbers. It ends with a
   recommendation and numbered questions; when all are answered they are written in as
