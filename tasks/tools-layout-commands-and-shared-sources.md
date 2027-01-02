@@ -1,104 +1,183 @@
-# Decide where tools live: repo tools, sandbox commands, and shared canonical sources
+# Give the shared tools a directory of their own, and a rule that keeps them there
 
-**Status:** proposed — needs decisions (Open questions), then go-ahead
+**Status:** in progress — all five questions answered by William Emerison Six
+<billsix@gmail.com>, 2027-01-02
 
-**Priority:** 5
+**Priority:** 4
 
-**Difficulty:** 3
+**Difficulty:** 4
 
-**Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>)
+**Created:** 2026-11-15 (William Emerison Six <billsix@gmail.com>); rewritten 2027-01-02
+after he asked again, from a new survey of both sandbox repositories and every project.
 
-**Spans:** this repo and github.com/billsix/runCrushInContainer (its
-`tasks/tools-layout-commands-and-shared-sources.md` mirrors this one; decide here, apply
-in both)
+**Spans:** this repository and github.com/billsix/runCrushInContainer (its
+`tasks/tools-layout-commands-and-shared-sources.md`). The decisions are made here and
+applied in both.
 
 ## BLUF
 
-Scripts live in two places in this repo: `tools/` (repo dev tools) and
-`tasks/reference/`, which holds five scripts only because that directory is the one
-mounted into the sandbox at `~/.claude/reference/`. `tasks/reference/` is the
-durable-knowledge docs directory, so it is the wrong home for them. Decide one home per
-kind of tool, the same in both sandboxes, then move them and fix every reference. Done
-means every script lives in its kind's home, the sandboxes still find each one, and no
-doc, command or banner cites an old path.
+Twelve programs that every project shares are stored in `tasks/reference/`, among the
+documents. They are there for one reason: it is the directory the sandbox mounts, at
+`~/.claude/reference/`. **Recommended: a top-level `shared-tools/` in both repositories,
+mounted at `~/.claude/shared-tools/`**, with each tool's banner saying how it is used.
+Done means the twelve are there, both sandboxes find them, every document names the new
+place, and a check fails when a program is put in `tasks/reference/` again.
 
-## Context
+## Context: what is there (surveyed 2027-01-02)
 
-There are three kinds of script, and they want different homes:
+**The twelve, in two kinds.** All are byte-identical in the two sandbox repositories.
 
-1. **Repo dev tools**, run against this repo (on the host or in the container):
-   `tools/check_helm_file_at_point.{sh,el}`. runCrush's `tools/` holds its launcher
-   gate, egress sweep, triage and ty probe, and its `server/tools/checksum.py` is
-   Mac-side. These are fine where they are.
-2. **Commands the sandbox provides to the agent**, run from any project inside the
-   container: today only `tasks/reference/review_status.py`, run in place by
-   `/review-status` and `/audit-repo deep` as
-   `python3 ~/.claude/reference/review_status.py` (in runCrush,
-   `~/.config/crush/reference/review_status.py`; both are the mounted
-   `tasks/reference/`).
-3. **Shared canonical sources** that downstream projects copy byte-identically into
-   their own `tools/`: `check_local_annotations.py`, `c_dispatch_check.py`,
-   `c_designated_init_check.py` and `update_dep_common.sh`. They are files to copy, not
-   commands; each vendored copy carries a "Canonical: runClaudeInContainer
-   tasks/reference/…" banner.
+Seven are **copied** ("vendored") into projects, because a project's own container and
+its GitHub checks cannot see the sandbox's files:
 
-What already exists:
+| Tool | Copied into |
+| -- | -- |
+| `ci_local.py` | geometricalgebra, hanoi, impo, OpenGLSuperBibleV4Code, Programming3DComputerGraphics, spimulator, whitakers-words (older) |
+| `check_local_annotations.py` | impo, methodfinder, spimulator; and five that differ: McNopperOpenGL, OpenGLSuperBibleV4Code, openglredbook4.5, Programming3DComputerGraphics, sb7code |
+| `update_dep_common.sh` | Craft, smc, spimulator |
+| `check_sphinx_regions.py` | geometricalgebra, spimulator |
+| `c_designated_init_check.py` | gltron, spimulator |
+| `c_dispatch_check.py` | spimulator |
+| `record_notebook_outputs.py` | none yet (geometricalgebra next) |
 
-- `tasks/sandbox-commands-in-tools-bin.md` (2026-11-09, proposed) covers kind 2: a
-  `tools/bin/` directory baked into `/usr/local/bin` and each file bind-mounted over its
-  baked copy at run time (the pattern `shell.sh` already uses), with `review_status.py`
-  becoming `tools/bin/review-status`. It does not cover kind 3.
-- `tasks/archive/2026/12/04/recopy-shared-checkers-downstream.md`: the kind-3 copies in
-  spimulator, methodfinder and impo were found already byte-identical to the canonical
-  files on 2026-12-04 (modelviewprojection was not checked: not mounted). Moving kind 3
-  changes the banners in those copies, so this task touches them once more.
+Five are **run where they are**, by the agent, from inside any project:
+`review_status.py`, `source_coverage.py`, `nest_one_caller.py`,
+`add_trailing_commas.py`, `survey_names_and_scope.py`.
 
-Constraints found on 2026-11-15:
+A tool can change kind: one run in place can later be copied into a project so that its
+gate can use it. So the kind is a property of the tool, and a poor reason for its path.
 
-- **Never bind-mount a directory over `/usr/local/bin`.** Things installed there would
-  be hidden: `shfmt` (both images, from `entrypoint/01b-install-binary-tools.sh`) and
-  `crush` itself in runCrush (`GOBIN=/usr/local/bin`). Bake with `COPY` and mount file
-  by file, or mount a separate directory and put it on `PATH`.
-- **What cites the current paths:** in this repo, 5 references in the shared
-  `CLAUDE.md`, the commands and the reference docs (`grep -rn 'reference/<tool>'`); in
-  runCrush, 10 files. Plus the banners in every vendored copy downstream, and this
-  repo's `CLAUDE.md` ("SHARED, VENDORED tool scripts").
-- The maintainer's suggestion (2026-11-15): container tools under
-  `tools/usr/local/bin/`, placed in the container at `/usr/local/bin/` either at image
-  creation or by a mount.
+**What names the present paths** (outside archives, records and ad-hoc data): 56 lines
+in 32 files here, 39 in 23 files in runCrushInContainer, and the banner at the top of
+each copy, in 13 projects. A few projects also name one in their `CLAUDE.md` or
+`ruff.toml`. In the two sandboxes: the shared `CLAUDE.md`, three slash commands
+(`audit-repo`, `review-status`, `source-coverage`), the coding standards and the
+container layout document.
 
-## Open questions
+**The list of copies in `CLAUDE.md` is already out of date**: it is kept by hand, and
+leaves out four copies: `update_dep_common.sh` in smc and spimulator,
+`check_sphinx_regions.py` in geometricalgebra, and `ci_local.py` in
+OpenGLSuperBibleV4Code. Nothing reports an old copy.
 
-1. **One task or two?** (a) Extend `tasks/sandbox-commands-in-tools-bin.md` to cover
-   kind 3 as well and close this one into it, or (b) keep this as the umbrella and that
-   one as its kind-2 step. Recommended: (a), one task per repo.
-2. **The commands directory's name:** (a) `tools/bin/` (the 2026-11-09 decision) or (b)
-   `tools/usr/local/bin/` (mirrors the target path). Recommended: (a), shorter and
-   already decided.
-3. **How commands reach the container:** (a) bake with `COPY` into `/usr/local/bin` and
-   bind-mount each file over its baked copy (works offline, host edits live); (b) bake
-   only (an edit needs `make image`); (c) mount the directory at a separate path (e.g.
-   `/opt/sandbox/bin`) and add it to `PATH`, no bake. Recommended: (a), the existing
-   decision and the `shell.sh` pattern.
-4. **Where the shared canonical sources (kind 3) live:** (a) `tools/shared/`, mounted
-   read-only at `~/.claude/tools/` (runCrush: `~/.config/crush/tools/`) so the agent can
-   copy them from inside any project; (b) stay in `tasks/reference/`; (c) also ship them
-   as commands (`check-local-annotations`, …) in `tools/bin/`. Recommended: (a);
-   projects vendor them so their CI is self-contained, so they stay files, not only
-   commands.
-5. **Do this together with `tasks/recopy-shared-checkers-downstream.md`?** No longer
-   applies: that task was found already done and archived on 2026-12-04
-   (`tasks/archive/2026/12/04/recopy-shared-checkers-downstream.md`).
+**What is not in question:**
 
-## Plan (after the questions are answered)
+- `tools/` in each sandbox repository holds programs for that repository itself (the
+  launcher check, the Emacs checks). They stay.
+- `tasks/reference/opengl-screenshots/` holds six example programs that one document
+  explains. They are read with it, and stay beside it.
+- `install-mdformat.sh`, `format-markdown.sh` and the Emacs `helm.el` are also kept
+  identical across repositories, but each is part of an image's build. They stay.
 
-1. Move the scripts (`git mv`), keeping byte-identity with runCrush's copies.
-2. Wire the Dockerfile/Makefile of both sandboxes per question 3 (and the read-only
-   mount per question 4).
-3. Update every reference: the shared `CLAUDE.md`, the commands, the reference docs,
-   this repo's `CLAUDE.md`, runCrush's `container-file-layout.md`, and the banners in
-   the moved files.
-4. Verify in a freshly launched container of each sandbox: `review-status` (or its new
-   name) runs from any repo root; the shared sources are readable at their mounted path;
-   `shfmt` and (runCrush) `crush` still resolve; `git grep` for the old paths finds
-   nothing outside the archive and review records.
+**Constraints:**
+
+- A container started before the move has only the old mount. The mounts change at the
+  next `make shell`, so the move is done in one sitting and the sandboxes relaunched.
+- A symbolic link left in `tasks/reference/` does not help: it points outside the
+  mounted directory, so it is broken inside the container.
+- Never mount a directory over `/usr/local/bin`: it would hide `shfmt`, and `crush` in
+  runCrush.
+- `Write` drops a script's `+x`; `git mv` keeps it.
+
+## Options: the directory
+
+|  | Name | For | Against |
+| -- | -- | -- | -- |
+| **1** | `shared-tools/` | says both things; cannot be confused with `tools/` | one more top-level directory |
+| **2** | `shared/` | short; the maintainer's example | does not say what is shared; would attract documents |
+| **3** | `tools/shared/` | no new top-level directory | the repository's own tools and everyone's tools mixed again, one level down |
+| **4** | `shared-tools/copied/` and `shared-tools/run-in-place/` | the path shows the kind | a tool that changes kind moves, and its path is in every copy |
+| **5** | `toolbox/` | short, and different from `tools/` | the name has to be explained |
+
+**Recommended: 1**, flat, with the kind in the banner (below).
+
+## Options: showing that a tool is copied into projects
+
+- **K1. A line in the banner, and a table printed from it.** Each tool has
+  `Use: copied into projects' tools/` or `Use: run in place`. A command reads those
+  lines, looks for the copies in the repositories that are mounted, and prints which are
+  identical, old or missing. The hand-kept list in `CLAUDE.md` goes away.
+- **K2. Subdirectories** (name option 4).
+- **K3. A `README.md` table kept by hand**, as now. It is what went out of date.
+
+**Recommended: K1**, plus a short `shared-tools/README.md` that says what the directory
+is for, and nothing about where copies are.
+
+## Options: moving the existing ones
+
+- **M1. Everything at once.** Move, fix all references, and copy the seven again into
+  every project for the new banner. About 20 files in 13 projects, one commit in each.
+- **M2. The sandboxes now, each project when its tool next changes.** The two sandbox
+  repositories are finished in one sitting. A copy's banner names the old path until
+  that tool is next edited and copied out. Harmless: the banner names the repository,
+  and the file is found by name.
+- **M3. Only new tools go to the new directory.** No moving, and two homes for good.
+
+**Recommended: M2**, and the new banner gives the repository and the file name without a
+directory ("Canonical: `ci_local.py` in github.com/billsix/runClaudeInContainer"), so
+that no later move touches a project.
+
+## Options: keeping new ones in the right place
+
+- **R1. The written rule.** `tasks/reference/` holds documents. One sentence in the
+  shared `CLAUDE.md` ("Choosing a script's language" and "Reference documents"), one in
+  `reference-doc-conventions.md`, one in `task-doc-conventions.md` where it says how a
+  script is promoted: a project's own tool goes to its `tools/`, a shared one to
+  `shared-tools/`.
+- **R2. A check.** `tools/check_shared_tools.py` fails when a program is in
+  `tasks/reference/` outside the example directories, when a file in `shared-tools/` has
+  no banner or no `Use:` line, and when the two sandboxes' copies differ. It also prints
+  K1's table. `make format` runs the parts that need only this repository.
+- **R3. A slash command**, `/new-shared-tool`, that makes the file with its banner in
+  both repositories.
+
+**Recommended: R1 and R2.** A rule alone was not enough before: this task said in
+November that the tools were in the wrong place, and seven more were put there since,
+the last one today, by following what was already there. R3 is more than a few tools a
+year need.
+
+## How this fits with other open tasks
+
+- `tasks/sandbox-commands-in-tools-bin.md` (this repository) would make
+  `review_status.py` a command, `review-status`, on the `PATH`. It was decided when one
+  tool was run in place; now five are. With `shared-tools/` mounted, they run as
+  `python3 ~/.claude/shared-tools/NAME.py`. See question 5.
+- `tasks/check-documents-shared-with-runcrush.md` compares the two `tasks/reference/`
+  directories. Its comparison and R2's are the same code: write it once.
+- `tasks/coding-standard-checkers-in-python.md` will add more tools. Do this one first.
+
+## Plan (after the answers)
+
+1. Both repositories: `git mv` the twelve to `shared-tools/`, with the new banners and
+   the `README.md`; mount it (here beside `./tasks/reference` in
+   `CLAUDE_DOTFILES_MOUNT`; in runCrush, beside `REFERENCE_MOUNT` in `client/Makefile`).
+2. Every reference, in the order of the list in Context; then
+   `tools/check_reference_paths.py`, which should report nothing new.
+3. The rule (R1) and the check (R2), and the hand-kept list out of `CLAUDE.md`.
+4. **Check:** in a container of each sandbox started after the move, `/review-status`
+   and `/source-coverage` run from another repository's root;
+   `git grep -nE 'reference/[a-z_]+\.(py|sh)'` finds only archives, records and the
+   example directory; the check passes, and fails on a program put in `tasks/reference/`
+   on purpose.
+5. Relaunching the sandboxes is the maintainer's.
+
+## Decisions
+
+William Emerison Six <billsix@gmail.com>, 2027-01-02, took the recommendation in each of
+the five questions:
+
+1. The directory is `shared-tools/`, flat, at the top of both repositories.
+2. K1: a `Use:` line in each banner, and a command that prints where the copies are.
+3. M2: both sandboxes now, each project's copy when that tool next changes.
+4. R1 and R2: the written rule and a check.
+5. `tasks/sandbox-commands-in-tools-bin.md` is closed in favor of this task. No command
+   goes on the `PATH`.
+
+## Milestones
+
+1. **The twelve tools are in `shared-tools/` in both repositories, and everything that
+   names them says so.** Check: `git grep -nE 'reference/[a-z_]+\.(py|sh)'` outside
+   archives, records and ad-hoc data finds nothing, and `make -n shell` shows the mount.
+2. **A program put in `tasks/reference/` makes a check fail, and one command lists the
+   copies in every project.** Check: `tools/check_shared_tools.py` exits 0, and 1 when a
+   program is put there on purpose.
+3. The done-record and the reference documents read through.
