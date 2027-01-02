@@ -29,7 +29,7 @@ RUN --mount=type=bind,source=entrypoint/01b-install-binary-tools.sh,target=/usr/
 RUN echo 'export PATH=~/.local/bin:$PATH' >> ~/.bashrc
 
 # Install Claude Code (native binary, no Node.js required)
-RUN curl -fsSL https://claude.ai/install.sh | bash
+RUN curl -fsSL https://claude.ai/install.sh | bash && echo
 
 # PATH set here, not by sourcing ~/.bashrc: that sources ~/.extrabashrc, which the dotfiles COPY
 # below only adds later.
