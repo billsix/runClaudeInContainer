@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 # ---------------------------------------------------------------------------
 # SHARED TOOL -- keep every copy byte-identical.
-# Canonical: runClaudeInContainer tasks/reference/nest_one_caller.py
-#   (github.com/billsix/runClaudeInContainer). Mirrored in runCrushInContainer
-#   tasks/reference/. Run it from inside a Python
-#   project's repository:
-#     python3 ~/.claude/reference/nest_one_caller.py [--dry-run] FILE [FILE ...]
-#   (Crush: ~/.config/crush/reference/nest_one_caller.py). It implements the
-#   "A helper with one caller is nested inside that caller" rule of
-#   python-coding-standard.md ("What earns an extraction").
+# Canonical: nest_one_caller.py in github.com/billsix/runClaudeInContainer, mirrored in
+#   github.com/billsix/runCrushInContainer. Edit it there, then copy it out.
+# Use: run in place from inside a Python project's repository:
+#     python3 ~/.claude/shared-tools/nest_one_caller.py [--dry-run] FILE [FILE ...]
+#   (Crush: ~/.config/crush/shared-tools/). It implements the "A helper with one caller
+#   is nested inside that caller" rule of python-coding-standard.md ("What earns an
+#   extraction").
 # ---------------------------------------------------------------------------
 """Nest each module-level helper that has one caller inside that caller.
 
@@ -38,7 +37,7 @@ top-level, so a second run finds nothing.  Run it from inside the repository.
 
 Usage::
 
-    python3 ~/.claude/reference/nest_one_caller.py [--dry-run] [--keep NAME ...] FILE ...
+    python3 ~/.claude/shared-tools/nest_one_caller.py [--dry-run] [--keep NAME ...] FILE ...
 """
 
 import argparse

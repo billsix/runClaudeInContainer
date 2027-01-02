@@ -8,7 +8,7 @@
 
 **Created:** 2026-12-19 (William Emerison Six <billsix@gmail.com>)
 
-**Touches:** this repo (the rule, `tasks/reference/ci_local.py`, a new reference doc),
+**Touches:** this repo (the rule, `shared-tools/ci_local.py`, a new reference doc),
 github.com/billsix/runCrushInContainer (mirrors of the same),
 github.com/billsix/dotfiles (the personal overlay and the project template), and one
 pilot project (github.com/billsix/geometricalgebra is proposed).
@@ -90,9 +90,8 @@ pull, if not already present) instead of about 32.
   build replaces a full one (`tasks/reference/minimal-nested-images.md`).
 - **CI builds per job.** A GitHub job is `checkout` then one `make` line, and the
   target's `image` prerequisite builds the image on the runner (about 7 minutes for
-  geometricalgebra). `tools/ci_local.py` (canonical: `tasks/reference/ci_local.py`)
-  repeats those lines locally with `BUILDAH_LAYERS=false`, so each build skips the layer
-  cache.
+  geometricalgebra). `tools/ci_local.py` (canonical: `shared-tools/ci_local.py`) repeats
+  those lines locally with `BUILDAH_LAYERS=false`, so each build skips the layer cache.
 - **Why local CI builds fresh** (`tasks/reference/git-workflow-conventions.md`, "Run
   every CI job locally before asking to merge"): on 2026-12-01 geometricalgebra's CI
   `format` job failed on three pushes because Fedora's unpinned `ty` had renamed a rule;
@@ -333,7 +332,7 @@ it is the hard case (below).
    Mirrored to github.com/billsix/runCrushInContainer.
 2. **A shared tool** (if 2b or 2c): computes the input hash and checks the lock;
    canonical in `tasks/reference/`, vendored into projects' `tools/` like `ci_local.py`.
-3. **`tasks/reference/ci_local.py`** updated for pulled images (7c), then every vendored
+3. **`shared-tools/ci_local.py`** updated for pulled images (7c), then every vendored
    copy re-copied (the list is in this repo's `CLAUDE.md`).
 4. **Rule text:** `tasks/reference/git-workflow-conventions.md` ("Run every CI job
    locally", "Fresh images"), `tasks/reference/nested-run-and-gates.md` (when a nested

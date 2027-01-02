@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # ---------------------------------------------------------------------------
 # SHARED TOOL -- keep every copy byte-identical.
-# Canonical: runClaudeInContainer tasks/reference/source_coverage.py
-#   (github.com/billsix/runClaudeInContainer). Mirrored in runCrushInContainer
-#   tasks/reference/. Run from a project's repo root:
-#     python3 ~/.claude/reference/source_coverage.py [KEY ...]
-#   (Crush: ~/.config/crush/reference/source_coverage.py). Used by
-#   /source-coverage; conventions in external-source-outlines.md.
+# Canonical: source_coverage.py in github.com/billsix/runClaudeInContainer, mirrored in
+#   github.com/billsix/runCrushInContainer. Edit it there, then copy it out.
+# Use: run in place from a project's repository root:
+#     python3 ~/.claude/shared-tools/source_coverage.py [KEY ...]
+#   (Crush: ~/.config/crush/shared-tools/). Used by /source-coverage; conventions in
+#   external-source-outlines.md.
 # ---------------------------------------------------------------------------
 """Report which entries of an external source's outline a project has covered.
 

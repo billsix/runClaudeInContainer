@@ -13,4 +13,5 @@
 status=0
 shfmt -w -i 4 entrypoint/*.sh || status=1
 bash entrypoint/format-markdown.sh || status=1
+python3 tools/check_shared_tools.py || status=1
 exit $status

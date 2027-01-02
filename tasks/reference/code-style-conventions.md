@@ -227,8 +227,8 @@ agnostic; the examples are Python because that is where it came up.
   wrong instinct even though something clearly needed extracting.
 - **Nest it when it closes over the enclosing function's parameters, or when it has
   exactly one caller,** and names a real phase of the algorithm (`nest_one_caller.py`,
-  in this directory, does the one-caller case mechanically; a helper with a doctest or
-  one another file imports stays at module level). A BFS routine split into
+  in `~/.claude/shared-tools/`, does the one-caller case mechanically; a helper with a
+  doctest or one another file imports stays at module level). A BFS routine split into
   `breadth_first_parents` / `walk_back`, both capturing the endpoints, reads as the
   algorithm; its tail collapsed to one line.
 - **Do neither when the helper would be used exactly once** and exists only to reshape
@@ -256,9 +256,9 @@ bindings that language must keep, in `rust-coding-standard.md`,
 `cpp-coding-standard.md`, `c-coding-standard.md`, `haskell-coding-standard.md` and
 `javascript-coding-standard.md` ("Locals and helpers") and, for bash, in
 `shell-and-gate-scripts.md` ("Names and scope in bash") (2026-11-25).
-`survey_names_and_scope.py`, in this directory, lists the leads for those languages:
-functions named exactly twice and locals named exactly twice inside their function. Its
-counts are textual, so read each lead.
+`survey_names_and_scope.py`, in `~/.claude/shared-tools/`, lists the leads for those
+languages: functions named exactly twice and locals named exactly twice inside their
+function. Its counts are textual, so read each lead.
 
 - **A name bound once and used once is inlined, even if it was there to explain the
   expression.** A reader who meets a declaration scans ahead to see how far it is used,

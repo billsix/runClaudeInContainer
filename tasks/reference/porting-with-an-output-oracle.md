@@ -49,9 +49,8 @@ Two things to do to the text before comparing:
 ## A notebook's displayed output
 
 When a notebook's code is rewritten and its page must not change, the old notebook is
-the reference program. `record_notebook_outputs.py` (next to this doc; a shared tool,
-copied into a project's `tools/`, since it runs in the project's container) does the
-comparison:
+the reference program. `record_notebook_outputs.py` (in `shared-tools/`; copied into a
+project's `tools/`, since it runs in the project's container) does the comparison:
 
 ```
 python3 tools/record_notebook_outputs.py check notebooks/NAME.py --against COMMIT

@@ -39,9 +39,11 @@ The `shell` target mounts, in order (later mounts shadow earlier paths):
    reference docs, mounted so that pointers in the tracked `CLAUDE.md` ("read
    `~/.claude/reference/llm-overused-phrases.md` at session start") resolve in **every**
    session. The docs stay in their conventional `tasks/reference/` home; the mount is
-   just an alias. The `tasks/reference/` mount exists because the mounted `CLAUDE.md`
-   **references the reference docs by their `~/.claude/reference/…` path and reads them
-   on demand at a trigger** (e.g. "before hand-instrumenting a bug, read
+   just an alias. `shared-tools/` is mounted the same way at
+   `/root/.claude/shared-tools/`: the programs that projects share
+   (`shared-tools/README.md`). The `tasks/reference/` mount exists because the mounted
+   `CLAUDE.md` **references the reference docs by their `~/.claude/reference/…` path and
+   reads them on demand at a trigger** (e.g. "before hand-instrumenting a bug, read
    `print-debugging.md`"), so those paths must resolve in the container. (History: the
    five were `@`-imported — auto-loaded every session — from 2026-08-02/08-13 until
    **2026-09-14**, when the measured ~18K-tok/session cost led to demoting them to

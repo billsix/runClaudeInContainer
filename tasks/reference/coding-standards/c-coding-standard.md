@@ -509,14 +509,13 @@ William Emerison Six <billsix@gmail.com>; worked example below.)
 - **Comments move with their tests.** A comment above an `if` becomes the comment on its
   `case` or inside its branch. Check afterwards that every comment survived.
 
-**Checking the rules:** `c_dispatch_check.py`, a SHARED, VENDORED tool that sits beside
-this doc (canonical in github.com/billsix/runClaudeInContainer `tasks/reference/`).
-Vendor it into a C project's `tools/` and run
-`python3 tools/c_dispatch_check.py BUILDDIR [SOURCE ...]` from the project root. It
-reads clang's JSON AST through the build's `compile_commands.json` and lists every
-one-value chain that should be a `switch`, chain with no `else`, guard run and `switch`
-with no `default`. A `dispatch-check: ok` comment, with the reason, accepts a site. It
-exits 1 if anything is left, so a clean project can gate on it.
+**Checking the rules:** `c_dispatch_check.py`, a shared tool (canonical in
+github.com/billsix/runClaudeInContainer `shared-tools/`). Vendor it into a C project's
+`tools/` and run `python3 tools/c_dispatch_check.py BUILDDIR [SOURCE ...]` from the
+project root. It reads clang's JSON AST through the build's `compile_commands.json` and
+lists every one-value chain that should be a `switch`, chain with no `else`, guard run
+and `switch` with no `default`. A `dispatch-check: ok` comment, with the reason, accepts
+a site. It exits 1 if anything is left, so a clean project can gate on it.
 
 **Verifying such a refactor:** it must not change behavior, so derive the "before"
 mechanically. Build the unmodified tree, and run both binaries over every input the repo
@@ -535,13 +534,12 @@ Worked example: github.com/billsix/spimulator
   **compound literal** `(struct point){ .x = 1 }` makes an unnamed object you can pass
   inline. This covers **static tables** too: an array of structs is written
   `{.name = "a0", .value = 4}` row by row, and a generated table changes in its
-  generator. **Checking it:** `c_designated_init_check.py`, a SHARED, VENDORED tool
-  beside this doc (canonical in github.com/billsix/runClaudeInContainer
-  `tasks/reference/`); vendor it into the project's `tools/` and run
-  `python3 tools/c_designated_init_check.py BUILDDIR [SOURCE ...]` against any build
-  with a compile database (gcc or clang; clang must be installed). It lists every
-  positional struct/union initializer, takes a `designated-init-check: ok` comment (with
-  the reason) to accept a site, and exits 1 if any are left. clang-tidy's
+  generator. **Checking it:** `c_designated_init_check.py`, a shared tool (canonical in
+  github.com/billsix/runClaudeInContainer `shared-tools/`); vendor it into the project's
+  `tools/` and run `python3 tools/c_designated_init_check.py BUILDDIR [SOURCE ...]`
+  against any build with a compile database (gcc or clang; clang must be installed). It
+  lists every positional struct/union initializer, takes a `designated-init-check: ok`
+  comment (with the reason) to accept a site, and exits 1 if any are left. clang-tidy's
   `modernize-use-designated-initializers` reports nothing for C (clang-tidy 23), so it
   is no substitute. (Found 2026-11-14 in github.com/billsix/spimulator: three C23 passes
   had left 1082 positional table rows, because no tool listed them.)

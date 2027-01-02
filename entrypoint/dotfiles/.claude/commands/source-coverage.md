@@ -12,7 +12,7 @@ Arguments: `$ARGUMENTS` (empty → every outline under `tasks/sources/`).
 
 1. Find the repo root (`git rev-parse --show-toplevel`) and `cd` there.
 
-2. Run `python3 ~/.claude/reference/source_coverage.py $ARGUMENTS`.
+2. Run `python3 ~/.claude/shared-tools/source_coverage.py $ARGUMENTS`.
 
 3. Report in chat:
 

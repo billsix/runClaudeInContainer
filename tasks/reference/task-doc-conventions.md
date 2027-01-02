@@ -497,6 +497,10 @@ value:
   not, or **fold it into an existing tool** rather than inventing a new directory) —
   with a **light cleanup**: make it repo-relative and self-contained, and give it a
   docstring saying *when to run it*. It is now maintained code, not a scratch artifact.
+  A tool that **several projects** use goes to `shared-tools/` in the sandbox
+  repositories instead, with its banner (`shared-tools/README.md` in
+  github.com/billsix/runClaudeInContainer); never to `tasks/reference/`, which holds
+  documents.
 - **Update the relevant reference doc** to note it (what it checks, when to run it).
   This is the runnable sibling of the "harvest durable knowledge into reference docs"
   step — the reference doc often gets both the rationale and a pointer to the tool.

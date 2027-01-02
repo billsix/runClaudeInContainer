@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-#
-# SHARED, VENDORED TOOL -- keep the copies byte-identical.
-# Canonical: runClaudeInContainer tasks/reference/check_sphinx_regions.py
-#   (github.com/billsix/runClaudeInContainer), mirrored in
-#   github.com/billsix/runCrushInContainer; copied into a project's tools/.
-#   Edit the canonical, then re-copy it over the others.
-# The rule it checks: tasks/reference/sphinx-book-conventions.md, "Include code
-# by a named region, never by line number".
+# ---------------------------------------------------------------------------
+# SHARED TOOL -- keep every copy byte-identical.
+# Canonical: check_sphinx_regions.py in github.com/billsix/runClaudeInContainer, mirrored in
+#   github.com/billsix/runCrushInContainer. Edit it there, then copy it out.
+# Use: copied into projects' tools/ (projects with a Sphinx book).
+# The rule it checks: sphinx-book-conventions.md, "Include code by a named region,
+#   never by line number".
+# ---------------------------------------------------------------------------
 """Check that a Sphinx book includes code by named regions that work.
 
 A region is code between two comments in the source file:

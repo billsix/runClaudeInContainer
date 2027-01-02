@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 # ---------------------------------------------------------------------------
 # SHARED TOOL -- keep every copy byte-identical.
-# Canonical: runClaudeInContainer tasks/reference/add_trailing_commas.py
-#   (github.com/billsix/runClaudeInContainer). Mirrored in runCrushInContainer
-#   tasks/reference/. Run it from inside a Python
-#   project's repository, then run the project's formatter (ruff format):
-#     python3 ~/.claude/reference/add_trailing_commas.py [PATH ...]
-#   (Crush: ~/.config/crush/reference/add_trailing_commas.py). It implements the
-#   "A wrapped call stacks its arguments one per line" rule of
-#   python-coding-standard.md.
+# Canonical: add_trailing_commas.py in github.com/billsix/runClaudeInContainer, mirrored in
+#   github.com/billsix/runCrushInContainer. Edit it there, then copy it out.
+# Use: run in place from inside a Python project's repository, before its formatter
+#   (ruff format):
+#     python3 ~/.claude/shared-tools/add_trailing_commas.py [PATH ...]
+#   (Crush: ~/.config/crush/shared-tools/). It implements the "A wrapped call stacks
+#   its arguments one per line" rule of python-coding-standard.md.
 # ---------------------------------------------------------------------------
 """Add a trailing comma to every wrapped bracket that packs items on one line.
 

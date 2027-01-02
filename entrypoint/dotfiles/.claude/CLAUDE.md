@@ -355,8 +355,8 @@ right. Cases + net-line counts: `~/.claude/reference/code-style-conventions.md`.
 that takes several lines keeps its name); two uses don't automatically earn a name
 (absorb them, e.g. `getattr(obj, name, fallback)`); declare at the point of use; nest a
 one-caller helper inside its caller (mechanically:
-`~/.claude/reference/nest_one_caller.py`), shadowing the caller's same-meaning names on
-purpose (and verify the helper never needs the outer value); a nested function reads
+`~/.claude/shared-tools/nest_one_caller.py`), shadowing the caller's same-meaning names
+on purpose (and verify the helper never needs the outer value); a nested function reads
 only names bound *before* it, and data computed later goes in as a parameter (in Python,
 bound with `functools.partial`). Detail: the same doc, "Names: inline what is used
 once". **How to nest is per language** (each standard's "Locals and helpers" section):
@@ -818,7 +818,10 @@ template's `entrypoint/*.sh` + `format.sh` + gate scripts (must be host shell), 
 `foo.py`, and prove byte-identical output before relying on it. **Promotion is
 orthogonal to language** (adhoc→`tools/` by the usual rule); a helper inside a tool
 (e.g. a `git()` wrapper) becomes a SHARED module only at the 2–3-real-consumer bar —
-inline it until then. Full guide + the 2026-10-29 worked examples:
+inline it until then. **A program is never put in `tasks/reference/`:** one for a single
+project goes in that project's `tools/`, one that projects share in the sandbox
+repository's `shared-tools/` (mounted at `~/.claude/shared-tools/`; its `README.md` has
+the two kinds and the banner). Full guide + the 2026-10-29 worked examples:
 `~/.claude/reference/script-language-choice.md`.
 
 ## Reference documents — durable knowledge that isn't tracked work
@@ -950,8 +953,8 @@ manual overrides. Full rationale + mechanics:
   proposes the grouping and waits before writing; it never edits the record.
 - `/review-status [record]` — which of a record's findings are done (citing task
   archived), open (citing task in `tasks/`) or untracked, derived from the tasks'
-  `**Source:**` lines by `~/.claude/reference/review_status.py`. Read-only; the record
-  stays frozen.
+  `**Source:**` lines by `~/.claude/shared-tools/review_status.py`. Read-only; the
+  record stays frozen.
 
 ## External source outlines — the outline in a data file, coverage derived
 
@@ -962,7 +965,7 @@ project's own words, and my decision (`want` / `skip` with a reason / `undecided
 **Never write coverage into the outline or a reference doc; it is derived.** A product
 file tags what it covers with a comment, `covers: <key>/<entry id>`, written when the
 page is written; a task names its entries on its `**Source:**` line.
-`/source-coverage [key]` (`~/.claude/reference/source_coverage.py`, a report, not a
+`/source-coverage [key]` (`~/.claude/shared-tools/source_coverage.py`, a report, not a
 gate) then prints each entry as covered, planned, skipped or not addressed.
 
 - **Entry IDs are short names, not the source's numbers, and never change** once

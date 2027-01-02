@@ -35,11 +35,11 @@ task, and in which commit.
   - a task made from a record cites it in one `**Source:**` line (path, §s, follow-up
     IDs such as `F7`);
   - *"Status is derived, never written into the record."*
-- **`tasks/reference/review_status.py`** (run as `/review-status [record]`, and seeded
-  into the next review's "Carried over" by `/audit-repo deep`) reads the `**Source:**`
-  lines in `tasks/` and `tasks/archive/`. It prints each section and follow-up as
-  **done** (every citing task archived), **open** or **untracked**. It names neither the
-  task paths nor any commit.
+- **`shared-tools/review_status.py`** (run as `/review-status [record]`, and seeded into
+  the next review's "Carried over" by `/audit-repo deep`) reads the `**Source:**` lines
+  in `tasks/` and `tasks/archive/`. It prints each section and follow-up as **done**
+  (every citing task archived), **open** or **untracked**. It names neither the task
+  paths nor any commit.
 - **Why it is derived:** decision 1 of `tasks/archive/2026/11/09/review-status-tool.md`
   (William Emerison Six <billsix@gmail.com>, 2026-11-09): status is derived, not
   hand-maintained, and the record stays frozen, so that it remains an exact baseline for

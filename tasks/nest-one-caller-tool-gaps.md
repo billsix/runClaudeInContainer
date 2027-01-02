@@ -14,7 +14,7 @@ batch; the maintainer asked that everything discussed be in a task or on the wor
 
 ## BLUF
 
-`nest_one_caller.py` (`tasks/reference/nest_one_caller.py`, mirrored in
+`nest_one_caller.py` (`shared-tools/nest_one_caller.py`, mirrored in
 github.com/billsix/runCrushInContainer in `tasks/reference/` and in its baked client
 copy) nests a Python helper that has one caller into that caller. Running it over seven
 repositories on 2026-11-25 exposed four gaps, one of which was fixed the same day. This
@@ -25,7 +25,7 @@ jupytext `# %%` cell marker never moves with a helper; and a test run covers eac
 
 ## Context
 
-**Read first:** `tasks/reference/nest_one_caller.py` (its docstring lists what it skips)
+**Read first:** `shared-tools/nest_one_caller.py` (its docstring lists what it skips)
 and the section "What earns an extraction" of
 `tasks/reference/coding-standards/python-coding-standard.md`, which points at it.
 
@@ -83,7 +83,7 @@ drops) a helper it did not nest.
   cell marker stays put.
 - [ ] Add a regression test that runs the tool on small source strings in a temporary
   repository and checks all four gaps (the three open ones and gap 1). It lives beside
-  the script as `tasks/reference/test_nest_one_caller.py` (decision 2).
+  the script as `shared-tools/test_nest_one_caller.py` (decision 2).
 - [ ] Re-run the tool over the `epix-mirror` notebooks and the `mathnotebooks` helpers
   in a scratch copy of each repository at its pre-batch commit; the output must match
   the committed result (no scratch repository per notebook).
@@ -101,7 +101,7 @@ drops) a helper it did not nest.
 1. **How the cross-file check matches:** only an import or attribute access of the
    defining module's name, found from the file's stem; no `--isolated` flag.
 2. **Where the regression test lives:** a separate
-   `tasks/reference/test_nest_one_caller.py` beside the tool, copied to the mirrors with
+   `shared-tools/test_nest_one_caller.py` beside the tool, copied to the mirrors with
    the script.
 
 ## Open questions

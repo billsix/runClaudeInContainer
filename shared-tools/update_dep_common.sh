@@ -1,18 +1,17 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------
-# SHARED, VENDORED TOOL -- keep every copy byte-identical.
-# Canonical: runClaudeInContainer tasks/reference/update_dep_common.sh
-#   (github.com/billsix/runClaudeInContainer). Edit the canonical, then re-copy
-#   it over every vendored copy.
-# Vendored into a project's tools/ when it vendors SEVERAL third-party deps as
-#   committed SOURCE (the C/C++ norm -- no package manager pulls them: imgui,
+# SHARED TOOL -- keep every copy byte-identical.
+# Canonical: update_dep_common.sh in github.com/billsix/runClaudeInContainer, mirrored in
+#   github.com/billsix/runCrushInContainer. Edit it there, then copy it out.
+# Use: copied into projects' tools/ (projects that vendor SEVERAL third-party
+#   deps as committed SOURCE: the C/C++ norm, since no package manager pulls them: imgui,
 #   sqlite, glfw, gl3w, lodepng, ...). Each dep gets its own tools/update-<dep>.sh
 #   that sources this and runs its recipe, plus a `make update-<dep> <DEP>_REF=<ref>`
 #   target. A project with ONE such dep can skip this helper and write a single
 #   standalone script (e.g. hanoi's cpp/tools/update-imgui.sh).
 # NOT for package-manager ecosystems (Cargo/Go modules/pip/npm) -- those pin via
 #   a lockfile already; see the "Self-contained images + live source" convention.
-# Full pattern + per-dep recipes: tasks/reference/vendoring-third-party-source-deps.md
+# Full pattern + per-dep recipes: vendoring-third-party-source-deps.md
 # ---------------------------------------------------------------------------
 #
 # This file is SOURCED, not run directly. A per-dep update-<dep>.sh does:

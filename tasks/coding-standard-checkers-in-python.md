@@ -25,8 +25,8 @@ checkers exist with tests, and each covered rule names its checker.
 
 **The checker that prompted this already exists.** The maintainer noticed struct
 initializers in github.com/billsix/gltron without field names, and asked for a Python
-tool using clang to find them. `tasks/reference/c_designated_init_check.py` does that:
-it reads clang's JSON AST, is mirrored in runCrushInContainer, and backs the rule in
+tool using clang to find them. `shared-tools/c_designated_init_check.py` does that: it
+reads clang's JSON AST, is mirrored in runCrushInContainer, and backs the rule in
 `tasks/reference/coding-standards/c-coding-standard.md`, "Structs, constants, and the
 preprocessor". gltron's 447 sites were fixed on 2026-12-23 (gltron
 `tasks/archive/2026/12/23/use-designated-initializers.md`).
@@ -43,8 +43,9 @@ Claude config", says which are vendored into projects):
 | `add_trailing_commas.py` | Python: a wrapped call ends in a comma | yes |
 | `survey_names_and_scope.py` | naming and scope leads in six languages | no, leads only |
 
-**Related tasks:** `tasks/tools-layout-commands-and-shared-sources.md` (where such tools
-should live; decide it before adding many), `tasks/nest-one-caller-tool-gaps.md`,
+**Related tasks:**
+`tasks/archive/2027/01/02/tools-layout-commands-and-shared-sources.md` (such tools go in
+`shared-tools/`), `tasks/nest-one-caller-tool-gaps.md`,
 `tasks/path-scoped-rules-for-coding-standards.md`, and
 `tasks/archive/2026/12/23/check-generated-code.md`, which would run these tools.
 

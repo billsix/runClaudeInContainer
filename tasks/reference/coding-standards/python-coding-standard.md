@@ -122,13 +122,14 @@ align the items under the open bracket (clang-format's `AlignAfterOpenBracket`);
 hanging indent is its only wrapped form, and the maintainer chose to keep ruff rather
 than switch formatter. The comma is a habit, not a gate: the lint rule `COM812` would
 add it everywhere, but ruff warns it conflicts with the formatter, and it is not
-selected. To bring existing code in line, run `add_trailing_commas.py` (same directory
-as this doc; `[PATH ...]`, the tracked `.py` files under them), then `ruff format`, and
-commit the commas and the reformat separately, the reformat listed in
-`.git-blame-ignore-revs`. It applies to every Python file in a repository the maintainer
-controls: the package, tests, notebooks, `tools/` and the `tasks/adhoc/` scripts.
-(William Emerison Six <billsix@gmail.com>, 2026-12-04; first applied in
-github.com/billsix/geometricalgebra, 433 commas in 91 files.)
+selected. To bring existing code in line, run `add_trailing_commas.py` (in
+`~/.claude/shared-tools/`; Crush: `~/.config/crush/shared-tools/`; `[PATH ...]`, the
+tracked `.py` files under them), then `ruff format`, and commit the commas and the
+reformat separately, the reformat listed in `.git-blame-ignore-revs`. It applies to
+every Python file in a repository the maintainer controls: the package, tests,
+notebooks, `tools/` and the `tasks/adhoc/` scripts. (William Emerison Six
+<billsix@gmail.com>, 2026-12-04; first applied in github.com/billsix/geometricalgebra,
+433 commas in 91 files.)
 
 ## Shadowing a builtin is an error (`A001`, `A002`, `A005`, `PLR1704`, `PLW2901`, `F402`)
 
@@ -357,11 +358,11 @@ Settled 2026-07-18 from what the maintainer accepted and declined:
   glance; the only cost is creating a function object per call of the caller, negligible
   unless that caller runs in a tight loop.
 
-- **`nest_one_caller.py` does the nesting mechanically** (same directory as this doc,
-  mounted at `~/.claude/reference/`; Crush: `~/.config/crush/reference/`).
-  `python3 ~/.claude/reference/nest_one_caller.py --dry-run FILE ...` lists what would
-  move and what is skipped and why; it keeps a helper at module level when it has a
-  doctest (a nested function is not collected), is named by another file, holds a
+- **`nest_one_caller.py` does the nesting mechanically** (a shared tool; Crush:
+  `~/.config/crush/shared-tools/`).
+  `python3 ~/.claude/shared-tools/nest_one_caller.py --dry-run FILE ...` lists what
+  would move and what is skipped and why; it keeps a helper at module level when it has
+  a doctest (a nested function is not collected), is named by another file, holds a
   triple-quoted string, or reads a name its caller rebinds. It cascades: a helper that
   becomes single-caller once its sibling nests nests too. Run the formatter afterwards,
   then reflow any comment or docstring paragraph it pushed past the line limit (a

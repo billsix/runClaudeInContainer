@@ -171,9 +171,11 @@ CLAUDE_JSON_MOUNT := $(shell [ -f $(CLAUDE_JSON_FILE) ] || echo '{}' > $(CLAUDE_
 # holds docs the mounted CLAUDE.md tells the agent to read (e.g. the overused-
 # words catalog, read at session start); mounting it keeps those pointers valid
 # in every session while the docs stay in their conventional tasks/reference home.
+# shared-tools holds the programs every project shares (shared-tools/README.md).
 CLAUDE_DOTFILES_MOUNT := -v ./entrypoint/dotfiles/.claude/CLAUDE.md:/root/.claude/CLAUDE.md:z \
                          -v ./entrypoint/dotfiles/.claude/commands:/root/.claude/commands:z \
                          -v ./tasks/reference:/root/.claude/reference:z \
+                         -v ./shared-tools:/root/.claude/shared-tools:z \
                          -v ./entrypoint/dotfiles/etc/claude-code/managed-settings.d/50-attribution.json:/etc/claude-code/managed-settings.d/50-attribution.json:ro,z
 # The last mount is a managed-settings drop-in: Claude Code merges it over the host's
 # ~/.claude/settings.json without shadowing that file, so the host keeps its permissions and

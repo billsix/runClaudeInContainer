@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-#
-# SHARED, VENDORED TOOL -- keep the copies byte-identical.
-# Canonical: runClaudeInContainer tasks/reference/record_notebook_outputs.py
-#   (github.com/billsix/runClaudeInContainer), mirrored in
-#   github.com/billsix/runCrushInContainer; copied into a project's tools/.
-#   Edit the canonical, then re-copy it over the others.
-# When and why to use it: tasks/reference/porting-with-an-output-oracle.md,
-#   "A notebook's displayed output".
+# ---------------------------------------------------------------------------
+# SHARED TOOL -- keep every copy byte-identical.
+# Canonical: record_notebook_outputs.py in github.com/billsix/runClaudeInContainer, mirrored in
+#   github.com/billsix/runCrushInContainer. Edit it there, then copy it out.
+# Use: copied into projects' tools/ (projects with notebooks): it runs inside the
+#   project's container.
+# When and why to use it: porting-with-an-output-oracle.md, "A notebook's displayed
+#   output".
+# ---------------------------------------------------------------------------
 r"""Show that rewriting a notebook's code changed nothing a reader sees.
 
 It runs every code cell of a notebook and writes down each output in order, one per

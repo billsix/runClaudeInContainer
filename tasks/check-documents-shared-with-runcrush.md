@@ -10,7 +10,7 @@
 
 ## BLUF
 
-About 50 reference documents and tools are in both this repository and
+About 50 reference documents are in both this repository and
 github.com/billsix/runCrushInContainer, and each edit is copied by hand. Nothing says
 when a copy was missed. Done means one command compares the two `tasks/reference/`
 folders, fails on a difference that is not on a list of intended ones, and that list
@@ -24,8 +24,7 @@ gives a reason for each entry.
   repository. It also takes over what was left of that repository's
   `tasks/archive/2026/12/24/audit-baked-reference-doc-drift.md`.
 - **Which way copies go:** this repository's file is the canonical one. The banner
-  "Shared across both sandboxes" says so in the documents that have it, and the tools
-  say `SHARED TOOL`.
+  "Shared across both sandboxes" says so in the documents that have it.
 - **The differences on 2026-12-24.** Each needs reading: some are intended, because the
   two clients have different paths and features, and some may be missed copies.
   - `claude-config-layering.md`, `codegen-conventions.md`,
@@ -35,9 +34,9 @@ gives a reason for each entry.
     `fedora-45.md`, `sandbox-capability-map.md` (adapted on purpose),
     `shell-and-gate-scripts.md` (only some sections, on purpose)
   - `bulk-edit-shell-first.md` is only in runCrushInContainer.
-- **`ci_local.py`'s header still says "and its baked client copy"**, which is gone. The
-  same bytes are vendored into every project's `tools/`, so change it the next time the
-  tool itself changes and is copied out.
+- **The shared tools are no longer part of this** (2027-01-02): they are in
+  `shared-tools/`, and `tools/check_shared_tools.py --mirror CHECKOUT` compares them.
+  Its file listing and comparison are the code to start from.
 
 ## Plan
 

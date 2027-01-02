@@ -33,11 +33,11 @@ self-contained-image rule keeps offline-reproducible.
 
 1. **The shared helper, `tools/update_dep_common.sh`** — vendored into the project's
    `tools/` from the canonical copy
-   (`runClaudeInContainer tasks/reference/update_dep_common.sh`, mirror in runCrush),
+   (`runClaudeInContainer shared-tools/update_dep_common.sh`, mirror in runCrush),
    exactly like `check_local_annotations.py`. It is **sourced, not run**, and carries
-   the `SHARED, VENDORED TOOL` banner (keep every copy byte-identical; edit the
-   canonical, re-copy). A project with **one** vendored dep can skip the helper and
-   write a single standalone script instead (see hanoi below).
+   the `SHARED TOOL` banner (keep every copy byte-identical; edit the canonical,
+   re-copy). A project with **one** vendored dep can skip the helper and write a single
+   standalone script instead (see hanoi below).
 2. **A per-dep `tools/update-<dep>.sh`** — `set -euo pipefail`, source the helper, run
    that dep's recipe. Repo-relative (derives paths from its own `BASH_SOURCE`), so it
    runs on the **host** from any checkout with just git/curl/unzip/python3 + cp — no
