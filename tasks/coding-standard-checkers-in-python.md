@@ -43,8 +43,9 @@ Claude config", says which are vendored into projects):
 | `add_trailing_commas.py` | Python: a wrapped call ends in a comma | yes |
 | `survey_names_and_scope.py` | naming and scope leads in six languages | no, leads only |
 
-**Related tasks:** `tasks/tools-layout-commands-and-shared-sources.md` (where such tools
-should live; decide it before adding many), `tasks/nest-one-caller-tool-gaps.md`,
+**Related tasks:**
+`tasks/archive/2027/01/02/tools-layout-commands-and-shared-sources.md` (such tools go in
+`shared-tools/`), `tasks/nest-one-caller-tool-gaps.md`,
 `tasks/path-scoped-rules-for-coding-standards.md`, and
 `tasks/archive/2026/12/23/check-generated-code.md`, which would run these tools.
 
