@@ -1,13 +1,13 @@
 # The Python standard says how to install a project into a venv by hand
 
-**Status:** proposed — needs go-ahead; after geometricalgebra's own fix
+**Status:** proposed — needs go-ahead; geometricalgebra's own fix is done
 
 **Priority:** 5
 
 **Difficulty:** 2
 
 **Depends on:** github.com/billsix/geometricalgebra
-`tasks/venv-install-outside-the-container.md`
+`tasks/archive/2027/01/02/venv-install-outside-the-container.md`
 
 **Source:** William Emerison Six <billsix@gmail.com>, 2027-01-02.
 
@@ -44,7 +44,8 @@ contract, on what a README says for that case. Done means both have it.
 
 ## Plan
 
-1. Wait for geometricalgebra's fix, and correct the draft by what it taught.
+1. Read geometricalgebra's fix. The maintainer wanted every optional group in the
+   README's command, with a table of what each is for; put that in the draft.
 2. Add the rule to both documents.
 3. List the projects whose README needs the steps, and ask before changing them.
 
