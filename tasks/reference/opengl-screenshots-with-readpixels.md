@@ -122,8 +122,11 @@ rectangle the Dear ImGui window was given, and in none of the scene's.
   (`example_window.read_scene_offscreen`; `SCREENSHOT_SCALE=2` gave 1280x960 with four
   times the pixels). It costs a second draw and about 40 lines, so use it only for those
   two cases.
-- **Not checked:** Dear ImGui's multi-viewport and docking branches, where it may own
-  other OS windows. A read sees only the framebuffer of the current context.
+- **Dear ImGui's other desktop windows are not in the picture.** With multi-viewports
+  on, each has an OpenGL context of its own, and a read sees only the framebuffer of the
+  current one. Photograph the display instead (under Xvfb, Pillow's
+  `ImageGrab.grab(xdisplay=":97")`), or read the texture that the window shows. See
+  `immediate-mode-and-retained-mode-guis.md`, "Several desktop windows".
 
 ## How a screenshot is asked for
 

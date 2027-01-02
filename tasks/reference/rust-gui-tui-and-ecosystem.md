@@ -147,8 +147,9 @@ true AA/gradients are ever required, `wxdragon-sys` would need to bind
 ## ratatui + crossterm (terminal UI)
 
 `ratatui` (0.30.x) + `crossterm` (0.29.x) replace curses. `ratatui::init()` /
-`ratatui::restore()` set up/tear down the terminal; the model is **immediate-mode** —
-`terminal.draw(|frame| …)` each iteration.
+`ratatui::restore()` set up/tear down the terminal; the model is **immediate-mode**
+(`immediate-mode-and-retained-mode-guis.md`) — `terminal.draw(|frame| …)` each
+iteration.
 `let [a, b, c]: [Rect; N] = Layout::vertical([Constraint::Length(1), Constraint::Min(1), …]).areas(frame.area());`;
 render `Paragraph::new(lines).alignment(..).style(..)` with
 `Line`/`Span`/`Style`/`Color`. Input is `crossterm::event::read()` → `Event::Key`

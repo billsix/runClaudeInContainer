@@ -1365,6 +1365,12 @@ the per-topic docs below):
   in one scope loses clicks), the SDL2 + OpenGL 3 choices, the flags the browser build
   needs, files in the page, the pinned emsdk and its cache, serving on localhost only,
   and the headless checks.
+- **`~/.claude/reference/immediate-mode-and-retained-mode-guis.md`** — read **before**
+  choosing a GUI library, or writing an interface in a kind you have not used in the
+  project: what differs between immediate mode (Dear ImGui, Nuklear, egui) and retained
+  mode (wxWidgets, GTK, Qt, the DOM), why that is not the graphics libraries' meaning of
+  the words, how to program each, which to choose (accessibility first), and giving a
+  program several desktop windows.
 - **`~/.claude/reference/opengl-screenshots-with-readpixels.md`** — read **before**
   building, changing or debugging an OpenGL program, and before saying a graphics change
   works: how a program photographs itself with `glReadPixels`, with the Dear ImGui
