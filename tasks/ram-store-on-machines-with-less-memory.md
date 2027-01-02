@@ -1,6 +1,6 @@
 # Choose the nested image store to suit the machine's memory
 
-**Status:** proposed, needs decisions (Open questions)
+**Status:** in progress, go-ahead William Emerison Six <billsix@gmail.com>, 2027-01-02
 
 **Priority:** 3
 
@@ -63,29 +63,33 @@ saving an image needs more room than its final size.
 | **D.** A setting saved on each machine | what its file says | what its file says | to be set up on each machine; a new one gets the wrong default until then |
 | **E.** One smaller limit everywhere, 16g | RAM, 16 GB | RAM, 16 GB | too small for the 64 GB machine's work |
 
-**Recommended: B**, as a third value, `NESTED_PODMAN_STORE=auto`, in both Makefiles:
+The first recommendation was B, with the line between RAM and disk at 48 GiB. The
+maintainer then proposed a sixth:
 
-- The recipe reads `MemTotal` from `/proc/meminfo`. At 48 GiB or more it uses RAM with
-  `NESTED_PODMAN_TMPFS_SIZE`; below that it uses the disk, as `dir` does.
-- It prints which it chose and why, so a slow build is not a surprise.
-- The example lines and the runCrush launchers say `auto`. `tmpfs` and `dir` still force
-  one or the other, and the Makefiles' own default stays `dir`.
+|  | 64 GB machine | 32 GB machine | Drawback |
+| -- | -- | -- | -- |
+| **F.** Two thirds of the memory `free -g` reports | RAM, 40 GB | RAM, 20 GB | a very large image may not fit in 20 GB; a full store leaves about 11 GB for everything else |
 
-B over A because a small machine with an SSD loses little by using it, and no build
-there fails for lack of room or takes memory from the desktop.
+## Decisions (William Emerison Six <billsix@gmail.com>, 2027-01-02)
 
-## Plan
+1. **F is chosen, in place of B.** It is A with another fraction: no cutoff to choose,
+   the 64 GB machine keeps the 40 GB it had, and a smaller one still gets the speed of
+   RAM.
+2. **A 32 GB machine uses RAM by default,** with the disk version beside it, commented
+   out, for a session that builds a very large image.
 
-1. `auto` in both Makefiles, with the message. Check with `make -n` and a stand-in for
-   `/proc/meminfo`: 61 GiB gives the tmpfs, 31 GiB the disk directory.
-2. The example lines, the launchers, `tools/check_launchers.sh` and the documents.
-3. `[HOST]` one launch on a 32 GB machine: `df -h /var/lib/containers` shows a disk.
+Settled in the discussion: the total is read from `/proc/meminfo`, where `free` gets it,
+because the label `free` prints can follow the system's language. It is rounded down to
+whole GiB first, as `free -g` does, so 61 gives 40. A size given by the user still wins.
 
-## Open questions
+## Milestones
 
-1. Which option, A to E? Recommended: B.
-2. Should the line between RAM and disk be 48 GiB? Recommended: yes. It separates 32
-   from 64 with room on both sides.
-3. On a 32 GB machine, should the store go in `~/.cache`, the Makefile's default?
-   Recommended: yes if that is an SSD. `/mnt/sda1/tmpContainerStorage` is this
-   machine's.
+1. The example launch, the launchers and the example of runCrush compute the limit.
+   Check: with a stand-in for `/proc/meminfo`, 61 GiB gives `size=40g` and 31 GiB
+   `size=20g`.
+2. The documents say so. Check: no current document calls 40g the setting.
+
+## Left, for the maintainer
+
+- `[HOST]` one launch on a 32 GB machine: `df -h /var/lib/containers` shows `tmpfs`,
+  20G.
