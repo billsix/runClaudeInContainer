@@ -162,7 +162,7 @@ make shell EXTRA_PODMAN_FLAGS="-v /home/me/project:/project:z"
 > (`tasks/reference/git-workflow-conventions.md`, "Pushing is mine").
 
 `exampleRunClaude.sh` is a saved example of this, with the other typical launches
-commented out below it, ready to copy (RAM store, KVM, one project only, no nested
+commented out below it, ready to copy (disk store, KVM, one project only, no nested
 podman, and more). Its paths are the maintainer's — edit them for your own use; see
 `FORKING.md`.
 
@@ -220,14 +220,17 @@ the default `dir` mode; ignored under `NESTED_PODMAN_STORE=tmpfs`, which is RAM.
 **Keep the inner store in RAM instead (`NESTED_PODMAN_STORE=tmpfs`).** The default store
 is a disk directory; a RAM tmpfs is the alternative. It is bounded by RAM
 (`NESTED_PODMAN_TMPFS_SIZE`, default `8g`; a full-toolchain image needs far more) and
-vanishes at exit like the disk store. Builds run at native speed on either.
+vanishes at exit like the disk store. Builds run at native speed on either, but saving
+an image takes as long as the disk needs: on a USB hard drive, 13 minutes for a 4 GB
+image. 40g suits a machine with about 64 GB of RAM; it is a limit, and is taken only as
+the store fills.
 
 ```sh
-make shell NESTED_PODMAN=1 NESTED_PODMAN_STORE=tmpfs NESTED_PODMAN_TMPFS_SIZE=16g   # RAM store
+make shell NESTED_PODMAN=1 NESTED_PODMAN_STORE=tmpfs NESTED_PODMAN_TMPFS_SIZE=40g   # RAM store
 make shell NESTED_PODMAN=1                                                          # disk store (default)
 ```
 
-`exampleRunClaude.sh` has both as complete commands.
+`exampleRunClaude.sh` has both as complete commands, the RAM one active.
 
 **Test it — run Podman inside the container:**
 

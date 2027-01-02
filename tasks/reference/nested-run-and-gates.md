@@ -134,6 +134,12 @@ go-ahead, per point 2 above.
 - **Inner image store is ephemeral** — pulled/built images don't survive the session;
   expect re-pulls. (Disk-backed dir by default since 2026-09-27; RAM tmpfs is opt-in via
   `NESTED_PODMAN_STORE=tmpfs`.)
+- **Make room in the RAM store** (the active launch of the example scripts, 40g). Look
+  with `df -h /var/lib/containers`, evict as described below, and if memory allows, grow
+  it in place: `mount -o remount,size=48g /var/lib/containers`. What fills it is mostly
+  images that a rebuild left without a name: on 2027-01-02 a disk store held 82 GB, of
+  which named images were 11. An image too large even so is built on the host, whose
+  images a nested run reuses read-only.
 - **Manage inner images by RAM pressure in the opt-in tmpfs mode** (for the default
   on-disk store, see the next item). In `NESTED_PODMAN_STORE=tmpfs` mode the store is a
   small **RAM-backed** tmpfs (`/var/lib/containers`, sized by
@@ -300,6 +306,12 @@ running the step, and `podman build` sits in `futex` wait). A sandbox image buil
 the switch still has `mount_program = /usr/bin/fuse-overlayfs`; `entrypoint/shell.sh`
 then prints a `[nested podman] … no native overlay diff` warning at start. Rebuild that
 image on the host (`[HOST] make image`) and relaunch before a large nested build.
+
+**A commit is as fast as the disk under the store.** On 2027-01-02, with the store on a
+USB hard drive, saving geometricalgebra's 4 GB lean image took about 13 minutes: the
+drive was 98% busy at about 6 MB/s, podman was mostly reading, and the CPU was 95% idle.
+The install steps before it took about 4. The overlay was native; the disk was the
+limit. The example launches keep the store in RAM for this reason.
 
 **Requirements, if the setup is ever moved:** the store on a non-overlay filesystem;
 `CAP_SYS_ADMIN` in the sandbox's user namespace (`--cap-add=sys_admin`); no `metacopy`

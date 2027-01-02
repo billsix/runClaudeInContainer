@@ -21,11 +21,14 @@
 # sandbox's user namespace and every networked RUN fails ("pasta failed ... Couldn't open
 # network namespace"). See tasks/reference/nested-run-and-gates.md.
 
-# The main workflow: podman inside, its store on the big drive, the whole drive mounted.
-make shell NESTED_PODMAN=1 NESTED_PODMAN_STORE=dir NESTED_PODMAN_STORE_BASE=/mnt/sda1/tmpContainerStorage NESTED_PODMAN_HOST_IMAGESTORE="$HOME/.local/share/containers/storage" EXTRA_PODMAN_FLAGS="-v /mnt/sda1/:/mnt/sda1/:z -e BUILDAH_ISOLATION=chroot" USE_CONTROLLER=1
+# The main workflow: podman inside, its image store in RAM, the whole drive mounted. The
+# host's images are still reused, read-only, and take no RAM. 40g suits a machine with about
+# 64 GB: the store takes RAM only as it fills, and a build that needs more than that fails
+# with "no space left on device". Making room: tasks/reference/nested-run-and-gates.md.
+make shell NESTED_PODMAN=1 NESTED_PODMAN_STORE=tmpfs NESTED_PODMAN_TMPFS_SIZE=40g NESTED_PODMAN_HOST_IMAGESTORE="$HOME/.local/share/containers/storage" EXTRA_PODMAN_FLAGS="-v /mnt/sda1/:/mnt/sda1/:z -e BUILDAH_ISOLATION=chroot" USE_CONTROLLER=1
 
-# Nested image store in RAM instead of on disk: the fastest builds, limited by memory.
-#make shell NESTED_PODMAN=1 NESTED_PODMAN_STORE=tmpfs NESTED_PODMAN_TMPFS_SIZE=16g NESTED_PODMAN_HOST_IMAGESTORE="$HOME/.local/share/containers/storage" EXTRA_PODMAN_FLAGS="-v /mnt/sda1/:/mnt/sda1/:z -e BUILDAH_ISOLATION=chroot" USE_CONTROLLER=1
+# The same with the nested store on disk: no limit but the disk's, and as slow as the disk.
+#make shell NESTED_PODMAN=1 NESTED_PODMAN_STORE=dir NESTED_PODMAN_STORE_BASE=/mnt/sda1/tmpContainerStorage NESTED_PODMAN_HOST_IMAGESTORE="$HOME/.local/share/containers/storage" EXTRA_PODMAN_FLAGS="-v /mnt/sda1/:/mnt/sda1/:z -e BUILDAH_ISOLATION=chroot" USE_CONTROLLER=1
 
 # /dev/kvm passed in: an emulator or a virtual machine in a nested container.
 #make shell NESTED_PODMAN=1 KVM=1 NESTED_PODMAN_STORE=dir NESTED_PODMAN_STORE_BASE=/mnt/sda1/tmpContainerStorage NESTED_PODMAN_HOST_IMAGESTORE="$HOME/.local/share/containers/storage" EXTRA_PODMAN_FLAGS="-v /mnt/sda1/:/mnt/sda1/:z -e BUILDAH_ISOLATION=chroot" USE_CONTROLLER=1
