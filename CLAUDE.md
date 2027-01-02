@@ -84,14 +84,17 @@ constants, and the preprocessor"), `update_dep_common.sh` (the source-dep re-ven
 helper; pattern in `tasks/reference/vendoring-third-party-source-deps.md`),
 `ci_local.py` (runs the `make` lines of a project's CI files for its local-only
 `make ci-local` target; `tasks/reference/git-workflow-conventions.md`, "Run every CI job
-locally") and `check_sphinx_regions.py` (a Sphinx book includes code by named regions;
-`tasks/reference/sphinx-book-conventions.md`). Each carries a `SHARED, VENDORED TOOL`
-banner and is **copied into downstream projects' `tools/`**; this repo holds the
-**canonical** copy, so edit it here and re-copy over every vendored copy (runCrush
-mirrors all six byte-identically). `review_status.py` is another shared tool, but it is
-**run in place** (`python3 ~/.claude/reference/review_status.py`, by `/review-status`
-and `/audit-repo deep`), not copied into projects; runCrush mirrors it byte-identically
-too. So is `source_coverage.py` (by `/source-coverage`: which entries of a
+locally"), `check_sphinx_regions.py` (a Sphinx book includes code by named regions;
+`tasks/reference/sphinx-book-conventions.md`) and `record_notebook_outputs.py` (shows
+that a rewrite of a notebook's code changed nothing it displays;
+`tasks/reference/porting-with-an-output-oracle.md`; tested by
+`tools/check_record_notebook_outputs.sh`). Each carries a `SHARED, VENDORED TOOL` banner
+and is **copied into downstream projects' `tools/`**; this repo holds the **canonical**
+copy, so edit it here and re-copy over every vendored copy (runCrush mirrors all seven
+byte-identically). `review_status.py` is another shared tool, but it is **run in place**
+(`python3 ~/.claude/reference/review_status.py`, by `/review-status` and
+`/audit-repo deep`), not copied into projects; runCrush mirrors it byte-identically too.
+So is `source_coverage.py` (by `/source-coverage`: which entries of a
 `tasks/sources/<key>.toml` outline a project's pages tag and its tasks cite;
 `tasks/reference/external-source-outlines.md`). So are `nest_one_caller.py` (nests a
 Python helper that has one caller), `add_trailing_commas.py` (adds the trailing comma
@@ -116,6 +119,7 @@ Which other rules of the standards a program could check, ranked:
   github.com/billsix/Programming3DComputerGraphics, github.com/billsix/towersofhanoi
   (the `hanoi` checkout), impo and spimulator `tools/`.
 - `check_sphinx_regions.py` (2026-12-23): spimulator `tools/`.
+- `record_notebook_outputs.py` (2027-01-02): none yet; geometricalgebra first.
 - Copies that differ from the canonical (2026-12-23): geometricalgebra's `ci_local.py`,
   by its trailing commas, and whitakers-words', which is older;
   `check_local_annotations.py` in Programming3DComputerGraphics, McNopperOpenGL,

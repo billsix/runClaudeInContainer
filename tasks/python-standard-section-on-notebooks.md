@@ -80,8 +80,8 @@ can be checked.
     (`tools/run_notebook_cells.py` there, or the book build).
 08. **Before rewriting a notebook's code, record what it displays, and compare
     afterward.** Values can be right while the page has changed. The recorder and its
-    lessons are in this repository's
-    `tasks/notebook-output-recorder-as-a-shared-tool.md`.
+    lessons are in this repository's `tasks/reference/porting-with-an-output-oracle.md`
+    ("A notebook's displayed output").
 09. **Rename by token, not by a regular expression over the file**: Python, LaTeX and
     prose share the letters. ("Renaming variables in the notebooks by script")
 10. **Collapsing a cell (`jupyter={"source_hidden": true}`) hides it in JupyterLab
@@ -127,9 +127,8 @@ repository:
 
 ## Related
 
-- `tasks/notebook-output-recorder-as-a-shared-tool.md`: whether the recorder of rule 8
-  becomes a shared tool. Either order works. If this section is written first, it
-  describes the method and names geometricalgebra's copy.
+- `tasks/archive/2027/01/02/notebook-output-recorder-as-a-shared-tool.md`: the recorder
+  of rule 8 is a shared tool, `tasks/reference/record_notebook_outputs.py`.
 - geometricalgebra's follow-up task on its book's notebooks asks the maintainer whether
   rule 5 suits those too.
 
