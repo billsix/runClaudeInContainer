@@ -8,8 +8,9 @@
 
 **Created:** 2027-01-02 (William Emerison Six <billsix@gmail.com>)
 
-**Depends on:** `tasks/shell-and-launchers-never-build-the-image.md` and
-`tasks/no-cache-option-for-image-builds.md`, which settle the rules and their wording.
+**Depends on:** `tasks/archive/2027/01/02/shell-and-launchers-never-build-the-image.md`
+and `tasks/archive/2027/01/02/no-cache-option-for-image-builds.md`, which settled the
+rules and their wording (both done).
 
 ## BLUF
 
