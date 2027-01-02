@@ -290,12 +290,22 @@ endif
 # `podman build` is lean and `make` opts the personal config in.
 USE_EMACS_CONFIG ?= 1
 
+# First line of a target that runs in the image. Only `image` builds it: the others run the
+# last one built, which is tagged `latest`, and say what to do when there is none.
+REQUIRE_IMAGE = @$(CONTAINER_CMD) image exists $(CONTAINER_NAME) || \
+	{ echo "No image '$(CONTAINER_NAME)' on this machine. Build it first:"; echo "    make image"; exit 2; } >&2
+
+# `make image NO_CACHE=1` builds every step again, on the newest base image. Without it the
+# build starts from the saved layers of the last one.
+NO_CACHE ?= 0
+NO_CACHE_FLAGS = $(if $(filter 1,$(NO_CACHE)),--no-cache --pull=newer)
+
 .PHONY: all
 all: image  ## Build the image
 
 .PHONY: image
-image: ## Build the OCI image (USE_EMACS_CONFIG=0 for a clean box without the vendored Emacs config)
-	$(CONTAINER_CMD) build -t $(CONTAINER_NAME) \
+image: ## Build the OCI image (NO_CACHE=1 from scratch; USE_EMACS_CONFIG=0 for a clean box without the vendored Emacs config)
+	$(CONTAINER_CMD) build $(NO_CACHE_FLAGS) -t $(CONTAINER_NAME) \
                          --build-arg USE_EMACS_CONFIG=$(USE_EMACS_CONFIG) \
                          .
 # --- shell / shell-exec share ONE container invocation, defined here so the two
@@ -345,6 +355,7 @@ SHELL_EXEC_ARGS = -c 'cd $(REPO_MOUNT) && $(if $(CMD),$(CMD),exec bash $(SCRIPT)
 # tasks/archive/2026/11/08/nested-store-cleanup-permission-denied.md.
 .PHONY: shell
 shell: ## Get shell. Opts: NESTED_PODMAN=1 (podman-in-podman), NESTED_PODMAN_STORE=tmpfs (RAM store vs the default ephemeral disk dir), EXTRA_PODMAN_FLAGS="-v /host:/path:z -e VAR=value" (extra podman-run flags; mounts ":z"/no flag, never ":Z"), USE_CONTROLLER=0 (skip gamepad passthrough)
+	$(REQUIRE_IMAGE)
 	$(NO_PUSH_CREDENTIALS)
 	$(NO_SIGNING_KEYS)
 	@STORE=""; \
@@ -360,11 +371,6 @@ shell: ## Get shell. Opts: NESTED_PODMAN=1 (podman-in-podman), NESTED_PODMAN_STO
 	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) $${STORE:+-v "$$STORE":/var/lib/containers:z} $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh
 
 .PHONY: shell-exec
-# First line of a target that runs in the image and must not build it: say what to run
-# when the image is absent.
-REQUIRE_IMAGE = @$(CONTAINER_CMD) image exists $(CONTAINER_NAME) || \
-	{ echo "no '$(CONTAINER_NAME)' image: run 'make image' first"; exit 2; }
-
 shell-exec: ## Run a script/command in the container env (no TTY): make shell-exec SCRIPT=path | CMD='...'
 	$(if $(strip $(SCRIPT)$(CMD)),,$(error usage: make shell-exec SCRIPT=<repo-relative path> | CMD="..."))
 	$(NO_PUSH_CREDENTIALS)
@@ -383,7 +389,8 @@ shell-exec: ## Run a script/command in the container env (no TTY): make shell-ex
 	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) $${STORE:+-v "$$STORE":/var/lib/containers:z} $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh $(SHELL_EXEC_ARGS)
 
 .PHONY: format
-format: image ## Format the repo's shell scripts (shfmt) and Markdown (mdformat) in place; fixes land on the host
+format: ## Format the repo's shell scripts (shfmt) and Markdown (mdformat) in place; fixes land on the host
+	$(REQUIRE_IMAGE)
 	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \

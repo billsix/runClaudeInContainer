@@ -51,7 +51,7 @@ jobs:
     steps: [{run: make image}]
 YML
 printf 'FROM scratch\nCOPY stamp /stamp\n' >Dockerfile
-printf 'image:\n\tdate +%%s%%N > stamp\n\tpodman build -t project .\n' >Makefile
+printf 'image:\n\techo "$(NO_CACHE)" >> no-cache-seen\n\tdate +%%s%%N > stamp\n\tpodman build -t project .\n' >Makefile
 
 # Two images from before the run: one already without a name, one the run takes the name from.
 make image >/dev/null 2>&1
@@ -61,6 +61,7 @@ old_named=$(podman images --quiet --no-trunc project)
 
 python3 "$root/shared-tools/ci_local.py" >"$work/out" 2>&1
 expect 'the run passes' "$?" 0
+expect "make is told NO_CACHE=1" "$(tail -n 1 no-cache-seen)" 1
 expect 'two of its three images are removed' "$(grep -c 'removed the replaced image' "$work/out")" 2
 expect 'an unnamed image from before the run stays' "$(has "$old_unnamed")" yes
 expect 'the image whose name the run took stays' "$(has "$old_named")" yes

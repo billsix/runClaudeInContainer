@@ -450,9 +450,10 @@ request. The target is local only; no workflow calls it.
   `CI=true` and `bash -e`. A job added to a workflow is run the next time, so there is
   no target list to keep in step with the CI files.
 
-- **Fresh images.** It sets `BUILDAH_LAYERS=false`, so every `podman build` the targets
-  start skips the layer cache, the way a runner builds (`docker` ignores the variable).
-  `make ci-local CACHED=1` reuses the cache for a quick rerun; it is not the merge gate.
+- **Fresh images.** It sets `NO_CACHE=1`, the Makefiles' own switch, and
+  `BUILDAH_LAYERS=false`, which podman reads, so every image the targets build skips the
+  layer cache, the way a runner builds. `make ci-local CACHED=1` reuses the cache for a
+  quick rerun; it is not the merge gate.
 
 - **Images it replaced.** After each step it removes the images the run itself built
   that have since lost their name, so that a run does not fill the store. It never

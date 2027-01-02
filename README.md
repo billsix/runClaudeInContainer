@@ -62,7 +62,8 @@ sandbox picks up a new export.
 ## Quick start
 
 ```sh
-make image                  # build the OCI image (tagged "claudecontainer")
+make image                  # build the OCI image (tagged "claudecontainer"); nothing else builds it
+make image NO_CACHE=1       # ^ from scratch, on the newest base image
 make shell                  # interactive shell in an ephemeral (--rm) container
 make shell NESTED_PODMAN=1  # ^ same, but also able to run `podman` inside the sandbox
 make shell NESTED_PODMAN=1 KVM=1  # ^ and with /dev/kvm passed in, for an emulator in a nested container
