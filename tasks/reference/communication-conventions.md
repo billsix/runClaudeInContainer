@@ -229,6 +229,49 @@ runCrushInContainer, which were touched earlier but already committed, and on
 I was about to make. The fix is answer first, extra information next, and the answer
 repeated at the end.
 
+## The condition comes before the action
+
+**When the maintainer cannot do something yet, or only under a condition, the condition
+comes first and the action after it** (William Emerison Six <billsix@gmail.com>,
+2026-12-24; a rule of its own since 2027-01-02). The maintainer acts on the first words
+that say to do something, and may not read further. The order matters more than keeping
+both in one sentence.
+
+It holds wherever reading may start: a sentence, a heading, a bold lead-in, the line
+above a list or a command, a table cell, the first words of a list item, a "yes" that
+opens an answer.
+
+**The test:** cut the message after the action. If what is left says to do something
+that should not be done now, the condition is in the wrong place.
+
+| BAD | What it reads as | GOOD |
+| -- | -- | -- |
+| "**Two branches to merge, in this order, once Lean passes:**" | merge two branches | "**Not yet: Lean has to pass first.** Then there are two branches to merge, in this order:" |
+| "**Required:** relaunch the sandbox, but not until I say the checks are done" | relaunch | "**Not yet: two checks are running, and a restart kills them.** When I say they are done, relaunch the sandbox." |
+| "Restart this sandbox when you're ready to interrupt me." | restart | "**While the check runs, don't restart.** After it, a restart makes the new folder visible." |
+| "Please merge that one first, once its check passes." | merge that one | "**Its check has to pass first.** Then merge that one before the other." |
+| "You can merge the spimulator one while I work. Merge it without switching branches, because my changes there aren't committed." | merge it, by switching branches | "Without switching branches in that checkout (my changes there aren't committed), you can merge the spimulator one, with this command: …" |
+
+Forms for reporting a branch, or anything else to act on:
+
+| State | Form |
+| -- | -- |
+| ready | "**Ready to merge now:** …", and the commands |
+| not ready | "**Do not merge yet.** Waiting for …, and I will tell you when." No commands |
+| ready under a condition | "**After X,** do Y" |
+| some ready, some not | "Do now" first, then "Not yet" |
+
+**No commands for what is not ready,** not even with a warning: a command that can be
+copied reads as permission. When there is a command to run only under a condition, the
+condition is on the line above it.
+
+**Incidents.** 2026-12-24: the spimulator line in the table; the maintainer tried to
+switch branches in a checkout that held uncommitted work, and only git's own refusal
+protected it. 2027-01-02: the first line in the table, written while the rule existed.
+It was then the last sentence of "Caveats belong with the step they affect" and named
+only a sentence, an opening "yes" and a table's "ready" cell, so a status report with a
+bold lead-in was not seen as a case of it.
+
 ## Caveats belong with the step they affect
 
 When you give me steps or instructions and one of them carries a caveat, warning, or
@@ -239,23 +282,6 @@ let me do it, and then hand me a warning about an earlier step paragraphs (or 15
 later — by then it's too late to be useful, and it's frustrating. Same for summaries and
 recommendations: fold "but watch out for X" into the relevant line, don't append a
 trailing list of caveats I have to retroactively apply.
-
-**A go-ahead and its condition are one sentence, with the condition first** (William
-Emerison Six <billsix@gmail.com>, 2026-12-24). A sentence that says "yes, you can", and
-ends, is a complete permission: I act on it, and a restriction in the next sentence
-comes too late.
-
-- BAD: "You can merge the spimulator one while I work. Merge it without switching
-  branches, because my changes there aren't committed."
-- GOOD: "Without switching branches in that checkout (my changes there aren't
-  committed), you can merge the spimulator one, with this command: …"
-
-The same holds for the short forms: a "yes" that opens an answer, and a "ready" cell in
-a table, carry the condition themselves ("ready, but only with the command below"). If
-the condition is too long for one sentence, do not say yes first: say what has to happen
-before, then what I can do. (Incident: exactly the BAD example, 2026-12-24; I tried to
-switch branches in a checkout that held uncommitted work, and only git's own refusal
-protected it.)
 
 ## A project's README is commands-forward; prose belongs in reference docs
 
@@ -302,7 +328,8 @@ re-read each item and infer whether they must act, which is the opposite of what
 status update is for. Offer to do the optional items yourself in a yes/no-answerable
 way, so the reader can clear them in one word. This is the follow-up-list counterpart of
 "Caveats belong with the step they affect": attach the actionable status to the item,
-never to a trailing catch-all label.
+never to a trailing catch-all label. When the item has a condition, the condition is
+part of the label, before the action: "**Required, after you merge:** relaunch".
 
 **Incident (William Emerison Six <billsix@gmail.com>, 2026-10-12).** A status update
 ended with a "Two bits of housekeeping on your side" section listing two items. The

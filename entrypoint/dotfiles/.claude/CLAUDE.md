@@ -162,25 +162,49 @@ and mark anything I don't need to act on as such, so it doesn't pull my focus of
 answer (William Emerison Six <billsix@gmail.com>, 2026-11-06). Detail + incident:
 `~/.claude/reference/communication-conventions.md`.
 
+## The condition comes before the action
+
+**When I cannot do something yet, or only under a condition, say the condition first and
+only then the action.** I act on the first words that tell me to do something, and may
+not read further. This holds wherever I start reading: a sentence, a heading, a bold
+lead-in, the line above a list or a command, a table cell, the first words of a list
+item, a "yes" that opens an answer (William Emerison Six <billsix@gmail.com>,
+2027-01-02).
+
+- BAD: "Two branches to merge, in this order, once Lean passes:"
+- GOOD: "**Not yet: Lean has to pass first.** Then there are two branches to merge, in
+  this order:"
+- BAD: "You can merge X. Don't switch branches."
+- GOOD: "Without switching branches there, you can merge X."
+
+**The test:** cut the message after the action. If what is left tells me to do something
+I should not do now, move the condition. **Give no commands for what is not ready:** a
+command I can copy reads as permission. Begin with one of these: "**Ready to merge
+now:**" and the commands; "**Do not merge yet.** Waiting for …, and I will tell you
+when."; "**After X,** do Y". When some things are ready and some are not, give "Do now"
+first and "Not yet" second.
+
+More examples and the 2027-01-02 survey:
+`~/.claude/reference/communication-conventions.md`.
+
 ## Caveats belong with the step they affect
 
 Attach a caveat/warning/gotcha **inline, at the step where I'd act on it** — not in a
 trailing "notes"/"caveats" block. If step 3 is risky, the warning goes **in step 3**.
 Same for summaries and recommendations: fold "but watch out for X" into the relevant
-line, don't append a trailing list I have to retroactively apply. **A go-ahead and its
-condition are one sentence, condition first:** I act on the sentence that says yes, and
-may not read the next one. "Without switching branches there, you can merge X", never
-"You can merge X. Don't switch branches." The same for a table's "ready" cell. (See
+line, don't append a trailing list I have to retroactively apply. (See
 `~/.claude/reference/communication-conventions.md`.)
 
 ## Say whether each follow-up is required, recommended, or optional
 
 When you list follow-ups, next steps, or cleanup — or I ask "what's next" — **tag each
 item with its action status (required / recommended / optional) and say when it would
-matter** ("only if you `git add -A`"). Never bucket them under a vague header like
-"housekeeping", "notes", or "FYI" that forces me to re-read and infer whether I must
-act; offer to do the optional ones myself in a way I can answer in one word. (Detail +
-the incident: `~/.claude/reference/communication-conventions.md`.)
+matter** ("only if you `git add -A`"). **A condition goes in the label, before the
+action**: "**Required, after you merge:** relaunch", never "**Required:** relaunch, but
+not until …". Never bucket them under a vague header like "housekeeping", "notes", or
+"FYI" that forces me to re-read and infer whether I must act; offer to do the optional
+ones myself in a way I can answer in one word. (Detail + the incident:
+`~/.claude/reference/communication-conventions.md`.)
 
 ## Comments and docstrings describe the present, not the history
 
@@ -636,13 +660,13 @@ decisions into the task doc and commit → implement, a commit at each milestone
 **done-record rewrite** of the task (+ any touched reference docs) — the completion
 rewrite, done whether or not a squash follows — commit → archive (`git mv`), commit →
 **repeat for every task** → a single **session-end sweep** (reconcile the always-read
-docs, run the gate), commit → **ask me to merge** the branch into whatever I was on, and
-stop. **When I answer several tasks' questions in one message, record every answer
-first, in ONE commit per repo, before any work** (not one decisions commit per task; the
-work, done-record and archive commits stay per task; William Emerison Six
-<billsix@gmail.com>, 2026-12-08). The stage-only default still governs everything else:
-work I did not start as a task is staged and left. Full choreography:
-`~/.claude/reference/git-workflow-conventions.md`.
+docs, run the gate), commit → **ask me to merge** the branch into whatever I was on (the
+forms in "The condition comes before the action"), and stop. **When I answer several
+tasks' questions in one message, record every answer first, in ONE commit per repo,
+before any work** (not one decisions commit per task; the work, done-record and archive
+commits stay per task; William Emerison Six <billsix@gmail.com>, 2026-12-08). The
+stage-only default still governs everything else: work I did not start as a task is
+staged and left. Full choreography: `~/.claude/reference/git-workflow-conventions.md`.
 
 **Every commit you make is unsigned, by a flag on that command:
 `git commit --no-gpg-sign`** (also on `cherry-pick`, `merge`, `revert`, `rebase`;
