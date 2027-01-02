@@ -27,6 +27,10 @@ files) and github.com/billsix/Craft `src/gui.h` (C calling Dear ImGui, native on
   (`vendoring-third-party-source-deps.md`). Fedora packages neither it nor `cimgui`.
   Vendor only what is compiled: `imgui.cpp`, `imgui_draw.cpp`, `imgui_tables.cpp`,
   `imgui_widgets.cpp`, the two backends, the headers and `LICENSE.txt`. Never format it.
+- **Several desktop windows** are possible on the desktop with Dear ImGui's own C++
+  backends, and not under Wayland; a page in a browser has its one canvas. How, and how
+  immediate mode compares with wxWidgets, GTK or Qt:
+  `immediate-mode-and-retained-mode-guis.md`.
 - **Emscripten is the emsdk at a pinned version** (3.1.74 in both projects), cloned to
   `/opt/emsdk` in the image, about 1.5 GB. Fedora has no `emscripten` package. Put it
   behind a flag (`USE_WASM`) or in an image of its own, so the other gates do not pay

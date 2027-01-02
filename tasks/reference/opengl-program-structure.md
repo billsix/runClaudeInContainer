@@ -134,6 +134,10 @@ def use_program(program: int) -> typing.Generator[None]:
   one vertex array of its own at startup and keeps it bound whenever no mesh's is;
   `bound_vertex_array` goes back to that one. Never write `glBindVertexArray(0)` in a
   core-profile program.
+- **With several windows, one context does the drawing.** A vertex array and a
+  framebuffer object belong to the context they were made in, even between contexts that
+  share textures and buffers. Draw each view into a texture in the first window's
+  context, and make that context current again after another window has been drawn.
 - **A binding goes back to its default, not to what it was before.** Finding out what
   was bound takes a `glGet*` round trip to the driver, and "always the default" is a
   state every routine can count on at its start.
