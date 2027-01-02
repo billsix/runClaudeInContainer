@@ -46,6 +46,37 @@ Two things to do to the text before comparing:
   format pinned (`-DEPIX_FMT_EEPIC`) so both sides emit the same dialect and the
   comparison tests the port, not the format choice.
 
+## A notebook's displayed output
+
+When a notebook's code is rewritten and its page must not change, the old notebook is
+the reference program. `record_notebook_outputs.py` (next to this doc; a shared tool,
+copied into a project's `tools/`, since it runs in the project's container) does the
+comparison:
+
+```
+python3 tools/record_notebook_outputs.py check notebooks/NAME.py --against COMMIT
+```
+
+It lists the outputs that differ and exits 1, or exits 0 when a reader would see the
+same page. The library's tests cannot say that, and `git diff` shows only the code,
+which was supposed to change. What it does, and why:
+
+- **A figure is compared by what was drawn, not by its PNG file.** Two runs of one ePiX
+  figure give different PNG bytes, so its drawing commands are compared; a matplotlib
+  figure is compared by its pixels.
+- **The rewritten notebook runs twice.** One that differs from itself (a random number,
+  a time) is reported as that, because a comparison with it would mean nothing.
+- **Both versions run with the library of the working tree.** When the old notebook
+  cannot run with it, use `record` before the change and after it, and `diff`.
+- **It is not a gate.** It is for the length of a rewrite: after an intended change of
+  output, a stored record would only be wrong.
+
+It compares what is displayed. It does not say that the output is right, or that the
+prose cells still match it. Its test is `tools/check_record_notebook_outputs.sh` in
+github.com/billsix/runClaudeInContainer. First used on geometricalgebra's two
+"everything" notebooks (2027-01-02), where about 190 calls were moved into named
+functions.
+
 ## One process per case when the library keeps global state
 
 Many C/C++ libraries accumulate **hidden global state with no public reset** (ePiX: the
