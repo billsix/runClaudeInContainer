@@ -1,6 +1,7 @@
 # Pass the X server's key into every container that opens a window
 
-**Status:** proposed — needs go-ahead
+**Status:** approved as a follow-up, not to be started until the maintainer says so
+(William Emerison Six <billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 4
 
@@ -41,8 +42,13 @@ means every project below passes the key, and `make -n shell` shows it.
 One commit in each project, on a branch. Check each with `make -n shell`, once with a
 key file and once without. No image is rebuilt, since these are run flags.
 
+## Decisions
+
+- **All the projects listed under "Do not" get it, later.** Asked whether to add the key
+  to the other projects, the maintainer said: as a follow-up task, "not to be done now"
+  (William Emerison Six <billsix@gmail.com>, 2027-01-02).
+
 ## Open questions
 
-1. Shall it go ahead in all the projects listed under "Do not"? Recommended: yes.
-2. Should the sandboxes pass it too? Recommended: yes for runClaudeInContainer, which
+1. Should the sandboxes pass it too? Recommended: yes for runClaudeInContainer, which
    already mounts the X socket.
