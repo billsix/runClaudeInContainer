@@ -17,8 +17,10 @@ Add a rule to `tasks/reference/coding-standards/python-coding-standard.md`: **do
 pass an argument by keyword when the keyword only repeats the variable's name.** Write
 `checks.doubling_the_counts(double, p, a, b)`, not
 `checks.doubling_the_counts(double=double, p=p, a=a, b=b)`. Do not force callers into it
-either: no bare `*` in a definition without a reason. Done means the rule is in both
-sandboxes' copies, byte-identical, and nothing else in the standard contradicts it.
+either: no bare `*` in a definition without a reason. **Keywords that say something
+stay, and are wanted:** `project(onto=a)`, `reject(away_from=a)`. Done means the rule is
+in both sandboxes' copies, byte-identical, and nothing else in the standard contradicts
+it.
 
 ## Context
 
@@ -98,6 +100,10 @@ Google's Python style guide does not address it.
 > is for a value that does not say it: a literal (`scale=0.7`), an expression, or a
 > variable with another name (`onto=plane`).
 >
+> - **A keyword that says the argument's role stays**, whatever the variable is called:
+>   `project(onto=a)`, `reject(away_from=a)`, and also `project(onto=onto)`. It reads as
+>   part of the sentence, and it tells two vectors apart. A definition may force such a
+>   keyword with a bare `*`.
 > - **Python may need it.** After a keyword every argument is a keyword, and so is one
 >   that follows a parameter left at its default: `f(a, scale=0.7, b=b)`. Do not reorder
 >   a signature only to avoid that.
@@ -124,6 +130,10 @@ Limits that the questions below decide: constructors of records, and ePiX figure
 
 - William Emerison Six <billsix@gmail.com>, 2027-01-02: **the rule covers the
   definitions we write**, and `doubling_the_counts` does not need its bare `*`.
+- William Emerison Six <billsix@gmail.com>, 2027-01-02: **this is not a rule against
+  keyword arguments.** "Keyword arguments are great, especially stuff like project onto,
+  and reject away from, I love them." The rule removes only a keyword that repeats the
+  variable's name and says nothing more.
 
 ## Open questions
 

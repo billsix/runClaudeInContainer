@@ -65,10 +65,11 @@ Count again before starting.
 
 1. **A tool**, `shared-tools/drop_repeated_keywords.py`, run in place. It finds the
    definition of each call, and rewrites only the leading `name=name` arguments that
-   land on the same parameter by position. It lists what it cannot resolve (a name
-   defined twice, a library call, `*args`) and never guesses. A second run changes
-   nothing. **Check:** a test with a swapped pair, a bare `*`, a skipped default, a
-   record and a decorated function.
+   land on the same parameter by position. It leaves a keyword that says the argument's
+   role (`onto`, `away_from`; a list, extended while reading each project). It lists
+   what it cannot resolve (a name defined twice, a library call, `*args`) and never
+   guesses. A second run changes nothing. **Check:** a test with a swapped pair, a bare
+   `*`, a skipped default, a record and a decorated function.
 2. **Definitions first**, read one at a time: remove a bare `*` that has no reason. In a
    package that others use this only widens what a call may be, so it breaks nobody; say
    so in the `CHANGELOG`.
