@@ -32,10 +32,11 @@ those steps in the merge request as unverified locally:
 
 Each run step uses the environment CI gives it, as far as that applies here:
 ``CI=true``, the step's ``working-directory``, ``bash -e``, and, unless
-``--cached`` is given, ``BUILDAH_LAYERS=false``.  The last makes every
-``podman build`` skip the layer cache, the way a fresh runner builds, so a
-package that changed upstream since the last local build shows up here and
-not first in CI.  ``docker`` does not read that variable.
+``--cached`` is given, ``NO_CACHE=1`` and ``BUILDAH_LAYERS=false``.  Either
+makes an image build skip the layer cache, the way a fresh runner builds, so
+a package that changed upstream since the last local build shows up here and
+not first in CI.  A project's Makefile reads the first and also fetches a
+newer base image; podman reads the second, for a Makefile without the switch.
 
 A build without the cache leaves the image it replaced in podman's store
 without a name.  After each step, unless ``--cached`` is given, the tool
@@ -715,6 +716,7 @@ def main() -> int:
 
     environment: dict[str, str] = {**os.environ, "CI": "true"}
     if not arguments.cached:
+        environment["NO_CACHE"] = "1"
         environment["BUILDAH_LAYERS"] = "false"
     log_dir: pathlib.Path = arguments.log_dir or pathlib.Path(
         tempfile.mkdtemp(prefix="ci-local-")

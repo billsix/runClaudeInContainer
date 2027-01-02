@@ -43,7 +43,9 @@ exits — no TTY — for ad-hoc/CI use.
   Nested in the sandbox the cache can miss and the whole build re-runs, and where the
   `Dockerfile` copies the working tree (`COPY . /<mount>`) each use re-bakes whatever
   the tree holds, including a tree broken on purpose for a proof (which happened in
-  github.com/billsix/epix-mirror, 2026-11-30). The worked example:
+  github.com/billsix/epix-mirror, 2026-11-30). **`shell` and every launcher script
+  follow the same rule** (William Emerison Six <billsix@gmail.com>, 2027-01-02): only
+  `make image` builds, and the rest run `latest`. The worked example:
 
   ```make
   # First line of a target that runs in the image and must not build it: say what to run

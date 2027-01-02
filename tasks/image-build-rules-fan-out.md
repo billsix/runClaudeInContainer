@@ -46,6 +46,12 @@ merged once.
 **Check, for each Makefile:** `make -n shell` prints no `build`;
 `make -n image NO_CACHE=1` prints `--no-cache`, and `make -n image` does not.
 
+## Decisions
+
+- **`make test`, `make docs` and the others keep building the image first** (William
+  Emerison Six <billsix@gmail.com>, 2027-01-02). GitHub starts every job with no image.
+  Only `shell` and launcher scripts change.
+
 ## Open questions
 
 1. Should billsEmacsConfigs be included? Recommended: no, until the maintainer's changes
