@@ -1,6 +1,8 @@
 # The Python standard: no keyword argument that only repeats the variable's name
 
-**Status:** proposed — needs the maintainer's go-ahead and the answers below
+**Status:** decided, not started — **do not start until the maintainer says so**; he is
+waiting for the work in geometricalgebra and impo to be finished (William Emerison Six
+<billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 3
 
@@ -113,9 +115,10 @@ Google's Python style guide does not address it.
 > - **Before removing one, read the signature.** The value must land on the same
 >   parameter, and swapping two vectors raises no error.
 
-Limits that the questions below decide: constructors of records, and ePiX figures.
+The rule also states the three limits under Decisions: constructors of records, ePiX
+figure files, and protected names.
 
-## Plan (after the answers)
+## Plan (after the maintainer's word)
 
 1. Put the rule in the standard after "Idioms", and the limit in the two places that
    speak of keywords now.
@@ -134,18 +137,18 @@ Limits that the questions below decide: constructors of records, and ePiX figure
   keyword arguments.** "Keyword arguments are great, especially stuff like project onto,
   and reject away from, I love them." The rule removes only a keyword that repeats the
   variable's name and says nothing more.
+- William Emerison Six <billsix@gmail.com>, 2027-01-02, took the recommendation in each
+  of the three questions:
+  1. **Constructors of records keep their field names**:
+     `TgaImage(width=width, height=height, channels=channels)`. A record often has many
+     fields of one type, and a field added in the middle would silently shift the rest.
+  2. **ePiX figure files are a named exception**: geometricalgebra's
+     `tools/check_epix_keywords.py` keeps demanding a keyword for every argument. A call
+     **to** a figure in a notebook cell follows the new rule.
+  3. **Protected names keep the keyword in teaching code**: `translate(b=b)` shows the
+     link to `f(x) = m*x + b`.
+- He also approved adding the rule to the standard, **but not yet**: see the status.
 
 ## Open questions
 
-1. Constructors of records (dataclasses), as in
-   `TgaImage(width=width, height=height, channels=channels)`: keep the field names?
-   Recommended: yes. A record often has many fields of one type, the shared standard
-   already builds records by field name in Haskell, and a field added in the middle
-   would silently shift the rest.
-2. geometricalgebra's gate `tools/check_epix_keywords.py` demands a keyword for
-   **every** argument in an ePiX figure (since 2026-10-07), so
-   `epix.line(tail=tail, head=head)` is required there. Keep that as a named exception?
-   Recommended: yes, because a figure file reads as a description of a scene; the calls
-   **to** a figure in a notebook cell follow the new rule.
-3. Protected names such as `translate(b=b)`: keep the keyword in teaching code, as the
-   standard says now? Recommended: yes, it shows the link to `f(x) = m*x + b`.
+None. It waits for his word.

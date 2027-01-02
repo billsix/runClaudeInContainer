@@ -75,7 +75,7 @@ Count again before starting.
    so in the `CHANGELOG`.
 3. **geometricalgebra**, the largest. Compare its notebooks before and after with
    `shared-tools/record_notebook_outputs.py`: no output may differ.
-   `tools/check_epix_keywords.py` stays or changes as the rule's task decided.
+   `tools/check_epix_keywords.py` stays as it is.
 4. **The other projects**, one branch each, in the table's order. Each runs its own
    format gate and tests.
 5. Report the exceptions, and ask for the merges.
