@@ -1,6 +1,6 @@
 # Say the condition before the action, everywhere in a message
 
-**Status:** proposed, needs go-ahead (Open questions)
+**Status:** in progress, go-ahead William Emerison Six <billsix@gmail.com>, 2027-01-02
 
 **Priority:** 2
 
@@ -112,9 +112,7 @@ correction, and these forms:
 `[HOST]` Crush's `CLAUDE.md` is built into its image, so it takes effect there after
 `make -C client image`.
 
-## Open questions
+## Decisions (William Emerison Six <billsix@gmail.com>, 2027-01-02)
 
-1. Should the rule be a section of its own in both `CLAUDE.md` files, about 15 lines in
-   every session? Recommended: yes. Inside another section, it was not applied.
-2. Should a message about something not ready leave out its commands altogether?
-   Recommended: yes. A command that can be copied reads as permission.
+1. The rule is a section of its own in both `CLAUDE.md` files.
+2. A message about something that is not ready has no commands for it.
