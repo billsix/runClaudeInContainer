@@ -1,6 +1,6 @@
 # An option to build an image without the cache
 
-**Status:** decided, not started; needs the word to start
+**Status:** in progress; approved (William Emerison Six <billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 4
 

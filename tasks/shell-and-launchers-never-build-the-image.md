@@ -1,6 +1,6 @@
 # `make shell` and the launchers never build the image
 
-**Status:** decided, not started; needs the word to start
+**Status:** in progress; approved (William Emerison Six <billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 3
 
@@ -75,5 +75,5 @@ sandboxes, the Makefile contract says so, and the other projects have their own 
    instead,** and stops with a message that says to run `make image`.
 
 Taken from 2 by the agent: in the two sandboxes this covers every target but `image` and
-`all`. What `test` and `docs` do in the other projects is a question in
-`tasks/image-build-rules-fan-out.md`, because their CI starts with no image.
+`all`. In the other projects `test`, `docs` and the rest keep building, because their CI
+starts with no image.
