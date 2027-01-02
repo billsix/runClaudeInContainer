@@ -37,6 +37,12 @@ Each run step uses the environment CI gives it, as far as that applies here:
 package that changed upstream since the last local build shows up here and
 not first in CI.  ``docker`` does not read that variable.
 
+A build without the cache leaves the image it replaced in podman's store
+without a name.  After each step, unless ``--cached`` is given, the tool
+removes the images this run built that have since lost their name.  It never
+removes an image that was in the store before the run, nor one that a
+container still uses.
+
 Within a job, the steps run in order and the first failure ends the job, as
 on a runner.  Every job runs even when an earlier one failed.  The exit
 status is 1 if any job failed, 2 for a usage or CI-file error, else 0.
@@ -45,9 +51,11 @@ status is 1 if any job failed, 2 for a usage or CI-file error, else 0.
 import argparse
 import dataclasses
 import enum
+import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -82,6 +90,10 @@ OS_CONDITION: re.Pattern[str] = re.compile(
 )
 
 FAILURE_TAIL_LINES: int = 30
+
+# How long to wait for podman's answer about its images.  Another build that is
+# saving an image holds the store's lock for as long as the save takes.
+PODMAN_TIMEOUT_SECONDS: int = 1800
 
 
 class Outcome(enum.Enum):
@@ -506,8 +518,82 @@ def skip_reason(job: Job, skips: Mapping[str, str]) -> str | None:
     return skips.get(job.label, skips.get(job.source))
 
 
+def images_in_store() -> dict[str, bool] | None:
+    """Every image in podman's store, and whether it has a name.
+
+    Returns:
+        dict[str, bool] | None: image id to "has a name", or None when podman
+        is not installed or does not answer.
+    """
+    if shutil.which("podman") is None:
+        return None
+    try:
+        listing: str = subprocess.run(
+            ["podman", "images", "--no-trunc", "--format", "json"],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=PODMAN_TIMEOUT_SECONDS,
+        ).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return {
+        image["Id"]: bool(image.get("Names")) for image in json.loads(listing or "[]")
+    }
+
+
+class ReplacedImages:
+    """Removes the images this run built once a later build takes their name.
+
+    Attributes:
+        before: the images in the store when the run began, which are never
+            removed; None when podman cannot be asked, and then nothing is.
+        built: the images this run built and that had a name after some step.
+    """
+
+    def __init__(self) -> None:
+        """Note what is in the store now."""
+        images: dict[str, bool] | None = images_in_store()
+        self.before: frozenset[str] | None = (
+            None if images is None else frozenset(images)
+        )
+        self.built: set[str] = set()
+
+    def remove(self) -> None:
+        """Remove what the last step replaced, and note what it built.
+
+        A removal that podman refuses is reported and does not fail the run.
+        """
+        if self.before is None:
+            return
+        images: dict[str, bool] = images_in_store() or {}
+        image: str
+        for image in sorted(self.built):
+            if images.get(image, True):
+                continue
+            removal: subprocess.CompletedProcess[str] = subprocess.run(
+                ["podman", "rmi", image], capture_output=True, text=True, check=False
+            )
+            print(
+                f"    removed the replaced image {image[:12]}"
+                if removal.returncode == 0
+                else f"    kept the replaced image {image[:12]}: {removal.stderr.strip()}",
+                flush=True,
+            )
+            self.built.discard(image)
+        self.built |= {
+            image
+            for image, has_name in images.items()
+            if has_name and image not in self.before
+        }
+
+
 def run_job(
-    job: Job, root: pathlib.Path, environment: Mapping[str, str], log_dir: pathlib.Path
+    job: Job,
+    root: pathlib.Path,
+    environment: Mapping[str, str],
+    log_dir: pathlib.Path,
+    replaced_images: ReplacedImages | None,
 ) -> Outcome:
     """Run a job's steps in order until one fails.
 
@@ -519,6 +605,8 @@ def run_job(
         root: the repository root.
         environment: the environment for every step.
         log_dir: where the step logs go.
+        replaced_images: what removes the images each step replaces, or None to
+            leave them.
 
     Returns:
         Outcome: PASS, FAIL, or NOT_RUN when none of its steps runs here.
@@ -548,6 +636,8 @@ def run_job(
             ).returncode
         minutes: float = (time.monotonic() - started) / 60
         ran += 1
+        if replaced_images is not None:
+            replaced_images.remove()
         if status != 0:
             print(f"    FAIL (exit {status}, {minutes:.1f} min); last lines of {log}:")
             tail: list[str] = log.read_text(errors="replace").splitlines()[
@@ -631,6 +721,9 @@ def main() -> int:
     )
     log_dir.mkdir(parents=True, exist_ok=True)
 
+    replaced_images: ReplacedImages | None = (
+        None if arguments.cached or arguments.list else ReplacedImages()
+    )
     results: list[tuple[Job, Outcome, str]] = []
     job: Job
     for job in jobs:
@@ -663,7 +756,7 @@ def main() -> int:
                 print(f"    {first_line}{more}: {verdict}", flush=True)
             continue
         else:
-            outcome = run_job(job, root, environment, log_dir)
+            outcome = run_job(job, root, environment, log_dir, replaced_images)
             reason = ""
         results.append((job, outcome, reason or ""))
 

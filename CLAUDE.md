@@ -87,7 +87,9 @@ This repo's own programs are in `tools/`.
   lists them and says which differ.
 - `make format` runs the same program without options; it fails on a program in
   `tasks/reference/` and on a shared tool without its banner.
-- `record_notebook_outputs.py` has a test: `tools/check_record_notebook_outputs.sh`.
+- Two have a test: `record_notebook_outputs.py`
+  (`tools/check_record_notebook_outputs.sh`) and `ci_local.py`'s removal of images
+  (`tools/check_ci_local_images.sh`).
 
 Which other rules of the standards a program could check, ranked:
 `tasks/reference/coding-standard-checks/README.md`.
@@ -198,9 +200,9 @@ overlay diff (an image built before the switch). Detail:
   `NESTED_PODMAN_STORE_BASE` (default `~/.cache`; point it at another disk to spare an
   SSD) and removed on exit by an `EXIT INT TERM HUP` trap (`podman unshare rm -rf`).
 - `tmpfs`: a RAM store sized by `NESTED_PODMAN_TMPFS_SIZE` (default `8g`), e.g.
-  `make shell NESTED_PODMAN=1 NESTED_PODMAN_STORE=tmpfs NESTED_PODMAN_TMPFS_SIZE=16g`.
-  Bounded by RAM; a full-toolchain image needs well over 8g. `exampleRunClaude.sh`
-  carries this as a commented-out alternative to the disk-store line.
+  `make shell NESTED_PODMAN=1 NESTED_PODMAN_STORE=tmpfs NESTED_PODMAN_TMPFS_SIZE=40g`.
+  Bounded by RAM; a full-toolchain image needs well over 8g. This is the active line of
+  `exampleRunClaude.sh`, with the disk-store line commented out under it.
 
 Either way the host image store is mounted read-only at `/var/lib/shared-images`
 (`additionalimagestores`), so nested builds reuse host-built images. **The store config
