@@ -1,6 +1,6 @@
 # An option to build an image without the cache
 
-**Status:** proposed, needs go-ahead
+**Status:** decided, not started; needs the word to start
 
 **Priority:** 4
 
@@ -8,16 +8,16 @@
 
 **Created:** 2027-01-02 (William Emerison Six <billsix@gmail.com>)
 
-**Depends on:** `tasks/shell-and-launchers-never-build-the-image.md`. Done first, this
-would make every runCrush launch, and every `make format` in both sandboxes, build the
-whole image.
+**Related:** `tasks/shell-and-launchers-never-build-the-image.md`. Either can be done
+first.
 
 ## BLUF
 
 Every project's Makefile gets one switch, `NO_CACHE=1`, that builds its image from the
-start and not from saved layers. It is on by default in runClaude and runCrush and off
-everywhere else. Done means both sandboxes have it, the Makefile contract describes it,
-and the other projects have their own task (`tasks/image-build-rules-fan-out.md`).
+start and not from saved layers. **It is off unless it is given, in every project, the
+two sandboxes included.** Done means both sandboxes have it, `make ci-local` uses it,
+the Makefile contract describes it, and the other projects have their own task
+(`tasks/image-build-rules-fan-out.md`).
 
 ## Context (read 2027-01-02)
 
@@ -32,37 +32,42 @@ and the other projects have their own task (`tasks/image-build-rules-fan-out.md`
     `--pull`).
   - It does not empty the download caches that `RUN --mount=type=cache` keeps (dnf's,
     for one). Packages are still resolved again, and only the downloads are saved.
-- **The cost:** every `make image` in a sandbox takes as long as a first build.
+- **The cost:** a build with the switch takes as long as a first build.
 - The build lines are `image:` in runClaude's `Makefile` and runCrush's
   `client/Makefile`.
 
 ## The shape proposed
 
 ```make
-# 1 = build every step again, 0 = use saved layers.
+# make image NO_CACHE=1 builds every step again, on the newest base image.
 NO_CACHE ?= 0
-NO_CACHE_FLAG = $(if $(filter 1,$(NO_CACHE)),--no-cache)
+NO_CACHE_FLAGS = $(if $(filter 1,$(NO_CACHE)),--no-cache --pull=newer)
 
 image:
-	$(CONTAINER_CMD) build $(NO_CACHE_FLAG) -t $(CONTAINER_NAME) .
+	$(CONTAINER_CMD) build $(NO_CACHE_FLAGS) -t $(CONTAINER_NAME) .
 ```
 
-Both sandboxes have `NO_CACHE ?= 1`, so `make image NO_CACHE=0` is the quick build
-there.
+Docker has no `--pull=newer`, and spells it `--pull`. The sandboxes need podman; a
+project that also builds with docker picks the spelling by `CONTAINER_CMD`.
 
 ## Milestones
 
-1. Both sandboxes have the switch, on by default. Check: `make -n image` prints
-   `--no-cache`, and with `NO_CACHE=0` it does not.
+1. Both sandboxes have the switch. Check: `make -n image` prints no `--no-cache`, and
+   `make -n image NO_CACHE=1` prints it.
 2. `ci_local.py` uses the switch. Check: its own test, and a run that reports no cached
    step.
 3. The contract and the reference documents.
 4. The voice rewrite.
 
-## Open questions
+## Decisions
 
-1. Should `NO_CACHE=1` also fetch a newer base image? Recommended: yes, because "from
-   scratch" on an old base is only half of it.
-2. Should `ci_local.py` pass `NO_CACHE=1` to each `make` in place of
-   `BUILDAH_LAYERS=false`? Recommended: both, until every project has the switch. A
-   Makefile without it ignores the variable.
+1. **Off by default everywhere; only a variable on the command line turns it on**
+   (William Emerison Six <billsix@gmail.com>, 2027-01-02). This replaces the first
+   version of this task, which had it on by default in the two sandboxes.
+
+Settled by the agent, at the maintainer's request to work the details out:
+
+2. `NO_CACHE=1` also fetches a newer base image when there is one. Everything built
+   again on an old base would be only half of "from scratch".
+3. `ci_local.py` passes `NO_CACHE=1`, and keeps `BUILDAH_LAYERS=false` until every
+   project has the switch. A Makefile without it ignores the variable.

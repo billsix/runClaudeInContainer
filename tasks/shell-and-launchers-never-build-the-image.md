@@ -1,6 +1,6 @@
 # `make shell` and the launchers never build the image
 
-**Status:** proposed, needs go-ahead
+**Status:** decided, not started; needs the word to start
 
 **Priority:** 3
 
@@ -15,9 +15,8 @@
 sandboxes, the Makefile contract says so, and the other projects have their own task
 (`tasks/image-build-rules-fan-out.md`).
 
-**Do this before `tasks/no-cache-option-for-image-builds.md`.** That task makes the two
-sandboxes build without the cache. runCrush's launchers run `make image` on every
-launch, so each launch would then build the whole image, about 22 GB, from nothing.
+**Only `make image` builds the image.** Whatever used to build it first now looks for
+`latest`, and stops with a message when it is not there.
 
 ## Context (read 2027-01-02)
 
@@ -27,8 +26,8 @@ launch, so each launch would then build the whole image, about 22 GB, from nothi
 - **runCrush:** `client/Makefile`'s `shell` has no prerequisite either.
   `client/runCrush-common.sh` runs `make -C "$client_dir" image` as step 1 of 3, so both
   launchers build.
-- **Both:** `format: image` also builds. It is not `shell`, and it has the same problem
-  once the cache is off.
+- **Both:** `format: image` also builds, and so does runCrush's `vendor: image`. Neither
+  repository has CI, so nothing depends on that.
 - **The contract** is in `.ai-coding-conventions.personal.template.md`, in
   github.com/billsix/dotfiles, under "Makefile contract". It already forbids `image` as
   a prerequisite of `shell-exec` (2026-12-01). This extends the rule to `shell`.
@@ -36,13 +35,24 @@ launch, so each launch would then build the whole image, about 22 GB, from nothi
 
 ## What changes
 
-1. `shell` gets the line `$(REQUIRE_IMAGE)`, so that a missing image says "run 'make
-   image' first".
+1. `shell` gets the check that `shell-exec` has (`$(REQUIRE_IMAGE)`). It looks for
+   `<image>:latest` by name, and the message says what to type:
+
+   ```
+   No image 'runclaude:latest' on this machine. Build it first:
+       make image
+   ```
+
+   (with the real image's name, and `make -C client image` in runCrush).
+
 2. runCrush's launchers lose step 1. They test for the image before opening the tunnel.
    **Settings that change the image** (`PATCH_OUT_WEB_TOOLS`, `CRUSH_CONTEXT_DEBUG`,
    `CRUSH_VENDORED`) then work only with `make -C client image`, and no longer on the
    launcher's line. The launchers' comments and the README say otherwise today.
-3. `format` takes `$(REQUIRE_IMAGE)` in place of `image`.
+
+3. `format`, and runCrush's `vendor`, take the same check in place of `image`. `all`
+   still builds, because that is what it is for.
+
 4. The contract, and `tasks/reference/shell-exec-and-container-template.md`, give the
    rule.
 
@@ -56,13 +66,14 @@ launch, so each launch would then build the whole image, about 22 GB, from nothi
 3. The contract and the reference documents.
 4. The voice rewrite.
 
-## Open questions
+## Decisions
 
-1. When there is more than one image, which one should run? An image built here is
-   always tagged `latest`, and building again moves that tag to the new one. (a) Always
-   `latest`, or (b) the newest version tag, such as `v1.2.0`, when there is one, and
-   `latest` otherwise? Recommended: (a), because no project gives its image version tags
-   yet. `tasks/prebuilt-project-images-from-a-registry.md` would bring them, and can
-   decide then.
-2. Should the other targets that build first (`test`, `docs` and so on) keep doing so?
-   Recommended: yes. They were not part of the request, and CI relies on them.
+(William Emerison Six <billsix@gmail.com>, 2027-01-02)
+
+1. **Always run `latest`,** the last image built. Version tags are not looked at.
+2. **Where a target or launcher would have run `make image`, it checks for `latest`
+   instead,** and stops with a message that says to run `make image`.
+
+Taken from 2 by the agent: in the two sandboxes this covers every target but `image` and
+`all`. What `test` and `docs` do in the other projects is a question in
+`tasks/image-build-rules-fan-out.md`, because their CI starts with no image.

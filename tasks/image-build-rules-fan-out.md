@@ -48,5 +48,9 @@ merged once.
 
 ## Open questions
 
-1. Should billsEmacsConfigs be included? Recommended: no, until the maintainer's changes
+1. In the other projects, `make test`, `make docs` and others also build the image
+   first. (a) Leave them, or (b) make them check for the image too, and have each CI job
+   run `make image` first. Recommended: (a). GitHub starts every job with no image, and
+   with saved layers a build that changes nothing is short.
+2. Should billsEmacsConfigs be included? Recommended: no, until the maintainer's changes
    there are finished.
