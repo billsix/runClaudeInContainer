@@ -51,9 +51,18 @@ Six <billsix@gmail.com>, 2027-01-02). This document is about the first row only.
 | **Graphics library** | Who keeps the scene? | the library, which redraws it: WPF, a scene graph | the program, which gives the drawing commands each frame: Direct2D |
 | **Old OpenGL** | Where are the vertices? | in a buffer or a display list | sent one by one, between `glBegin` and `glEnd` |
 
-Microsoft's page on
-[retained and immediate mode](https://learn.microsoft.com/en-us/windows/win32/learnwin32/retained-mode-versus-immediate-mode)
-is about the second row, and says nothing about widgets.
+**Where each is explained:**
+
+- **GUI libraries:** Dear ImGui's
+  [About the IMGUI paradigm](https://github.com/ocornut/imgui/wiki/About-the-IMGUI-paradigm),
+  and Wikipedia's
+  [Immediate mode GUI](https://en.wikipedia.org/wiki/Immediate_mode_GUI), which Dear
+  ImGui's authors have called incorrect.
+- **Graphics libraries:** Microsoft's
+  [Retained Mode Versus Immediate Mode](https://learn.microsoft.com/en-us/windows/win32/learnwin32/retained-mode-versus-immediate-mode),
+  which says nothing about widgets, and Wikipedia's
+  [Immediate mode (computer graphics)](<https://en.wikipedia.org/wiki/Immediate_mode_(computer_graphics)>)
+  and [Retained mode](https://en.wikipedia.org/wiki/Retained_mode).
 
 **One does not decide the other:**
 
