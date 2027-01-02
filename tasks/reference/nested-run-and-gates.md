@@ -171,8 +171,10 @@ go-ahead, per point 2 above.
     (`podman rmi <id> …`), never `podman image prune -a` or `podman system prune`, which
     would also take images another session or the maintainer is using.
   - **A no-cache build leaves the previous image behind, untagged.** `make ci-local`
-    builds the project's image once per CI job, so each job after the first strands a
-    full-size image. Remove those between jobs or before the largest one.
+    builds the project's image once per CI job and removes, after each step, the image
+    of its own that the step replaced (a project whose copy of `tools/ci_local.py`
+    predates 2027-01-02 leaves them; remove those by hand). It keeps every image that
+    was there before the run, the one whose name it took included.
   - **Images this session did not build are the maintainer's to remove.** `ro=true`
     images are the host's store, mounted read-only. If the session's own images are not
     enough, report the shortfall and stop.

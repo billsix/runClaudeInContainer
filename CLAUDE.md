@@ -87,7 +87,9 @@ This repo's own programs are in `tools/`.
   lists them and says which differ.
 - `make format` runs the same program without options; it fails on a program in
   `tasks/reference/` and on a shared tool without its banner.
-- `record_notebook_outputs.py` has a test: `tools/check_record_notebook_outputs.sh`.
+- Two have a test: `record_notebook_outputs.py`
+  (`tools/check_record_notebook_outputs.sh`) and `ci_local.py`'s removal of images
+  (`tools/check_ci_local_images.sh`).
 
 Which other rules of the standards a program could check, ranked:
 `tasks/reference/coding-standard-checks/README.md`.

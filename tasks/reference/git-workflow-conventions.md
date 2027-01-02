@@ -454,6 +454,11 @@ request. The target is local only; no workflow calls it.
   start skips the layer cache, the way a runner builds (`docker` ignores the variable).
   `make ci-local CACHED=1` reuses the cache for a quick rerun; it is not the merge gate.
 
+- **Images it replaced.** After each step it removes the images the run itself built
+  that have since lost their name, so that a run does not fill the store. It never
+  removes an image that was there before the run, even one whose name the run took, nor
+  one a container uses; with `--cached` it removes none. Podman only.
+
 - **What it does not run, and says so.** A step that is not a `make` command (`apt-get`,
   `cmake`), uses a workflow expression (`${{ matrix.book }}`), has an `if:` that is
   false on Linux or that it cannot evaluate, or runs in another shell; a job on Windows
