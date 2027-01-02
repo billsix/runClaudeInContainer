@@ -7,8 +7,8 @@ adhoc script you are making is a good candidate for promotion [...] a refactorin
 for notebooks to ensure the cell content remains the same after a refactoring".
 
 `tasks/reference/record_notebook_outputs.py` shows that rewriting a notebook's code
-changed nothing a reader sees. `check NOTEBOOK --against COMMIT` ran the old and the new
-version and listed the outputs that differ. How and when to use it:
+changed nothing a reader sees. `check NOTEBOOK --against COMMIT` runs the old and the
+new version and lists the outputs that differ. How and when to use it:
 `tasks/reference/porting-with-an-output-oracle.md`, "A notebook's displayed output".
 
 ## Decisions
