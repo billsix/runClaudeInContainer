@@ -1,33 +1,15 @@
-# Say the condition before the action, everywhere in a message
+# The condition comes before the action
 
-**Status:** in progress, go-ahead William Emerison Six <billsix@gmail.com>, 2027-01-02
+**Status:** done 2027-01-02
 
-**Priority:** 2
+**Mirror:** the task of the same name in github.com/billsix/runCrushInContainer.
 
-**Difficulty:** 2
-
-**Created:** 2027-01-02 (William Emerison Six <billsix@gmail.com>)
-
-**Mirror:** the task of the same name in github.com/billsix/runCrushInContainer, which
-points here. The work is done in both.
-
-## BLUF
-
-The agent wrote "Two branches to merge, in this order, once Lean passes:". The
-maintainer read "two branches to merge, in this order" as something to do now; the
-condition came last. A rule against this exists and did not prevent it. Done means the
-rule stands by itself, covers the places where it failed, and has examples taken from
-real messages.
-
-## Context
-
-- The rule now, in the shared `CLAUDE.md` (`entrypoint/dotfiles/.claude/CLAUDE.md`,
-  "Caveats belong with the step they affect") and in
-  `tasks/reference/communication-conventions.md` (same heading): "A go-ahead and its
-  condition are one sentence, condition first". Added 2026-12-24 (`68b1ab7`), after an
-  incident of the same kind.
-- runCrush has the rule in `client/entrypoint/dotfiles/.config/crush/CLAUDE.md`, and no
-  copy of `communication-conventions.md`.
+The agent wrote "Two branches to merge, in this order, once Lean passes:", and the
+maintainer read it as something to do now. A rule against this existed and did not
+prevent it. It is now a section of its own in both `CLAUDE.md` files, with examples, a
+test and the forms to use. The full table of examples is in
+`tasks/reference/communication-conventions.md` ("The condition comes before the
+action").
 
 ## Why the rule did not work (survey, 2027-01-02)
 
@@ -65,54 +47,19 @@ The documents themselves are nearly clean: of 26 instructions that a search foun
 late "once", "after", "until" or "only if", one matters, "Move the file — only once the
 work commit exists" (the `archive-task` command, in both repositories).
 
-## Proposed text
-
-For both `CLAUDE.md` files, a section of its own, before "Caveats belong with the step
-they affect", from which the old sentences go:
-
-> ## The condition comes before the action
->
-> **When I cannot do something yet, or only under a condition, say the condition first,
-> and only then the action.** I act on the first words that tell me to do something, and
-> may not read further. This covers every place a message can start: a sentence, a
-> heading, a bold lead-in, the line above a list or a command, a table cell, the first
-> words of a list item.
->
-> - BAD: "Two branches to merge, in this order, once Lean passes:"
-> - GOOD: "**Not yet: Lean has to pass first.** Then there are two branches to merge, in
->   this order:"
->
-> The test: cut the message after the action. If what is left tells me to do something
-> that I should not do now, the condition is in the wrong place. **Give no command to
-> copy for something that is not ready.**
-
-For `communication-conventions.md`, the same with the table above, each line with its
-correction, and these forms:
-
-| State | Form |
-| -- | -- |
-| ready | "**Ready to merge now:** …", and the commands |
-| not ready | "**Do not merge yet.** Waiting for: … . I will tell you when." No commands |
-| ready under a condition | "**After X,** do Y" |
-| some ready, some not | two lists, "Do now" first and "Not yet" second |
-
-## Plan
-
-1. Both `CLAUDE.md` files: the section, and the old sentences removed.
-2. `communication-conventions.md`: its own section with the examples and the forms. The
-   two incidents, 2026-12-24 and 2027-01-02, go with it.
-3. "Say whether each follow-up is required …", in all three files: when an item has a
-   condition, it goes in the label, before the action ("**Required, after you
-   merge:**").
-4. The merge-request steps in `git-workflow-conventions.md` and both `CLAUDE.md` files
-   point at the forms; the `archive-task` command, in both, puts its condition first.
-5. Check: `make format`'s checks pass; both `CLAUDE.md` files have the same rule text;
-   the search of this task finds no instruction to the maintainer with a late condition.
-
-`[HOST]` Crush's `CLAUDE.md` is built into its image, so it takes effect there after
-`make -C client image`.
-
 ## Decisions (William Emerison Six <billsix@gmail.com>, 2027-01-02)
 
-1. The rule is a section of its own in both `CLAUDE.md` files.
-2. A message about something that is not ready has no commands for it.
+- **The rule is a section of its own** in both `CLAUDE.md` files, although it costs
+  about 20 lines in every session: inside another section it was not applied.
+- **A message about something that is not ready has no commands for it.** A command that
+  can be copied reads as permission.
+
+## What changed
+
+- Both `CLAUDE.md` files: the section, with the same text. The old sentences are gone
+  from "Caveats belong with the step they affect". A follow-up's condition goes in its
+  label.
+- `communication-conventions.md` and `git-workflow-conventions.md`: the examples, the
+  forms, and how a merge request starts.
+- The `archive-task` command, in both: its step 10 states its condition first.
+- Commits: `f900a602` here, `db2b13d0` in runCrush.
