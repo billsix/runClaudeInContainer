@@ -1,30 +1,14 @@
-# Choose the nested image store to suit the machine's memory
+# The nested image store's limit suits the machine's memory
 
-**Status:** in progress, go-ahead William Emerison Six <billsix@gmail.com>, 2027-01-02
+**Status:** done 2027-01-02, but for a launch on a 32 GB machine (below)
 
-**Priority:** 3
+**Mirror:** the task of the same name in github.com/billsix/runCrushInContainer.
 
-**Difficulty:** 3
-
-**Created:** 2027-01-02 (William Emerison Six <billsix@gmail.com>)
-
-**Mirror:** the task of the same name in github.com/billsix/runCrushInContainer, which
-points here. The work is done in both.
-
-## BLUF
-
-The example launches keep the nested podman's images in RAM, 40 GB at most. That suits
-the maintainer's 64 GB machine. He also has machines with 32 GB, where the store must
-not take 40 GB or push the host into swap. Done means the same launch line is right on
-both.
-
-## Context
-
-- Read first: `exampleRunClaude.sh`, the `NESTED_PODMAN_STORE` block of the `Makefile`,
-  and "Make room in the RAM store" in `tasks/reference/nested-run-and-gates.md`.
-- In runCrush: `client/Makefile`, the two launchers and `client/exampleRunCrush.sh`.
-- How the current default came about:
-  `tasks/archive/2027/01/02/example-launch-uses-the-ram-store.md`.
+The example launches kept the nested podman's images in RAM with a fixed limit of 40 GB,
+which suited the maintainer's 64 GB machine and not his machines with 32. The limit is
+now two thirds of the machine's memory, computed at launch: 40 GB and 20 GB. The disk
+version stays beside it, commented out. The rule is in
+`tasks/reference/nested-run-and-gates.md`.
 
 ## What a RAM store does to the host
 
@@ -53,7 +37,7 @@ Measured on 2027-01-02 in the sandbox, on the 64 GB machine (the kernel reports 
 How much is needed: one image of geometricalgebra is 4 GB lean and 15 GB in full, and
 saving an image needs more room than its final size.
 
-## Options
+## The options considered
 
 |  | 64 GB machine | 32 GB machine | Drawback |
 | -- | -- | -- | -- |
@@ -62,34 +46,32 @@ saving an image needs more room than its final size.
 | **C.** Decide by the memory free at launch | RAM, unless it is busy | usually disk | the same command behaves differently from day to day |
 | **D.** A setting saved on each machine | what its file says | what its file says | to be set up on each machine; a new one gets the wrong default until then |
 | **E.** One smaller limit everywhere, 16g | RAM, 16 GB | RAM, 16 GB | too small for the 64 GB machine's work |
-
-The first recommendation was B, with the line between RAM and disk at 48 GiB. The
-maintainer then proposed a sixth:
-
-|  | 64 GB machine | 32 GB machine | Drawback |
-| -- | -- | -- | -- |
 | **F.** Two thirds of the memory `free -g` reports | RAM, 40 GB | RAM, 20 GB | a very large image may not fit in 20 GB; a full store leaves about 11 GB for everything else |
+
+B was recommended first, with the line between RAM and disk at 48 GiB. The maintainer
+proposed F.
 
 ## Decisions (William Emerison Six <billsix@gmail.com>, 2027-01-02)
 
-1. **F is chosen, in place of B.** It is A with another fraction: no cutoff to choose,
-   the 64 GB machine keeps the 40 GB it had, and a smaller one still gets the speed of
-   RAM.
-2. **A 32 GB machine uses RAM by default,** with the disk version beside it, commented
-   out, for a session that builds a very large image.
+- **F was chosen.** It is A with another fraction: no cutoff to choose, the 64 GB
+  machine kept its 40 GB, and a smaller one still gets the speed of RAM.
+- **A 32 GB machine uses RAM by default,** and the disk line for a session that builds a
+  very large image.
 
-Settled in the discussion: the total is read from `/proc/meminfo`, where `free` gets it,
-because the label `free` prints can follow the system's language. It is rounded down to
-whole GiB first, as `free -g` does, so 61 gives 40. A size given by the user still wins.
+Made in the work:
+
+- **The total is read from `/proc/meminfo`,** where `free` gets it, because the label
+  `free` prints can follow the system's language. It is rounded down to whole GiB first,
+  as `free -g` does.
+- **A size given by the user wins.**
 
 ## Milestones
 
-1. The example launch, the launchers and the example of runCrush compute the limit.
-   Check: with a stand-in for `/proc/meminfo`, 61 GiB gives `size=40g` and 31 GiB
-   `size=20g`.
-2. The documents say so. Check: no current document calls 40g the setting.
+1. The example launch computes the limit; with a stand-in for `/proc/meminfo`, 61 GiB
+   gave `size=40g` and 31 GiB `size=20g`. Commit: `4ae2e440`.
+2. The documents.
 
 ## Left, for the maintainer
 
-- `[HOST]` one launch on a 32 GB machine: `df -h /var/lib/containers` shows `tmpfs`,
+- `[HOST]` One launch on a 32 GB machine: `df -h /var/lib/containers` shows `tmpfs`,
   20G.
