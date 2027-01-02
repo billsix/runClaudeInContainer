@@ -607,8 +607,10 @@ and session-sweep rules into one choreography (William Emerison Six <billsix@gma
    (CLAUDE.md, reference docs, README, `CHANGELOG` `[Unreleased]`) against everything
    the batch changed, run the project's format/type-check gate and fix what it reports;
    commit whatever the sweep changed.
-6. **Ask me to merge** the branch into whatever branch I was working on, and **stop**. I
-   do the merge and the push; you never do (per "Git: I commit, you don't").
+6. **Ask me to merge** the branch into whatever branch I was working on, and **stop**.
+   The request starts with "Ready to merge now", or with what it waits for
+   (`tasks/reference/communication-conventions.md`, "The condition comes before the
+   action"). I do the merge and the push; you never do (per "Git: I commit, you don't").
 
 **I may merge partway through.** In a long batch I often merge and push a branch as soon
 as its work commit is in, then delete the branch. So **check `git branch --show-current`
