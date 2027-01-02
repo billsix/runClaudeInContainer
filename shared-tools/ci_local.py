@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 # ---------------------------------------------------------------------------
-# SHARED, VENDORED TOOL -- keep every copy byte-identical.
-# Canonical: runClaudeInContainer tasks/reference/ci_local.py
-#   (github.com/billsix/runClaudeInContainer). Edit the canonical, then re-copy
-#   it over every vendored copy. Mirrored in runCrushInContainer tasks/reference/
-#   and its baked client copy.
-# Vendored into each project's tools/, where the project's `make ci-local`
-#   target runs it from the repo root (on the host or nested in the sandbox):
+# SHARED TOOL -- keep every copy byte-identical.
+# Canonical: ci_local.py in github.com/billsix/runClaudeInContainer, mirrored in
+#   github.com/billsix/runCrushInContainer. Edit it there, then copy it out.
+# Use: copied into projects' tools/, where the project's `make ci-local` runs it
+#   from the repository root (on the host or nested in the sandbox):
 #     python3 tools/ci_local.py [--list] [--cached] [--skip FILE[:JOB]=REASON]
-# Convention: git-workflow-conventions.md, "Run every CI job locally before
-#   asking to merge".
+# Convention: git-workflow-conventions.md, "Run every CI job locally before asking to
+#   merge".
 # ---------------------------------------------------------------------------
 """Run, locally, the commands a project's CI runs, and report each job.
 

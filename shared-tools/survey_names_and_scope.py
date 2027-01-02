@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # ---------------------------------------------------------------------------
 # SHARED TOOL -- keep every copy byte-identical.
-# Canonical: runClaudeInContainer tasks/reference/survey_names_and_scope.py
-#   (github.com/billsix/runClaudeInContainer). Mirrored in runCrushInContainer
-#   tasks/reference/. Run from inside a project:
-#     python3 ~/.claude/reference/survey_names_and_scope.py [--language rust] [--exclude REGEX]
-#   (Crush: ~/.config/crush/reference/survey_names_and_scope.py). Needs universal-ctags.
+# Canonical: survey_names_and_scope.py in github.com/billsix/runClaudeInContainer, mirrored in
+#   github.com/billsix/runCrushInContainer. Edit it there, then copy it out.
+# Use: run in place from inside a project:
+#     python3 ~/.claude/shared-tools/survey_names_and_scope.py [--language rust] [--exclude REGEX]
+#   (Crush: ~/.config/crush/shared-tools/). Needs universal-ctags.
 #   The rules it surveys for: each language standard's "Locals and helpers" section.
 # ---------------------------------------------------------------------------
 """List where the naming and scope rules may fire in Rust, C++, C, Haskell, bash and JavaScript.

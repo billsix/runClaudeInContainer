@@ -3,6 +3,7 @@
 .git
 tasks/
 tools/
+shared-tools/
 **/__pycache__/
 **/*.py[cod]
 .ruff_cache/

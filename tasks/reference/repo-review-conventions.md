@@ -237,8 +237,8 @@ and by whom (main thread or a reader).
   re-checks again when its work starts, dropping or shrinking what is already done and
   saying so.
 - **Status is derived, never written into the record.** `review_status.py` (a shared
-  tool beside this doc; run `/review-status [record]` from the repo root) reads the
-  record's sections and follow-ups and the `**Source:**` lines in `tasks/*.md` and
+  tool; run `/review-status [record]` from the repo root) reads the record's sections
+  and follow-ups and the `**Source:**` lines in `tasks/*.md` and
   `tasks/archive/**/*.md`, and prints each item as **done** (every citing task
   archived), **open** (a citing task still in `tasks/`) or **untracked** (no task cites
   it). A follow-up without an ID is matched by section and marked "(by §)": treat that

@@ -25,8 +25,8 @@ options are tasks of their own (or done here), and the rule's text in
 - The rule: `tasks/reference/git-workflow-conventions.md`, "Run every CI job locally
   before asking to merge: `make ci-local`" (2026-12-01); it says "It is slow by design".
   The always-read copy is in `entrypoint/dotfiles/.claude/CLAUDE.md`.
-- The tool: `tasks/reference/ci_local.py`, vendored into each project's `tools/`. It
-  runs each `make` line of the CI files one after another (`run_job`), with
+- The tool: `shared-tools/ci_local.py`, vendored into each project's `tools/`. It runs
+  each `make` line of the CI files one after another (`run_job`), with
   `BUILDAH_LAYERS=false` so every `podman build` skips the layer cache. It has
   `--only FILE:JOB`, `--skip` and `--cached`.
 - geometricalgebra's CI: `.github/workflows/checks.yml` (four jobs, five `make` lines)
@@ -73,7 +73,7 @@ one was running, either of which changes the files under a running job.
 
 Savings are estimates from the table, for geometricalgebra; none has been tried.
 
-### In the shared tool (`tasks/reference/ci_local.py`, then every vendored copy)
+### In the shared tool (`shared-tools/ci_local.py`, then every vendored copy)
 
 - **A. Build fresh once, then reuse.** The first `podman build` of a run skips the layer
   cache, as now; later builds in the same run reuse the layers that first build made.

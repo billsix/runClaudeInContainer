@@ -1,5 +1,5 @@
 #!/bin/bash
-# Test tasks/reference/record_notebook_outputs.py on small notebooks in a scratch
+# Test shared-tools/record_notebook_outputs.py on small notebooks in a scratch
 # repository: a rewrite that changes no output, one changed formula, one changed plot
 # value, a notebook that does not repeat itself, and one that fails.
 #
@@ -9,7 +9,7 @@
 # exit status, and the number of differing lines, it should.
 set -u
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 1
-tool="$PWD/tasks/reference/record_notebook_outputs.py"
+tool="$PWD/shared-tools/record_notebook_outputs.py"
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 cd "$scratch" || exit 1

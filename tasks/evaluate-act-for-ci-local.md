@@ -24,7 +24,7 @@ github.com/billsix/dotfiles.
   to see if we should replace our ci-local with act https://github.com/nektos/act".
 - **What `ci-local` is:** `tasks/reference/git-workflow-conventions.md`, "Run every CI
   job locally before asking to merge: `make ci-local`", and the canonical tool
-  `tasks/reference/ci_local.py`.
+  `shared-tools/ci_local.py`.
   - It reads `.github/workflows/*.yml` and `.gitlab-ci.yml` on each run.
   - It runs only the steps whose commands are all `make` lines, with `CI=true`, images
     built without the layer cache (`BUILDAH_LAYERS=false`).

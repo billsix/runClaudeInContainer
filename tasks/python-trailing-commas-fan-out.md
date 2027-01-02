@@ -24,7 +24,7 @@ work"). Done means every listed repository has the commas and the reformat on it
 
 ## Context
 
-- The tool: `tasks/reference/add_trailing_commas.py` (shared, mirrored in
+- The tool: `shared-tools/add_trailing_commas.py` (shared, mirrored in
   runCrushInContainer). Run it on formatted code over the repository's own paths, then
   `ruff format`; a second run adds nothing. It reproduced geometricalgebra's 433 commas
   exactly.

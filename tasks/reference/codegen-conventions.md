@@ -68,7 +68,7 @@ separate commits.
 
 1. Run the language's formatter, linter and shared checkers on the written files. For C
    those are `c_designated_init_check.py` and `c_dispatch_check.py`; for Python,
-   `check_local_annotations.py` (all in `tasks/reference/`).
+   `check_local_annotations.py` (all in `shared-tools/`).
 2. Read one example of **each kind** of construct the script writes against the
    standard's judgment rules. A script repeats itself, so one bad row means they are all
    bad, and a few reads cover the whole output.

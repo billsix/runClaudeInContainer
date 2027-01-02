@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 # ---------------------------------------------------------------------------
-# SHARED, VENDORED TOOL -- keep every copy byte-identical.
-# Canonical: runClaudeInContainer tasks/reference/check_local_annotations.py
-#   (github.com/billsix/runClaudeInContainer). Edit the canonical, then re-copy
-#   it over every vendored copy.
-# Vendored into each PYTHON project's tools/ so the project's own CI is
-#   self-contained (a public repo can't rely on a mounted ~/.claude). Pure
-#   C/C++/asm repos do not vendor it.
-# Enforces the "annotate every binding" rule from python-coding-standard.md
-#   (the completeness check `ty` cannot do); `make type-check` runs it.
+# SHARED TOOL -- keep every copy byte-identical.
+# Canonical: check_local_annotations.py in github.com/billsix/runClaudeInContainer, mirrored in
+#   github.com/billsix/runCrushInContainer. Edit it there, then copy it out.
+# Use: copied into projects' tools/ (Python projects), so that a project's own CI is
+#   self-contained: a public repository cannot rely on a mounted ~/.claude.
+# Enforces the "annotate every binding" rule of python-coding-standard.md (the
+#   completeness check `ty` cannot do); `make type-check` runs it.
 # ---------------------------------------------------------------------------
 """Flag local variables that lack an explicit type annotation.
 

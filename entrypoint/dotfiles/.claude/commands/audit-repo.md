@@ -59,7 +59,7 @@ Steps:
 2. **Find the baseline.** Look for the latest record under `tasks/review/` and the
    pointer to it in the project's `CLAUDE.md`. If one exists, read it, then seed this
    review's "Carried over" section with
-   `python3 ~/.claude/reference/review_status.py <baseline> --carried-over` (run from
+   `python3 ~/.claude/shared-tools/review_status.py <baseline> --carried-over` (run from
    the repo root). The tool says which follow-ups have archived, open, or no tasks;
    re-check each row against the tree and report it as fixed / still open / no longer
    applies.

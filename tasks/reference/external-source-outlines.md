@@ -206,10 +206,10 @@ saying so.
 
 ## The report: `source_coverage.py`
 
-A shared tool beside this doc, run in place from the project's repo root (never copied
-into the project): `python3 ~/.claude/reference/source_coverage.py [KEY ...]`, or
+A shared tool, run in place from the project's repo root (never copied into the
+project): `python3 ~/.claude/shared-tools/source_coverage.py [KEY ...]`, or
 `/source-coverage`. In a Crush session it is
-`~/.config/crush/reference/source_coverage.py`.
+`~/.config/crush/shared-tools/source_coverage.py`.
 
 | Status | Means |
 | -- | -- |

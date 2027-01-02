@@ -86,7 +86,10 @@ no task; and findings that belong in an existing task should be folded there rat
 spawning a duplicate.)
 
 - Create `tasks/reference/` the first time it's needed (with an empty `.keep` — see
-  "Ad-hoc scripts"). Committable by default, like tasks.
+  "Ad-hoc scripts"). Committable by default, like tasks. **A program is never put in
+  `tasks/reference/`:** one for a single project goes in that project's `tools/`, one
+  that projects share in the sandbox repository's `shared-tools/` (mounted at
+  `~/.claude/shared-tools/`; its `README.md` has the two kinds and the banner).
 - **Session start & orientation:** the in-flight `tasks/` scan stays **top-level only**
   — `tasks/reference/` and `tasks/archive/` are never pending work. But treat
   `tasks/reference/` like a table of contents I *know exists*: note what entries are

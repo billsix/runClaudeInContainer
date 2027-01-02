@@ -66,11 +66,11 @@ the source, in that language's comment syntax:
 - **When other text quotes a source line number** (a program's output that prints one),
   put the marker in place of a blank line, so nothing below it moves.
 
-**The check** is `check_sphinx_regions.py BOOK_DIR` (next to this doc; a shared,
-vendored tool: copy it into the project's `tools/` and run it where the book's sources
-are checked). It fails on every mistake above that a program can see, and on a marker or
-file that does not exist, which Sphinx turns into an empty listing with at most a
-warning. A book that quotes a checkout made at build time adds `--skip-missing`.
+**The check** is `check_sphinx_regions.py BOOK_DIR` (in `shared-tools/`; copy it into
+the project's `tools/` and run it where the book's sources are checked). It fails on
+every mistake above that a program can see, and on a marker or file that does not exist,
+which Sphinx turns into an empty listing with at most a warning. A book that quotes a
+checkout made at build time adds `--skip-missing`.
 
 The pattern is from github.com/billsix/Programming3DComputerGraphics
 (`tasks/reference/book-and-docs-pipeline.md`, "The doc-region `literalinclude`

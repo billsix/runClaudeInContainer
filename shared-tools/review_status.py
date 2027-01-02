@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 # ---------------------------------------------------------------------------
 # SHARED TOOL -- keep every copy byte-identical.
-# Canonical: runClaudeInContainer tasks/reference/review_status.py
-#   (github.com/billsix/runClaudeInContainer). Mirrored in runCrushInContainer
-#   tasks/reference/. Run from a project's repo root:
-#     python3 ~/.claude/reference/review_status.py [tasks/review/YYYY/MM/DD/<slug>.md]
-#   (Crush: ~/.config/crush/reference/review_status.py). Used by /review-status
-#   and by /audit-repo deep's "Carried over" step; conventions in
-#   repo-review-conventions.md.
+# Canonical: review_status.py in github.com/billsix/runClaudeInContainer, mirrored in
+#   github.com/billsix/runCrushInContainer. Edit it there, then copy it out.
+# Use: run in place from a project's repository root:
+#     python3 ~/.claude/shared-tools/review_status.py [tasks/review/YYYY/MM/DD/<slug>.md]
+#   (Crush: ~/.config/crush/shared-tools/). Used by /review-status and by /audit-repo
+#   deep's "Carried over" step; conventions in repo-review-conventions.md.
 # ---------------------------------------------------------------------------
 """Derive the status of a frozen review record from the tasks that cite it.
 

@@ -443,8 +443,8 @@ which warns on every `# ty: ignore[invalid-method-override]` (renamed
 request. The target is local only; no workflow calls it.
 
 - **What it runs.** The project's CI files are thin wrappers over the Makefile, so the
-  local gate is the same `make` lines. `tools/ci_local.py` (a shared, vendored tool;
-  canonical in github.com/billsix/runClaudeInContainer `tasks/reference/ci_local.py`)
+  local gate is the same `make` lines. `tools/ci_local.py` (a shared tool that projects
+  copy; canonical in github.com/billsix/runClaudeInContainer `shared-tools/ci_local.py`)
   reads `.github/workflows/*.yml` and `.gitlab-ci.yml` each time it runs and runs every
   step whose command is all `make` lines, in the step's `working-directory`, with
   `CI=true` and `bash -e`. A job added to a workflow is run the next time, so there is

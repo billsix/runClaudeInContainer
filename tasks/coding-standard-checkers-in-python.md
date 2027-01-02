@@ -25,8 +25,8 @@ checkers exist with tests, and each covered rule names its checker.
 
 **The checker that prompted this already exists.** The maintainer noticed struct
 initializers in github.com/billsix/gltron without field names, and asked for a Python
-tool using clang to find them. `tasks/reference/c_designated_init_check.py` does that:
-it reads clang's JSON AST, is mirrored in runCrushInContainer, and backs the rule in
+tool using clang to find them. `shared-tools/c_designated_init_check.py` does that: it
+reads clang's JSON AST, is mirrored in runCrushInContainer, and backs the rule in
 `tasks/reference/coding-standards/c-coding-standard.md`, "Structs, constants, and the
 preprocessor". gltron's 447 sites were fixed on 2026-12-23 (gltron
 `tasks/archive/2026/12/23/use-designated-initializers.md`).

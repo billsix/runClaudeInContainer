@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 # ---------------------------------------------------------------------------
-# SHARED, VENDORED TOOL -- keep every copy byte-identical.
-# Canonical: runClaudeInContainer tasks/reference/c_designated_init_check.py
-#   (github.com/billsix/runClaudeInContainer). Edit the canonical, then re-copy
-#   it over every vendored copy (runCrushInContainer mirrors it).
-# Vendored into a C project's tools/ so the project's own CI is self-contained
-#   (a public repo can't rely on a mounted ~/.claude).
+# SHARED TOOL -- keep every copy byte-identical.
+# Canonical: c_designated_init_check.py in github.com/billsix/runClaudeInContainer, mirrored in
+#   github.com/billsix/runCrushInContainer. Edit it there, then copy it out.
+# Use: copied into projects' tools/ (C projects), so that a project's own CI is
+#   self-contained: a public repository cannot rely on a mounted ~/.claude.
 # Checks the "Use designated initializers" rule of c-coding-standard.md.
 # ---------------------------------------------------------------------------
 """List the struct and union initializers written positionally instead of designated.

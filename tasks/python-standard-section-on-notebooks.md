@@ -128,7 +128,7 @@ repository:
 ## Related
 
 - `tasks/archive/2027/01/02/notebook-output-recorder-as-a-shared-tool.md`: the recorder
-  of rule 8 is a shared tool, `tasks/reference/record_notebook_outputs.py`.
+  of rule 8 is a shared tool, `shared-tools/record_notebook_outputs.py`.
 - geometricalgebra's follow-up task on its book's notebooks asks the maintainer whether
   rule 5 suits those too.
 
