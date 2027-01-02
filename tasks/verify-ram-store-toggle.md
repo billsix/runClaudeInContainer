@@ -3,7 +3,7 @@
 **Status:** blocked
 
 **Blocked on:** a `[HOST]` relaunch of the sandbox with `exampleRunClaude.sh`, whose
-active line keeps the store in RAM (`NESTED_PODMAN_TMPFS_SIZE=40g`).
+active line keeps the store in RAM (two thirds of the machine's memory, 40g with 64 GB).
 
 **Recheck:** `[CONTAINER] df -h /var/lib/containers` shows `tmpfs`, and
 `podman info --format '{{index .Store.GraphStatus "Native Overlay Diff"}}'` prints
@@ -31,7 +31,7 @@ overlay diff, and the timing build takes about 9 s.
   `tasks/archive/2026/11/15/nested-native-overlay.md`; the measurements are in
   `tasks/reference/nested-run-and-gates.md` ("Storage speed").
 - Check list `[CONTAINER]`, after the relaunch:
-  1. `df -h /var/lib/containers` → `tmpfs`, size 40G.
+  1. `df -h /var/lib/containers` → `tmpfs`, size 40G on the 64 GB machine.
   2. `podman info --format '{{.Store.GraphDriverName}} {{index .Store.GraphStatus "Native Overlay Diff"}} {{json .Store.GraphOptions}}'`
      → `overlay true`, `overlay.mountopt` = `nodev`, `/var/lib/shared-images` in
      additionalImageStores.

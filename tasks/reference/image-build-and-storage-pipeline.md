@@ -109,8 +109,8 @@ to OOM/`no space left` in the RAM tmpfs at layer-commit. On either store the inn
 podman uses native kernel overlay, so a nested commit costs what a host commit does
 (`tasks/reference/nested-run-and-gates.md`, "Storage speed").
 
-`exampleRunClaude.sh` chooses the RAM store, 40g:
-`make shell NESTED_PODMAN=1 NESTED_PODMAN_STORE=tmpfs` (sized by
+`exampleRunClaude.sh` chooses the RAM store, limited to two thirds of the machine's
+memory: `make shell NESTED_PODMAN=1 NESTED_PODMAN_STORE=tmpfs` (sized by
 `NESTED_PODMAN_TMPFS_SIZE`, default 8g) — then the recipe adds
 `--tmpfs /var/lib/containers` instead and creates no temp dir.
 

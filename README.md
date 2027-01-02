@@ -222,8 +222,9 @@ is a disk directory; a RAM tmpfs is the alternative. It is bounded by RAM
 (`NESTED_PODMAN_TMPFS_SIZE`, default `8g`; a full-toolchain image needs far more) and
 vanishes at exit like the disk store. Builds run at native speed on either, but saving
 an image takes as long as the disk needs: on a USB hard drive, 13 minutes for a 4 GB
-image. 40g suits a machine with about 64 GB of RAM; it is a limit, and is taken only as
-the store fills.
+image. The size is a limit: RAM is taken only as the store fills. `exampleRunClaude.sh`
+sets it to two thirds of the machine's memory, 40g with 64 GB and 20g with 32; the disk
+store is for an image too large for that.
 
 ```sh
 make shell NESTED_PODMAN=1 NESTED_PODMAN_STORE=tmpfs NESTED_PODMAN_TMPFS_SIZE=40g   # RAM store

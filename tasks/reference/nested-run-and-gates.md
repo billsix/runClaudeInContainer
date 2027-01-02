@@ -134,12 +134,19 @@ go-ahead, per point 2 above.
 - **Inner image store is ephemeral** — pulled/built images don't survive the session;
   expect re-pulls. (Disk-backed dir by default since 2026-09-27; RAM tmpfs is opt-in via
   `NESTED_PODMAN_STORE=tmpfs`.)
-- **Make room in the RAM store** (the active launch of the example scripts, 40g). Look
-  with `df -h /var/lib/containers`, evict as described below, and if memory allows, grow
-  it in place: `mount -o remount,size=48g /var/lib/containers`. What fills it is mostly
-  images that a rebuild left without a name: on 2027-01-02 a disk store held 82 GB, of
-  which named images were 11. An image too large even so is built on the host, whose
-  images a nested run reuses read-only.
+- **The RAM store's limit is two thirds of the machine's memory** in the example scripts
+  and the runCrush launchers: 40g with 64 GB, 20g with 32. It is a limit, not an
+  allocation: an empty store takes nothing, and deleting an image gives its memory back
+  (measured 2027-01-02). What is stored stays in memory, though, and can only be swapped
+  out. The `noswap` mount option is refused to a rootless container, so a limit well
+  below the machine's memory is what keeps the store out of swap. An image too large for
+  it needs the disk store (`NESTED_PODMAN_STORE=dir`).
+- **Make room in the RAM store.** Look with `df -h /var/lib/containers`, evict as
+  described below, and if memory allows, grow it in place:
+  `mount -o remount,size=<more>g /var/lib/containers`. What fills it is mostly images
+  that a rebuild left without a name: on 2027-01-02 a disk store held 82 GB, of which
+  named images were 11. An image too large even so is built on the host, whose images a
+  nested run reuses read-only.
 - **Manage inner images by RAM pressure in the opt-in tmpfs mode** (for the default
   on-disk store, see the next item). In `NESTED_PODMAN_STORE=tmpfs` mode the store is a
   small **RAM-backed** tmpfs (`/var/lib/containers`, sized by
